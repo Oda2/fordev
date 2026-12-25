@@ -1,47 +1,88 @@
-# Svelte + TS + Vite
+# ForDev
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+A curated collection of developer tools and resources, organized by category
+with fast search. The catalog is generated from `example.csv`.
 
-## Recommended IDE Setup
+## ✨ Features
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+- **Category catalog** — 140 tools across 8 categories (Gerador de Documentos,
+  IA para Código, Hospedagem, Banco de Dados e APIs, Produtividade, Fontes,
+  Jogos and Awesome), with per-category counts.
+- **Instant search** — search by name, description or category, ignoring accents
+  and casing, with matched terms highlighted and relevance-based ordering.
+  Shortcuts: `/`, `Ctrl/Cmd + K` and `Esc`.
+- **Need-based guide** — a page with common goals ("Testar e mockar APIs",
+  "Publicar meu site ou aplicação", "Programar com ajuda de IA", etc.) that
+  recommends curated tools for each situation.
+- **Modern UI with Tailwind CSS 4** — dark/light theme persisted in the browser,
+  responsive layout, category-colored cards and smooth transitions.
+- **Friendly navigation** — sticky category sidebar on desktop, chip filters on
+  mobile, expandable sections and an empty state with search suggestions.
 
-## Need an official Svelte framework?
+## 🧱 Stack
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- [Svelte 5](https://svelte.dev/) + TypeScript
+- [Vite 8](https://vite.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/) (`@tailwindcss/vite`)
 
-## Technical considerations
+## 🚀 Getting started
 
-**Why use this over SvelteKit?**
+```bash
+npm install
+npm run dev       # development server
+npm run build     # production build (dist/)
+npm run preview   # preview the production build
+npm run check     # Svelte/TypeScript type checking
+npm run lint      # lint with oxlint
+npm run test      # unit tests with Vitest
+```
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+## ⚙️ CI/CD and GitHub Pages
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+The workflow at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on
+`push`/`pull_request` to `main` and can also be triggered manually
+(`workflow_dispatch`):
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+1. **CI** — installs dependencies with `npm ci`, then runs `lint`, `check`,
+   `test` and `build`.
+2. **Deploy** — after CI passes on `main` (or on a manual run), builds with
+   `BASE_PATH` provided by `actions/configure-pages`, uploads the artifact and
+   publishes it to GitHub Pages.
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+To enable deployment, go to **Settings → Pages** in the repository and select
+**Source: GitHub Actions**. The workflow handles the rest and publishes to
+`https://<user>.github.io/fordev/` (the base path is adjusted automatically to
+the repository name).
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+## 🗂️ Data
 
-**Why include `.vscode/extensions.json`?**
+The data comes from `example.csv` (columns `Categoria, Nome, URL, Descricao`) and
+is transformed into `src/lib/data/tools.ts` by the script:
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+```bash
+npm run data:generate
+```
 
-**Why enable `allowJs` in the TS template?**
+Whenever you edit `example.csv`, run the command above to update the catalog.
+Visual metadata for categories (icon, color and description) lives in
+`src/lib/categories.ts`, and the need-based guide lives in `src/lib/needs.ts`.
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
+## 📁 Project structure
 
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```
+example.csv                 source list of tools
+scripts/generate-tools.mjs  generates the typed catalog from the CSV
+src/
+  App.svelte                main page (explore + need-based guide)
+  app.css                   Tailwind + theme tokens and visual utilities
+  lib/
+    data/tools.ts           generated catalog
+    categories.ts           categories, icons, colors and counts
+    needs.ts                goals for the need-based guide
+    search.ts               normalization, relevance scoring and highlighting
+    Icon.svelte             inline SVG icons
+    Highlight.svelte        highlights search terms
+    ToolCard.svelte         tool card
+    *.test.ts               Vitest unit tests
+index.html                  app entry point and initial theme
 ```

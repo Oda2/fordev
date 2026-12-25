@@ -1,263 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developer Tools - Coleção de Links para Desenvolvedores</title>
-  <link rel="stylesheet" href="/assets/app.css">
-</head>
-<body class="bg-gray-900 text-gray-100 font-sans">
-  <!-- Language selector using Svelte -->
-  <div id="svelte-app">
-    <script type="module">
-      import App from './src/App.svelte';
-      new App({
-        target: document.getElementById('svelte-app')
-      });
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ForDev — uma coleção curada de ferramentas e recursos para desenvolvedores, organizada por categorias e com busca rápida."
+    />
+    <meta name="theme-color" content="#08080c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ForDev — Ferramentas e recursos para desenvolvedores</title>
+
+    <script>
+      // Apply the saved theme before render to avoid a color flash.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('fordev-theme')
+          if (saved === 'light') document.documentElement.classList.remove('dark')
+          else if (saved === 'dark') document.documentElement.classList.add('dark')
+        } catch (error) {
+          /* localStorage unavailable */
+        }
+      })()
     </script>
 
-    <!-- Header with language selector and title -->
-    <header class="border-b border-gray-700 bg-gray-900">
-      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <h1 class="text-2xl font-bold">Developer Tools</h1>
-        <select id="language-select" class="rounded-border px-3 py-2 border-gray-400 shadow-sm">
-          <option value="pt-BR">Português</option>
-          <option value="en">English</option>
-          <option value="es">Español</option>
-        </select>
-      </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-6 py-8">
-      <!-- Links grid - appear immediately on page load -->
-      <div class="link-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;"></div>
-    </main>
-
-    <footer class="border-t border-gray-700 py-6 text-center">
-      <div class="max-w-7xl mx-auto px-6">
-        <p class="text-sm text-gray-500">2024 Developer Tools. All rights reserved.</p>
-      </div>
-    </footer>
-  </div>
-
-  <script type="module">
-    // All 140 links from example.csv, organized by category
-    const allLinks = [
-      { category: "Gerador de Documentos", name: "Gerador.dev.br", url: "https://gerador.dev.br", description: "Gerador de CPF CNPJ e RG válidos para testes" },
-      { category: "Gerador de Documentos", name: "GeraDev", url: "https://geradev.com.br", description: "Plataforma com 37 ferramentas incluindo gerador de CPF/CNPJ alfanumérico" },
-      { category: "IA para Código", name: "GitHub Copilot", url: "https://github.com/features/copilot", description: "Assistente de código com chat e agente autônomo" },
-      { category: "IA para Código", name: "Claude Code", url: "https://claude.ai/code", description: "Ferramenta agêntica que planeja lê e gera código e roda testes" },
-      { category: "IA para Código", name: "Cursor", url: "https://cursor.com", description: "Editor de código com agente que entende o codebase" },
-      { category: "IA para Código", name: "Windsurf", url: "https://windsurf.com", description: "IDE com agente Cascade que raciocina e trabalha de forma autônoma" },
-      { category: "IA para Código", name: "Gemini Code Assist", url: "https://codeassist.google", description: "Extensão para IDEs com chat autocompletar e modo agente" },
-      { category: "IA para Código", name: "Aider", url: "https://aider.chat", description: "Programação em par com IA no terminal com integração git" },
-      { category: "IA para Código", name: "Continue", url: "https://www.continue.dev", description: "Agente de código open-source para VS Code e JetBrains" },
-      { category: "IA para Código", name: "Cline", url: "https://cline.bot", description: "Agente de código open-source para IDE e terminal" },
-      { category: "IA para Código", name: "OpenCode", url: "https://opencode.ai", description: "Agente de código open-source para terminal IDE e desktop" },
-      { category: "IA para Código", name: "Goose", url: "https://block.github.io/goose", description: "Agente de IA open-source para código workflows e automação" },
-      { category: "IA para Código", name: "Tabnine", url: "https://www.tabnine.com", description: "Assistente de IA focado em empresas com aprendizado do codebase" },
-      { category: "IA para Código", name: "Amazon Q Developer", url: "https://aws.amazon.com/q/developer", description: "Assistente de IA da AWS com capacidades agênticas" },
-      { category: "Hospedagem", name: "Vercel", url: "https://vercel.com", description: "Plataforma de nuvem para frontend com funções serverless" },
-      { category: "Hospedagem", name: "Render", url: "https://render.com", description: "Hospedagem de aplicações Web Worker Cron com plano gratuito" },
-      { category: "Hospedagem", name: "Supabase", url: "https://supabase.com", description: "PostgreSQL hospedado com Auth Storage e Realtime" },
-      { category: "Hospedagem", name: "Neon", url: "https://neon.tech", description: "PostgreSQL serverless" },
-      { category: "Hospedagem", name: "Firebase", url: "https://firebase.google.com", description: "Autenticação e serviços de nuvem" },
-      { category: "Hospedagem", name: "Cloudflare D1", url: "https://developers.cloudflare.com/d1", description: "Banco de dados SQL serverless baseado em SQLite" },
-      { category: "Hospedagem", name: "Turso", url: "https://turso.tech", description: "SQLite serverless com replicação na edge" },
-      { category: "Hospedagem", name: "Cloudflare Pages", url: "https://pages.cloudflare.com", description: "Hospedagem de sites estáticos e full-stack" },
-      { category: "Hospedagem", name: "Shipvela", url: "https://shipvela.com", description: "Publicação de sites React Vite e estáticos a partir do GitHub" },
-      { category: "Banco de Dados e APIs", name: "DBeaver Community", url: "https://dbeaver.io", description: "Cliente gráfico universal para SQL e NoSQL" },
-      { category: "Banco de Dados e APIs", name: "Prisma", url: "https://www.prisma.io", description: "ORM type-safe para TypeScript e Node.js" },
-      { category: "Banco de Dados e APIs", name: "Bruno", url: "https://www.usebruno.com", description: "Cliente de API offline-first e amigável ao Git" },
-      { category: "Banco de Dados e APIs", name: "Hoppscotch", url: "https://hoppscotch.io", description: "Interface de desenvolvimento de API de código aberto" },
-      { category: "Banco de Dados e APIs", name: "Mockoon", url: "https://mockoon.com", description: "Criação e execução de mock APIs REST localmente" },
-      { category: "Banco de Dados e APIs", name: "Webhook.site", url: "https://webhook.site", description: "Teste e depuração instantânea de webhooks" },
-      { category: "Banco de Dados e APIs", name: "Postman", url: "https://www.postman.com", description: "Plataforma para explorar respostas de API" },
-      { category: "Banco de Dados e APIs", name: "JSONPlaceholder", url: "https://jsonplaceholder.typicode.com", description: "API REST falsa para testes" },
-      { category: "Banco de Dados e APIs", name: "Cypress", url: "https://www.cypress.io", description: "Automação de testes de browser" },
-      { category: "Banco de Dados e APIs", name: "OWASP ZAP", url: "https://www.zaproxy.org", description: "Ferramenta de teste de segurança web de código aberto" },
-      { category: "Banco de Dados e APIs", name: "SonarQube", url: "https://www.sonarsource.com/open-source-editions/sonarqube-community-edition", description: "Análise de código self-hosted" },
-      { category: "Produtividade", name: "DevDocs", url: "https://devdocs.io", description: "Documentação de API pesquisável e unificada" },
-      { category: "Produtividade", name: "BestJSON", url: "https://bestjson.com", description: "Formatação validação e comparação de JSON no navegador" },
-      { category: "Produtividade", name: "Public APIs", url: "https://github.com/public-apis/public-apis", description: "Lista mantida pela comunidade de APIs públicas" },
-      { category: "Fontes", name: "Google Fonts", url: "https://fonts.google.com", description: "Serviço de webfonts de alta performance e download para self-hosting" },
-      { category: "Fontes", name: "Font Squirrel", url: "https://www.fontsquirrel.com", description: "Coleção curada de fontes gratuitas" },
-      { category: "Fontes", name: "Fontshare", url: "https://www.fontshare.com", description: "Serviço de fontes gratuitas do Indian Type Foundry" },
-      { category: "Fontes", name: "Nerd Fonts", url: "https://github.com/ryanoasis/nerd-fonts", description: "Coleção de fontes patchadas para Powerline Font Awesome etc" },
-      { category: "Fontes", name: "DevFonts", url: "https://devfonts.gafi.dev", description: "Fontes para desenvolvedores" },
-      { category: "Fontes", name: "DaFont", url: "https://www.dafont.com", description: "Repositório de fontes gratuitas" },
-      { category: "Fontes", name: "FontAwesome", url: "https://fontawesome.com", description: "Ícones e fontes" },
-      { category: "Fontes", name: "Adobe Fonts", url: "https://fonts.adobe.com", description: "Serviço de webfonts com seção de fontes abertas" },
-      { category: "Fontes", name: "Open Foundry", url: "https://openfoundry.fr", description: "Plataforma de typefaces open-source curadas" },
-      { category: "Fontes", name: "Codeface", url: "https://github.com/chrissimpkins/codeface", description: "Galeria de fontes monoespaçadas para desenvolvedores" },
-      { category: "Fontes", name: "Source Code Pro", url: "https://adobe-fonts.github.io/source-code-pro", description: "Fonte monoespaçada da Adobe" },
-      { category: "Fontes", name: "IBM Plex", url: "https://github.com/IBM/plex", description: "Família de fontes open-source da IBM" },
-      { category: "Fontes", name: "Cascadia Code", url: "https://github.com/microsoft/cascadia-code", description: "Fonte monoespaçada padrão do Windows Terminal e VS Code" },
-      { category: "Fontes", name: "Noto", url: "https://github.com/googlei18n/noto-fonts", description: "Coleção de fontes para quase todos os sistemas de escrita do mundo" },
-      { category: "Fontes", name: "Roboto", url: "https://github.com/google/roboto", description: "Fonte padrão do Android e ChromeOS" },
-      { category: "Fontes", name: "Fantasque Sans Mono", url: "https://github.com/belluzj/fantasque-sans", description: "Fonte monoespaçada para programação" },
-      { category: "Fontes", name: "Recursive Sans & Mono", url: "https://github.com/arrowtype/recursive", description: "Família de fontes variáveis para código e UI" },
-      { category: "Fontes", name: "Berkeley Mono", url: "https://usgraphics.com/products/berkeley-mono", description: "Fonte monoespaçada inspirada na era de ouro da computação" },
-      { category: "Fontes", name: "Go Fonts", url: "https://blog.golang.org/go-fonts", description: "Fontes open-source do projeto Go" },
-      { category: "Fontes", name: "Zilla Slab", url: "https://github.com/mozilla/zilla-slab", description: "Fonte da Mozilla" },
-      { category: "Fontes", name: "Overpass", url: "http://overpassfont.org", description: "Família inspirada na Highway Gothic" },
-      { category: "Fontes", name: "League Gothic", url: "https://www.theleagueofmoveabletype.com/league-gothic", description: "Fonte open-source" },
-      { category: "Fontes", name: "Junction", url: "https://www.theleagueofmoveabletype.com/junction", description: "Fonte open-source" },
-      { category: "Fontes", name: "Chunk", url: "https://www.theleagueofmoveabletype.com/chunk", description: "Fonte open-source" },
-      { category: "Fontes", name: "Merriweather", url: "https://github.com/EbenSorkin/Merriweather", description: "Fonte serifada legível para web" },
-      { category: "Fontes", name: "Bitter", url: "https://github.com/solmatas/Bitter", description: "Fonte slab-serif para web" },
-      { category: "Fontes", name: "Literata", url: "https://github.com/googlefonts/literata", description: "Fonte variável para texto digital" },
-      { category: "Fontes", name: "Source Sans", url: "https://github.com/adobe-fonts/source-sans-pro", description: "Fonte para interfaces de usuários" },
-      { category: "Fontes", name: "Amiri", url: "https://github.com/aliftype/amiri", description: "Fonte árabe" },
-      { category: "Fontes", name: "Harmattan", url: "https://github.com/agoragames/harmattan", description: "Fonte para línguas de escrita árabe na África Ocidental" },
-      { category: "Fontes", name: "David Libre", url: "https://github.com/meirsadan/david-libre", description: "Versão open-source da fonte hebraica David" },
-      { category: "Fontes", name: "Indigo", url: "https://github.com/googlefonts/indigo", description: "Fontes para sistemas de escrita indianos" },
-      { category: "Fontes", name: "Padauk", url: "https://github.com/googlefonts/padauk", description: "Fonte para a escrita Myanmar" },
-      { category: "Fontes", name: "STIX", url: "https://github.com/stipub/stixfonts", description: "Fontes para comunidade científica e técnica" },
-      { category: "Fontes", name: "Gentium", url: "https://github.com/SILInternational/gentium", description: "Primeira fonte OFL para scripts latino cirílico e grego" },
-      { category: "Fontes", name: "BC Sans", url: "https://github.com/bcgov/bc-sans", description: "Fonte para escrita indígena canadense" },
-      { category: "Jogos", name: "Flexbox Froggy", url: "https://flexboxfroggy.com", description: "Aprenda CSS Flexbox ajudando sapos" },
-      { category: "Jogos", name: "CSS Diner", url: "https://flukeout.github.io", description: "Domine seletores CSS com pratos e ingredientes" },
-      { category: "Jogos", name: "Grid Garden", url: "https://cssgridgarden.com", description: "Aprenda CSS Grid cultivando uma horta" },
-      { category: "Jogos", name: "JSRobot", url: "https://tantemalkah.at/jsrobot", description: "Controle um robô com comandos JavaScript" },
-      { category: "Jogos", name: "CodeCombat", url: "https://codecombat.com", description: "Escolha entre JavaScript ou Python e jogue" },
-      { category: "Jogos", name: "Untrusted", url: "https://alexnisnevich.github.io/untrusted", description: "Modifique código JavaScript para escapar de labirintos" },
-      { category: "Jogos", name: "Blockly Games", url: "https://blockly.games", description: "Jogos do Google com blocos visuais para lógica" },
-      { category: "Jogos", name: "Scratch", url: "https://scratch.mit.edu", description: "Crie animações jogos e histórias" },
-      { category: "Jogos", name: "Codewars", url: "https://www.codewars.com", description: "Desafios práticos em várias linguagens" },
-      { category: "Jogos", name: "Codingame", url: "https://www.codingame.com", description: "Plataforma de aprendizado e competição com puzzles e desafios" },
-      { category: "Jogos", name: "Battlesnake", url: "https://play.battlesnake.com", description: "Competição multiplayer baseada no jogo da cobrinha" },
-      { category: "Jogos", name: "AdventureLand", url: "https://adventure.land", description: "MMORPG experimental onde você programa com JavaScript" },
-      { category: "Jogos", name: "Artifacts MMO", url: "https://artifactsmmo.com", description: "Sandbox MMORPG controlado via API em qualquer linguagem" },
-      { category: "Jogos", name: "Vindinium", url: "https://www.codingame.com/multiplayer/bot-programming/vindinium", description: "Controle um herói via HTTP requests com scripts" },
-      { category: "Jogos", name: "RealTimeBattle", url: "http://realtimebattle.sourceforge.net", description: "Jogo de robôs que lutam entre si" },
-      { category: "Jogos", name: "Coder One", url: "https://www.gocoder.one", description: "Torneio de IA com jogo estilo Bomberman" },
-      { category: "Jogos", name: "Programming Game", url: "https://programming-game.com", description: "MMORPG de sobrevivência em tempo real via websockets" },
-      { category: "Jogos", name: "JavaScript Fight Club", url: "https://jsfight.club", description: "Guerra entre reis usando JavaScript" },
-      { category: "Jogos", name: "DeepestWorld", url: "https://deepestworld.com", description: "MMORPG no browser onde você programa com JavaScript" },
-      { category: "Jogos", name: "Code Games", url: "http://codegames.io/en", description: "Jogo de programação em tempo real com naves espaciais" },
-      { category: "Awesome", name: "Awesome Index", url: "https://github.com/tamnd/awesome-index", description: "Índice enriquecido com estrelas e atividade de várias listas awesome" },
-      { category: "Awesome", name: "Awesome-awesome-2", url: "https://github.com/fendouai/awesome-awesome-2", description: "Coletânea de listas awesome por linguagem" },
-      { category: "Awesome", name: "More Awesome", url: "https://github.com/fendouai/more-awesome", description: "Outra coletânea de listas awesome por linguagem" },
-      { category: "Awesome", name: "Awesome C", url: "https://github.com/aleksandar-todorovic/awesome-c", description: "Lista de recursos da linguagem C" },
-      { category: "Awesome", name: "Awesome C++", url: "https://github.com/fffaraz/awesome-cpp", description: "Lista de frameworks bibliotecas e recursos C++" },
-      { category: "Awesome", name: "Awesome C#", url: "https://github.com/uhub/awesome-c-sharp", description: "Lista de frameworks e bibliotecas C#" },
-      { category: "Awesome", name: "Awesome Clojure", url: "https://github.com/razum2um/awesome-clojure", description: "Lista de bibliotecas e recursos Clojure" },
-      { category: "Awesome", name: "Awesome Cobol", url: "https://github.com/dshimy/awesome-cobol", description: "Lista de recursos Cobol" },
-      { category: "Awesome", name: "Awesome CoffeeScript", url: "https://github.com/uhub/awesome-coffeescript", description: "Lista de frameworks CoffeeScript" },
-      { category: "Awesome", name: "Awesome D", url: "https://github.com/zhaopuming/awesome-d", description: "Lista de documentos frameworks e bibliotecas D" },
-      { category: "Awesome", name: "Awesome Dart", url: "https://github.com/yissachar/awesome-dart", description: "Lista de frameworks e bibliotecas Dart" },
-      { category: "Awesome", name: "Awesome Delphi", url: "https://github.com/Fr0sT-Brutal/awesome-delphi", description: "Lista de recursos Delphi" },
-      { category: "Awesome", name: "Awesome Elixir", url: "https://github.com/h4cc/awesome-elixir", description: "Lista de recursos Elixir" },
-      { category: "Awesome", name: "Awesome Erlang", url: "https://github.com/drobakowski/awesome-erlang", description: "Lista de recursos Erlang" },
-      { category: "Awesome", name: "Awesome Fortran", url: "https://github.com/rabbiabram/awesome-fortran", description: "Lista de recursos Fortran" },
-      { category: "Awesome", name: "Awesome Go", url: "https://github.com/avelino/awesome-go", description: "Lista de frameworks bibliotecas e software Go" },
-      { category: "Awesome", name: "Awesome Groovy", url: "https://github.com/kdabir/awesome-groovy", description: "Lista de recursos Groovy" },
-      { category: "Awesome", name: "Awesome Haskell", url: "https://github.com/krispo/awesome-haskell", description: "Lista de links frameworks e bibliotecas Haskell" },
-      { category: "Awesome", name: "Awesome Java", url: "https://github.com/akullpp/awesome-java", description: "Lista de recursos Java" },
-      { category: "Awesome", name: "Awesome JVM", url: "https://github.com/deephacks/awesome-jvm", description: "Lista de recursos relacionados à JVM" },
-      { category: "Awesome", name: "Awesome JavaScript", url: "https://github.com/sorrycc/awesome-javascript", description: "Lista de bibliotecas e recursos JavaScript" },
-      { category: "Awesome", name: "Awesome FP JS", url: "https://github.com/stoeffel/awesome-fp-js", description: "Programação funcional em JavaScript" },
-      { category: "Awesome", name: "Awesome Julia", url: "https://github.com/svaksha/Julia.jl", description: "Lista de recursos Julia" },
-      { category: "Awesome", name: "Awesome Kotlin", url: "https://github.com/KotlinBy/awesome-kotlin", description: "Lista de recursos Kotlin" },
-      { category: "Awesome", name: "Awesome Lua", url: "https://github.com/LewisJEllis/awesome-lua", description: "Lista de recursos Lua" },
-      { category: "Awesome", name: "Awesome Common Lisp", url: "https://github.com/CodyReichert/awesome-cl", description: "Lista de recursos Common Lisp" },
-      { category: "Awesome", name: "Awesome Scheme", url: "https://github.com/theodesp/awesome-scheme", description: "Lista de recursos Scheme" },
-      { category: "Awesome", name: "Awesome Racket", url: "https://github.com/avelino/awesome-racket", description: "Lista de recursos Racket" },
-      { category: "Awesome", name: "Awesome Nim", url: "https://github.com/VPashkov/awesome-nim", description: "Lista de recursos Nim" },
-      { category: "Awesome", name: "Awesome OCaml", url: "https://github.com/rizo/awesome-ocaml", description: "Lista de recursos OCaml" },
-      { category: "Awesome", name: "Awesome Perl", url: "https://github.com/hachiojipm/awesome-perl", description: "Lista de recursos Perl" },
-      { category: "Awesome", name: "Awesome PHP", url: "https://github.com/ziadoz/awesome-php", description: "Lista de recursos PHP" },
-      { category: "Awesome", name: "Awesome PureScript", url: "https://github.com/passy/awesome-purescript", description: "Lista de recursos PureScript" },
-      { category: "Awesome", name: "Awesome Python", url: "https://github.com/vinta/awesome-python", description: "Lista definitiva de bibliotecas e ferramentas Python" },
-      { category: "Awesome", name: "Awesome R", url: "https://github.com/qinwf/awesome-R", description: "Lista de recursos R" },
-      { category: "Awesome", name: "Awesome RShiny", url: "https://github.com/grabear/awesome-rshiny", description: "Lista de recursos R Shiny" },
-      { category: "Awesome", name: "Awesome Ruby", url: "https://github.com/markets/awesome-ruby", description: "Lista de bibliotecas ferramentas e frameworks Ruby" },
-      { category: "Awesome", name: "Awesome Rust", url: "https://github.com/kud1ing/awesome-rust", description: "Lista de código e recursos Rust" },
-      { category: "Awesome", name: "Awesome Scala", url: "https://github.com/lauris/awesome-scala", description: "Lista de recursos Scala" },
-      { category: "Awesome", name: "Awesome TypeScript", url: "https://github.com/dzharii/awesome-typescript", description: "Lista de recursos TypeScript" },
-      { category: "Awesome", name: "Awesome V", url: "https://github.com/vlang/awesome-v", description: "Lista de frameworks e bibliotecas V" },
-      { category: "Awesome", name: "Awesome Ada/SPARK", url: "https://github.com/ohenley/awesome-ada", description: "Lista de recursos Ada e SPARK" },
-      { category: "Awesome", name: "Awesome Bash", url: "https://github.com/awesome-lists/awesome-bash", description: "Lista de recursos Bash" },
-      { category: "Awesome", name: "Awesome ClojureScript", url: "https://github.com/hantuzun/awesome-clojurescript", description: "Lista de frameworks e bibliotecas ClojureScript" },
-      { category: "Awesome", name: "Awesome Coq", url: "https://github.com/coq-community/awesome-coq", description: "Lista de recursos Coq" },
-      { category: "Awesome", name: "Awesome Esolangs", url: "https://github.com/angrykoala/awesome-esolangs", description: "" }
-    ];
-
-    // Category filtering state
-    let currentCategory = 'Todos';
-
-    // Render links function
-    function renderLinks(categoryFilter) {
-      const container = document.querySelector('.link-grid');
-      if (!container) return;
-
-      let links;
-      if (categoryFilter && categoryFilter !== 'Todos') {
-        links = allLinks.filter(l => l.category === categoryFilter);
-      } else {
-        links = allLinks;
-      }
-
-      container.innerHTML = '';
-
-      if (links.length === 0) {
-        container.innerHTML = '<p style="color: #6b7280; font-size: 0.875rem; text-align: center;">Nenhum link encontrado</p>';
-        return;
-      }
-
-      links.slice(0, 20).forEach(link => {
-        const card = document.createElement('div');
-        card.style.cssText = 'background: #252526; border: 1px solid #3f3f46; border-radius: 8px; padding: 1.5rem; text-decoration: none; display: block; transition: 0.2s';
-        card.addEventListener('mouseover', () => {
-          card.style.borderColor = '#646cff';
-          card.style.boxShadow = '0 4px 12px rgba(100, 109, 255, 0.15)';
-        });
-        card.addEventListener('mouseout', () => {
-          card.style.borderColor = '#3f3f46';
-          card.style.boxShadow = 'none';
-        });
-
-        const a = document.createElement('a');
-        a.href = link.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.style.cssText = 'color: e0e0e0; text-decoration: none; width: 100%';
-
-        a.innerHTML = `
-          <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; color: #e0e0e0;">${link.name}</h3>
-          <p style="font-size: 0.875rem; color: #888; line-height: 1.4;">${link.description}</p>
-        `;
-
-        card.appendChild(a);
-        container.appendChild(card);
-      });
-    }
-
-    // Initialize with all links
-    renderLinks();
-
-    // Category buttons
-    const categoryButtons = document.querySelectorAll('.category-btn');
-    categoryButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const category = btn.getAttribute('data-category');
-        renderLinks(category);
-        categoryButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-
-    // Language selector
-    const langSelect = document.getElementById('language-select');
-    const storedLang = localStorage.getItem('app_lang');
-    if (storedLang) langSelect.value = storedLang;
-
-    langSelect.addEventListener('change', (e) => {
-      const val = e.target.value;
-      localStorage.setItem('app_lang', val);
-      window.location.reload();
-    });
-  </script>
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

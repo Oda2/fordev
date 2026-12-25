@@ -1,308 +1,882 @@
 <script lang="ts">
-  // CSV data - reads from window.allLinks if available (set in index.html for immediate availability)
-  // Falls back to embedded data for consistency when window is not defined (e.g., SSR)
-  // State declared with $state for Svelte 5 reactivity
-  let lang = $state('pt-BR');
-  let selectedLang = $state('pt-BR');
-  let allLinks = (() => {
-    if (typeof window !== 'undefined' && (window as any).allLinks) {
-      return (window as any).allLinks;
-    }
-    // Embedded fallback - same data as in index.html
-    return [
-      { category: "Gerador de Documentos", name: "Gerador.dev.br", url: "https://gerador.dev.br", description: "Gerador de CPF CNPJ e RG válidos para testes" },
-      { category: "Gerador de Documentos", name: "GeraDev", url: "https://geradev.com.br", description: "Plataforma com 37 ferramentas incluindo gerador de CPF/CNPJ alfanumérico" },
-      { category: "IA para Código", name: "GitHub Copilot", url: "https://github.com/features/copilot", description: "Assistente de código com chat e agente autônomo" },
-      { category: "IA para Código", name: "Claude Code", url: "https://claude.ai/code", description: "Ferramenta agêntica que planeja lê e gera código e roda testes" },
-      { category: "IA para Código", name: "Cursor", url: "https://cursor.com", description: "Editor de código com agente que entende o codebase" },
-      { category: "IA para Código", name: "Windsurf", url: "https://windsurf.com", description: "IDE com agente Cascade que raciocina e trabalha de forma autônoma" },
-      { category: "IA para Código", name: "Gemini Code Assist", url: "https://codeassist.google", description: "Extensão para IDEs com chat autocompletar e modo agente" },
-      { category: "IA para Código", name: "Aider", url: "https://aider.chat", description: "Programação em par com IA no terminal com integração git" },
-      { category: "IA para Código", name: "Continue", url: "https://www.continue.dev", description: "Agente de código open-source para VS Code e JetBrains" },
-      { category: "IA para Código", name: "Cline", url: "https://cline.bot", description: "Agente de código open-source para IDE e terminal" },
-      { category: "IA para Código", name: "OpenCode", url: "https://opencode.ai", description: "Agente de código open-source para terminal IDE e desktop" },
-      { category: "IA para Código", name: "Goose", url: "https://block.github.io/goose", description: "Agente de IA open-source para código workflows e automação" },
-      { category: "IA para Código", name: "Tabnine", url: "https://www.tabnine.com", description: "Assistente de IA focado em empresas com aprendizado do codebase" },
-      { category: "IA para Código", name: "Amazon Q Developer", url: "https://aws.amazon.com/q/developer", description: "Assistente de IA da AWS com capacidades agênticas" },
-      { category: "Hospedagem", name: "Vercel", url: "https://vercel.com", description: "Plataforma de nuvem para frontend com funções serverless" },
-      { category: "Hospedagem", name: "Render", url: "https://render.com", description: "Hospedagem de aplicações Web Worker Cron com plano gratuito" },
-      { category: "Hospedagem", name: "Supabase", url: "https://supabase.com", description: "PostgreSQL hospedado com Auth Storage e Realtime" },
-      { category: "Hospedagem", name: "Neon", url: "https://neon.tech", description: "PostgreSQL serverless" },
-      { category: "Hospedagem", name: "Firebase", url: "https://firebase.google.com", description: "Autenticação e serviços de nuvem" },
-      { category: "Hospedagem", name: "Cloudflare D1", url: "https://developers.cloudflare.com/d1", description: "Banco de dados SQL serverless baseado em SQLite" },
-      { category: "Hospedagem", name: "Turso", url: "https://turso.tech", description: "SQLite serverless com replicação na edge" },
-      { category: "Hospedagem", name: "Cloudflare Pages", url: "https://pages.cloudflare.com", description: "Hospedagem de sites estáticos e full-stack" },
-      { category: "Hospedagem", name: "Shipvela", url: "https://shipvela.com", description: "Publicação de sites React Vite e estáticos a partir do GitHub" },
-      { category: "Banco de Dados e APIs", name: "DBeaver Community", url: "https://dbeaver.io", description: "Cliente gráfico universal para SQL e NoSQL" },
-      { category: "Banco de Dados e APIs", name: "Prisma", url: "https://www.prisma.io", description: "ORM type-safe para TypeScript e Node.js" },
-      { category: "Banco de Dados e APIs", name: "Bruno", url: "https://www.usebruno.com", description: "Cliente de API offline-first e amigável ao Git" },
-      { category: "Banco de Dados e APIs", name: "Hoppscotch", url: "https://hoppscotch.io", description: "Interface de desenvolvimento de API de código aberto" },
-      { category: "Banco de Dados e APIs", name: "Mockoon", url: "https://mockoon.com", description: "Criação e execução de mock APIs REST localmente" },
-      { category: "Banco de Dados e APIs", name: "Webhook.site", url: "https://webhook.site", description: "Teste e depuração instantânea de webhooks" },
-      { category: "Banco de Dados e APIs", name: "Postman", url: "https://www.postman.com", description: "Plataforma para explorar respostas de API" },
-      { category: "Banco de Dados e APIs", name: "JSONPlaceholder", url: "https://jsonplaceholder.typicode.com", description: "API REST falsa para testes" },
-      { category: "Banco de Dados e APIs", name: "Cypress", url: "https://www.cypress.io", description: "Automação de testes de browser" },
-      { category: "Banco de Dados e APIs", name: "OWASP ZAP", url: "https://www.zaproxy.org", description: "Ferramenta de teste de segurança web de código aberto" },
-      { category: "Banco de Dados e APIs", name: "SonarQube", url: "https://www.sonarsource.com/open-source-editions/sonarqube-community-edition", description: "Análise de código self-hosted" },
-      { category: "Produtividade", name: "DevDocs", url: "https://devdocs.io", description: "Documentação de API pesquisável e unificada" },
-      { category: "Produtividade", name: "BestJSON", url: "https://bestjson.com", description: "Formatação validação e comparação de JSON no navegador" },
-      { category: "Produtividade", name: "Public APIs", url: "https://github.com/public-apis/public-apis", description: "Lista mantida pela comunidade de APIs públicas" },
-      { category: "Fontes", name: "Google Fonts", url: "https://fonts.google.com", description: "Serviço de webfonts de alta performance e download para self-hosting" },
-      { category: "Fontes", name: "Font Squirrel", url: "https://www.fontsquirrel.com", description: "Coleção curada de fontes gratuitas" },
-      { category: "Fontes", name: "Fontshare", url: "https://www.fontshare.com", description: "Serviço de fontes gratuitas do Indian Type Foundry" },
-      { category: "Fontes", name: "Nerd Fonts", url: "https://github.com/ryanoasis/nerd-fonts", description: "Coleção de fontes patchadas para Powerline Font Awesome etc" },
-      { category: "Fontes", name: "DevFonts", url: "https://devfonts.gafi.dev", description: "Fontes para desenvolvedores" },
-      { category: "Fontes", name: "DaFont", url: "https://www.dafont.com", description: "Repositório de fontes gratuitas" },
-      { category: "Fontes", name: "FontAwesome", url: "https://fontawesome.com", description: "Ícones e fontes" },
-      { category: "Fontes", name: "Adobe Fonts", url: "https://fonts.adobe.com", description: "Serviço de webfonts com seção de fontes abertas" },
-      { category: "Fontes", name: "Open Foundry", url: "https://openfoundry.fr", description: "Plataforma de typefaces open-source curadas" },
-      { category: "Fontes", name: "Codeface", url: "https://github.com/chrissimpkins/codeface", description: "Galeria de fontes monoespaçadas para desenvolvedores" },
-      { category: "Fontes", name: "Source Code Pro", url: "https://adobe-fonts.github.io/source-code-pro", description: "Fonte monoespaçada da Adobe" },
-      { category: "Fontes", name: "IBM Plex", url: "https://github.com/IBM/plex", description: "Família de fontes open-source da IBM" },
-      { category: "Fontes", name: "Cascadia Code", url: "https://github.com/microsoft/cascadia-code", description: "Fonte monoespaçada padrão do Windows Terminal e VS Code" },
-      { category: "Fontes", name: "Noto", url: "https://github.com/googlei18n/noto-fonts", description: "Coleção de fontes para quase todos os sistemas de escrita do mundo" },
-      { category: "Fontes", name: "Roboto", url: "https://github.com/google/roboto", description: "Fonte padrão do Android e ChromeOS" },
-      { category: "Fontes", name: "Fantasque Sans Mono", url: "https://github.com/belluzj/fantasque-sans", description: "Fonte monoespaçada para programação" },
-      { category: "Fontes", name: "Recursive Sans & Mono", url: "https://github.com/arrowtype/recursive", description: "Família de fontes variáveis para código e UI" },
-      { category: "Fontes", name: "Berkeley Mono", url: "https://usgraphics.com/products/berkeley-mono", description: "Fonte monoespaçada inspirada na era de ouro da computação" },
-      { category: "Fontes", name: "Go Fonts", url: "https://blog.golang.org/go-fonts", description: "Fontes open-source do projeto Go" },
-      { category: "Fontes", name: "Zilla Slab", url: "https://github.com/mozilla/zilla-slab", description: "Fonte da Mozilla" },
-      { category: "Fontes", name: "Overpass", url: "http://overpassfont.org", description: "Família inspirada na Highway Gothic" },
-      { category: "Fontes", name: "League Gothic", url: "https://www.theleagueofmoveabletype.com/league-gothic", description: "Fonte open-source" },
-      { category: "Fontes", name: "Junction", url: "https://www.theleagueofmoveabletype.com/junction", description: "Fonte open-source" },
-      { category: "Fontes", name: "Chunk", url: "https://www.theleagueofmoveabletype.com/chunk", description: "Fonte open-source" },
-      { category: "Fontes", name: "Merriweather", url: "https://github.com/EbenSorkin/Merriweather", description: "Fonte serifada legível para web" },
-      { category: "Fontes", name: "Bitter", url: "https://github.com/solmatas/Bitter", description: "Fonte slab-serif para web" },
-      { category: "Fontes", name: "Literata", url: "https://github.com/googlefonts/literata", description: "Fonte variável para texto digital" },
-      { category: "Fontes", name: "Source Sans", url: "https://github.com/adobe-fonts/source-sans-pro", description: "Fonte para interfaces de usuários" },
-      { category: "Fontes", name: "Amiri", url: "https://github.com/aliftype/amiri", description: "Fonte árabe" },
-      { category: "Fontes", name: "Harmattan", url: "https://github.com/agoragames/harmattan", description: "Fonte para línguas de escrita árabe na África Ocidental" },
-      { category: "Fontes", name: "David Libre", url: "https://github.com/meirsadan/david-libre", description: "Versão open-source da fonte hebraica David" },
-      { category: "Fontes", name: "Indigo", url: "https://github.com/googlefonts/indigo", description: "Fontes para sistemas de escrita indianos" },
-      { category: "Fontes", name: "Padauk", url: "https://github.com/googlefonts/padauk", description: "Fonte para a escrita Myanmar" },
-      { category: "Fontes", name: "STIX", url: "https://github.com/stipub/stixfonts", description: "Fontes para comunidade científica e técnica" },
-      { category: "Fontes", name: "Gentium", url: "https://github.com/SILInternational/gentium", description: "Primeira fonte OFL para scripts latino cirílico e grego" },
-      { category: "Fontes", name: "BC Sans", url: "https://github.com/bcgov/bc-sans", description: "Fonte para escrita indígena canadense" },
-      { category: "Jogos", name: "Flexbox Froggy", url: "https://flexboxfroggy.com", description: "Aprenda CSS Flexbox ajudando sapos" },
-      { category: "Jogos", name: "CSS Diner", url: "https://flukeout.github.io", description: "Domine seletores CSS com pratos e ingredientes" },
-      { category: "Jogos", name: "Grid Garden", url: "https://cssgridgarden.com", description: "Aprenda CSS Grid cultivando uma horta" },
-      { category: "Jogos", name: "JSRobot", url: "https://tantemalkah.at/jsrobot", description: "Controle um robô com comandos JavaScript" },
-      { category: "Jogos", name: "CodeCombat", url: "https://codecombat.com", description: "Escolha entre JavaScript ou Python e jogue" },
-      { category: "Jogos", name: "Untrusted", url: "https://alexnisnevich.github.io/untrusted", description: "Modifique código JavaScript para escapar de labirintos" },
-      { category: "Jogos", name: "Blockly Games", url: "https://blockly.games", description: "Jogos do Google com blocos visuais para lógica" },
-      { category: "Jogos", name: "Scratch", url: "https://scratch.mit.edu", description: "Crie animações jogos e histórias" },
-      { category: "Jogos", name: "Codewars", url: "https://www.codewars.com", description: "Desafios práticos em várias linguagens" },
-      { category: "Jogos", name: "Codingame", url: "https://www.codingame.com", description: "Plataforma de aprendizado e competição com puzzles e desafios" },
-      { category: "Jogos", name: "Battlesnake", url: "https://play.battlesnake.com", description: "Competição multiplayer baseada no jogo da cobrinha" },
-      { category: "Jogos", name: "AdventureLand", url: "https://adventure.land", description: "MMORPG experimental onde você programa com JavaScript" },
-      { category: "Jogos", name: "Artifacts MMO", url: "https://artifactsmmo.com", description: "Sandbox MMORPG controlado via API em qualquer linguagem" },
-      { category: "Jogos", name: "Vindinium", url: "https://www.codingame.com/multiplayer/bot-programming/vindinium", description: "Controle um herói via HTTP requests com scripts" },
-      { category: "Jogos", name: "RealTimeBattle", url: "http://realtimebattle.sourceforge.net", description: "Jogo de robôs que lutam entre si" },
-      { category: "Jogos", name: "Coder One", url: "https://www.gocoder.one", description: "Torneio de IA com jogo estilo Bomberman" },
-      { category: "Jogos", name: "Programming Game", url: "https://programming-game.com", description: "MMORPG de sobrevivência em tempo real via websockets" },
-      { category: "Jogos", name: "JavaScript Fight Club", url: "https://jsfight.club", description: "Guerra entre reis usando JavaScript" },
-      { category: "Jogos", name: "DeepestWorld", url: "https://deepestworld.com", description: "MMORPG no browser onde você programa com JavaScript" },
-      { category: "Jogos", name: "Code Games", url: "http://codegames.io/en", description: "Jogo de programação em tempo real com naves espaciais" },
-      { category: "Awesome", name: "Awesome Index", url: "https://github.com/tamnd/awesome-index", description: "Índice enriquecido com estrelas e atividade de várias listas awesome" },
-      { category: "Awesome", name: "Awesome-awesome-2", url: "https://github.com/fendouai/awesome-awesome-2", description: "Coletânea de listas awesome por linguagem" },
-      { category: "Awesome", name: "More Awesome", url: "https://github.com/fendouai/more-awesome", description: "Outra coletânea de listas awesome por linguagem" },
-      { category: "Awesome", name: "Awesome C", url: "https://github.com/aleksandar-todorovic/awesome-c", description: "Lista de recursos da linguagem C" },
-      { category: "Awesome", name: "Awesome C++", url: "https://github.com/fffaraz/awesome-cpp", description: "Lista de frameworks bibliotecas e recursos C++" },
-      { category: "Awesome", name: "Awesome C#", url: "https://github.com/uhub/awesome-c-sharp", description: "Lista de frameworks e bibliotecas C#" },
-      { category: "Awesome", name: "Awesome Clojure", url: "https://github.com/razum2um/awesome-clojure", description: "Lista de bibliotecas e recursos Clojure" },
-      { category: "Awesome", name: "Awesome Cobol", url: "https://github.com/dshimy/awesome-cobol", description: "Lista de recursos Cobol" },
-      { category: "Awesome", name: "Awesome CoffeeScript", url: "https://github.com/uhub/awesome-coffeescript", description: "Lista de frameworks CoffeeScript" },
-      { category: "Awesome", name: "Awesome D", url: "https://github.com/zhaopuming/awesome-d", description: "Lista de documentos frameworks e bibliotecas D" },
-      { category: "Awesome", name: "Awesome Dart", url: "https://github.com/yissachar/awesome-dart", description: "Lista de frameworks e bibliotecas Dart" },
-      { category: "Awesome", name: "Awesome Delphi", url: "https://github.com/Fr0sT-Brutal/awesome-delphi", description: "Lista de recursos Delphi" },
-      { category: "Awesome", name: "Awesome Elixir", url: "https://github.com/h4cc/awesome-elixir", description: "Lista de recursos Elixir" },
-      { category: "Awesome", name: "Awesome Erlang", url: "https://github.com/drobakowski/awesome-erlang", description: "Lista de recursos Erlang" },
-      { category: "Awesome", name: "Awesome Fortran", url: "https://github.com/rabbiabram/awesome-fortran", description: "Lista de recursos Fortran" },
-      { category: "Awesome", name: "Awesome Go", url: "https://github.com/avelino/awesome-go", description: "Lista de frameworks bibliotecas e software Go" },
-      { category: "Awesome", name: "Awesome Groovy", url: "https://github.com/kdabir/awesome-groovy", description: "Lista de recursos Groovy" },
-      { category: "Awesome", name: "Awesome Haskell", url: "https://github.com/krispo/awesome-haskell", description: "Lista de links frameworks e bibliotecas Haskell" },
-      { category: "Awesome", name: "Awesome Java", url: "https://github.com/akullpp/awesome-java", description: "Lista de recursos Java" },
-      { category: "Awesome", name: "Awesome JVM", url: "https://github.com/deephacks/awesome-jvm", description: "Lista de recursos relacionados à JVM" },
-      { category: "Awesome", name: "Awesome JavaScript", url: "https://github.com/sorrycc/awesome-javascript", description: "Lista de bibliotecas e recursos JavaScript" },
-      { category: "Awesome", name: "Awesome FP JS", url: "https://github.com/stoeffel/awesome-fp-js", description: "Programação funcional em JavaScript" },
-      { category: "Awesome", name: "Awesome Julia", url: "https://github.com/svaksha/Julia.jl", description: "Lista de recursos Julia" },
-      { category: "Awesome", name: "Awesome Kotlin", url: "https://github.com/KotlinBy/awesome-kotlin", description: "Lista de recursos Kotlin" },
-      { category: "Awesome", name: "Awesome Lua", url: "https://github.com/LewisJEllis/awesome-lua", description: "Lista de recursos Lua" },
-      { category: "Awesome", name: "Awesome Common Lisp", url: "https://github.com/CodyReichert/awesome-cl", description: "Lista de recursos Common Lisp" },
-      { category: "Awesome", name: "Awesome Scheme", url: "https://github.com/theodesp/awesome-scheme", description: "Lista de recursos Scheme" },
-      { category: "Awesome", name: "Awesome Racket", url: "https://github.com/avelino/awesome-racket", description: "Lista de recursos Racket" },
-      { category: "Awesome", name: "Awesome Nim", url: "https://github.com/VPashkov/awesome-nim", description: "Lista de recursos Nim" },
-      { category: "Awesome", name: "Awesome OCaml", url: "https://github.com/rizo/awesome-ocaml", description: "Lista de recursos OCaml" },
-      { category: "Awesome", name: "Awesome Perl", url: "https://github.com/hachiojipm/awesome-perl", description: "Lista de recursos Perl" },
-      { category: "Awesome", name: "Awesome PHP", url: "https://github.com/ziadoz/awesome-php", description: "Lista de recursos PHP" },
-      { category: "Awesome", name: "Awesome PureScript", url: "https://github.com/passy/awesome-purescript", description: "Lista de recursos PureScript" },
-      { category: "Awesome", name: "Awesome Python", url: "https://github.com/vinta/awesome-python", description: "Lista definitiva de bibliotecas e ferramentas Python" },
-      { category: "Awesome", name: "Awesome R", url: "https://github.com/qinwf/awesome-R", description: "Lista de recursos R" },
-      { category: "Awesome", name: "Awesome RShiny", url: "https://github.com/grabear/awesome-rshiny", description: "Lista de recursos R Shiny" },
-      { category: "Awesome", name: "Awesome Ruby", url: "https://github.com/markets/awesome-ruby", description: "Lista de bibliotecas ferramentas e frameworks Ruby" },
-      { category: "Awesome", name: "Awesome Rust", url: "https://github.com/kud1ing/awesome-rust", description: "Lista de código e recursos Rust" },
-      { category: "Awesome", name: "Awesome Scala", url: "https://github.com/lauris/awesome-scala", description: "Lista de recursos Scala" },
-      { category: "Awesome", name: "Awesome TypeScript", url: "https://github.com/dzharii/awesome-typescript", description: "Lista de recursos TypeScript" },
-      { category: "Awesome", name: "Awesome V", url: "https://github.com/vlang/awesome-v", description: "Lista de frameworks e bibliotecas V" },
-      { category: "Awesome", name: "Awesome Ada/SPARK", url: "https://github.com/ohenley/awesome-ada", description: "Lista de recursos Ada e SPARK" },
-      { category: "Awesome", name: "Awesome Bash", url: "https://github.com/awesome-lists/awesome-bash", description: "Lista de recursos Bash" },
-      { category: "Awesome", name: "Awesome ClojureScript", url: "https://github.com/hantuzun/awesome-clojurescript", description: "Lista de frameworks e bibliotecas ClojureScript" },
-      { category: "Awesome", name: "Awesome Coq", url: "https://github.com/coq-community/awesome-coq", description: "Lista de recursos Coq" },
-      { category: "Awesome", name: "Awesome Esolangs", url: "https://github.com/angrykoala/awesome-esolangs", description: "" }
-    ];
-  })();
+  import { tick } from 'svelte'
+  import { tools } from './lib/data/tools'
+  import {
+    categories,
+    categoryCounts,
+    categoryMap,
+    TOTAL_CATEGORIES,
+    TOTAL_TOOLS,
+    type CategoryMeta,
+  } from './lib/categories'
+  import { getNeedCount, getNeedTools, needs, type Need } from './lib/needs'
+  import { scoreTool, tokenize } from './lib/search'
+  import Icon from './lib/Icon.svelte'
+  import ToolCard from './lib/ToolCard.svelte'
 
-  // Language state - stored in localStorage
-  const storedLang = localStorage.getItem('app_lang');
-  if (storedLang) lang = selectedLang = storedLang;
+  type View = 'explore' | 'needs'
 
-  function setLanguage(newLang) {
-    lang = newLang;
-    selectedLang = newLang;
-    localStorage.setItem('app_lang', newLang);
+  const baseUrl = import.meta.env.BASE_URL
+
+  interface QuickLink {
+    label: string
+    type: 'category' | 'query'
+    value: string
   }
 
-  // Current category selection
-  let currentCategory = allLinks[0]?.category || null;
-  const currentLinks = allLinks.filter(l => l.category === currentCategory);
+  const PREVIEW_LIMIT = 6
 
-  // i18n translations
-  const translations = {
-    pt_BR: {
-      appTitle: "Ferramentas e Recursos para Desenvolvedores",
-      appSubtitle: "Uma coleção curada de links úteis para desenvolvedores",
-      allCategories: "Todas categorias",
-      searchPlaceholder: "Pesquisar links...",
-      noResults: "Nenhum link encontrado",
-      loadMore: "Carregar mais",
-      prevPage: "Anterior",
-      nextPage: "Próximo",
-      language: "Idioma",
-      portuguese: "Português",
-      english: "Inglês",
-      spanish: "Espanhol",
-      home: "Início",
-      copyright: "2024 Desenvolvedor. Todos os direitos reservados."
-    },
-    en: {
-      appTitle: "Developer Tools & Resources",
-      appSubtitle: "A curated collection of useful links for developers",
-      allCategories: "All categories",
-      searchPlaceholder: "Search links...",
-      noResults: "No links found",
-      loadMore: "Load more",
-      prevPage: "Previous page",
-      nextPage: "Next page",
-      language: "Language",
-      portuguese: "Portuguese",
-      english: "English",
-      spanish: "Spanish",
-      home: "Home",
-      copyright: "2024 Developer. All rights reserved."
-    },
-    es: {
-      appTitle: "Herramientas y Recursos para Desarrolladores",
-      appSubtitle: "Uma coleção curada de enlaces útiles para desarrolladores",
-      allCategories: "Todas as categorias",
-      searchPlaceholder: "Buscar enlaces...",
-      noResults: "No se encontraron enlaces",
-      loadMore: "Cargar más",
-      prevPage: "Anterior",
-      nextPage: "Siguiente",
-      language: "Idioma",
-      portuguese: "Portugués",
-      english: "Inglés",
-      spanish: "Español",
-      home: "Inicio",
-      copyright: "2024 Desenvolvedor. Todos os direitos reservados."
-    }
-  };
+  const quickLinks: QuickLink[] = [
+    { label: 'Gerar CPF/CNPJ', type: 'query', value: 'CPF' },
+    { label: 'IA para código', type: 'category', value: 'IA para Código' },
+    { label: 'Hospedar projeto', type: 'category', value: 'Hospedagem' },
+    { label: 'Testar APIs', type: 'query', value: 'API' },
+    { label: 'Fontes monoespaçadas', type: 'query', value: 'monoespaçada' },
+    { label: 'Jogos para aprender', type: 'category', value: 'Jogos' },
+  ]
 
-  const currentTrans = lang === 'en' ? translations.en : lang === 'es' ? translations.es : translations.pt_BR;
-
-  function t(key) {
-    return currentTrans[key];
+  function getInitialTheme(): 'dark' | 'light' {
+    if (typeof document === 'undefined') return 'dark'
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
   }
 
-  function tCategory(catKey) {
-    const cat = {
-      'Gerador de Documentos': { en: 'Document Generators', es: 'Generadores de Documentos', 'pt-BR': 'Geradores de Documentos' },
-      'IA para Código': { en: 'Code AI', es: 'IA para Código', 'pt-BR': 'IA para Código' },
-      'Hospedagem': { en: 'Hosting', es: 'Hosting', 'pt-BR': 'Hospedagem' },
-      'Banco de Dados e APIs': { en: 'Databases & APIs', es: 'Bases de Dados y APIs', 'pt-BR': 'Banco de Dados e APIs' },
-      'Produtividade': { en: 'Productivity', es: 'Productividad', 'pt-BR': 'Produtividade' },
-      'Fontes': { en: 'Fonts', es: 'Fuentes', 'pt-BR': 'Fontes' },
-      'Jogos': { en: 'Games', es: 'Juegos', 'pt-BR': 'Jogos' },
-      'Awesome': { en: 'Awesome', es: 'Awesome', 'pt-BR': 'Awesome' }
-    }[catKey];
+  let view = $state<View>('explore')
+  let category = $state('all')
+  let query = $state('')
+  let theme = $state<'dark' | 'light'>(getInitialTheme())
+  let selectedNeedId = $state<string | null>(needs[0]?.id ?? null)
+  let expandedCategories = $state<string[]>([])
 
-    if (cat) return cat[lang] || cat.en || catKey;
-    return catKey;
+  let searchInput: HTMLInputElement | undefined = $state()
+  let catalogEl: HTMLDivElement | undefined = $state()
+  let needsEl: HTMLDivElement | undefined = $state()
+  let needResultsEl: HTMLDivElement | undefined = $state()
+  let hasAutoScrolledForQuery = false
+
+  const tokens = $derived(tokenize(query))
+  const isSearching = $derived(tokens.length > 0)
+  const activeCategory = $derived(
+    category === 'all' ? null : (categoryMap[category] ?? null),
+  )
+  const hasFilters = $derived(isSearching || category !== 'all')
+
+  const filteredTools = $derived.by(() => {
+    const inCategory =
+      category === 'all' ? tools : tools.filter((tool) => tool.category === category)
+
+    if (tokens.length === 0) return inCategory
+
+    return inCategory
+      .map((tool, index) => ({ tool, index, score: scoreTool(tool, tokens) }))
+      .filter((entry) => entry.score >= 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map((entry) => entry.tool)
+  })
+
+  const groupedTools = $derived.by(() => {
+    if (isSearching) return [] as { meta: CategoryMeta; tools: typeof tools }[]
+
+    if (category !== 'all') {
+      const meta = categoryMap[category]
+      return meta ? [{ meta, tools: filteredTools }] : []
+    }
+
+    return categories
+      .map((meta) => ({
+        meta,
+        tools: filteredTools.filter((tool) => tool.category === meta.name),
+      }))
+      .filter((group) => group.tools.length > 0)
+  })
+
+  const selectedNeed = $derived<Need | null>(
+    needs.find((need) => need.id === selectedNeedId) ?? needs[0] ?? null,
+  )
+  const selectedNeedTools = $derived(selectedNeed ? getNeedTools(selectedNeed) : [])
+  const selectedNeedMeta = $derived(
+    selectedNeed ? (categoryMap[selectedNeed.category] ?? null) : null,
+  )
+
+  const groupedSections = $derived(
+    groupedTools.map((group) => {
+      const isExpanded = expandedCategories.includes(group.meta.name)
+      const showAll = category !== 'all' || isExpanded
+      return {
+        meta: group.meta,
+        tools: group.tools,
+        isExpanded,
+        visibleTools: showAll ? group.tools : group.tools.slice(0, PREVIEW_LIMIT),
+      }
+    }),
+  )
+
+  const needCards = $derived(
+    needs.map((need) => ({
+      need,
+      meta: categoryMap[need.category],
+      count: getNeedCount(need),
+      active: selectedNeed?.id === need.id,
+    })),
+  )
+
+  $effect(() => {
+    if (typeof document === 'undefined') return
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    try {
+      localStorage.setItem('fordev-theme', theme)
+    } catch {
+      // localStorage unavailable (e.g. restricted private mode)
+    }
+  })
+
+  $effect(() => {
+    function handleKeydown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null
+      const isTyping =
+        !!target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+
+      const isShortcut =
+        (event.key === '/' && !isTyping) ||
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')
+
+      if (isShortcut) {
+        event.preventDefault()
+        view = 'explore'
+        searchInput?.focus()
+        searchInput?.select()
+        return
+      }
+
+      if (event.key === 'Escape' && target === searchInput) {
+        if (query) {
+          query = ''
+          hasAutoScrolledForQuery = false
+        } else {
+          searchInput?.blur()
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeydown)
+    return () => window.removeEventListener('keydown', handleKeydown)
+  })
+
+  function toggleTheme() {
+    theme = theme === 'dark' ? 'light' : 'dark'
+  }
+
+  async function scrollToCatalog() {
+    await tick()
+    catalogEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  async function setView(nextView: View) {
+    view = nextView
+    if (nextView === 'needs') {
+      query = ''
+      hasAutoScrolledForQuery = false
+    }
+    await tick()
+    if (nextView === 'needs') {
+      needsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      catalogEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  function handleLogoClick(event: MouseEvent) {
+    event.preventDefault()
+    view = 'explore'
+    category = 'all'
+    query = ''
+    hasAutoScrolledForQuery = false
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function scrollToResultsOnEnter(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+      ;(event.currentTarget as HTMLInputElement).blur()
+      void scrollToCatalog()
+    }
+  }
+
+  function setCategory(name: string, shouldScroll = true) {
+    category = name
+    view = 'explore'
+    if (shouldScroll) void scrollToCatalog()
+  }
+
+  function clearSearch() {
+    query = ''
+    hasAutoScrolledForQuery = false
+    searchInput?.focus()
+  }
+
+  function clearFilters() {
+    query = ''
+    category = 'all'
+    hasAutoScrolledForQuery = false
+  }
+
+  function handleSearchInput(event: Event) {
+    const value = (event.currentTarget as HTMLInputElement).value
+    if (view === 'needs' && value.trim().length > 0) {
+      view = 'explore'
+      category = 'all'
+    }
+
+    if (value.trim().length === 0) {
+      hasAutoScrolledForQuery = false
+    } else if (!hasAutoScrolledForQuery && typeof window !== 'undefined') {
+      hasAutoScrolledForQuery = true
+      // On desktop, scroll to results as soon as the first character is typed.
+      if (window.innerWidth >= 1024) void scrollToCatalog()
+    }
+  }
+
+  function applyQuickLink(link: QuickLink) {
+    view = 'explore'
+    if (link.type === 'category') {
+      category = link.value
+      query = ''
+      hasAutoScrolledForQuery = false
+    } else {
+      category = 'all'
+      query = link.value
+      hasAutoScrolledForQuery = true
+    }
+    void scrollToCatalog()
+  }
+
+  function toggleCategoryExpand(name: string) {
+    expandedCategories = expandedCategories.includes(name)
+      ? expandedCategories.filter((item) => item !== name)
+      : [...expandedCategories, name]
+  }
+
+  async function selectNeed(id: string) {
+    selectedNeedId = id
+    await tick()
+    needResultsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  function openCategoryFromNeed() {
+    if (!selectedNeed) return
+    view = 'explore'
+    query = ''
+    category = selectedNeed.category
+    void scrollToCatalog()
   }
 </script>
 
-<div style="min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; background: #0d0d0d; color: #e0e0e0;">
-  <!-- Header -->
-  <header style="border-bottom: 1px solid #303030; background: #181818; padding: 1rem 2rem;">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-between;">
-      <h1 style="font-size: 1.5rem; font-weight: 600; margin: 0;">{t('appTitle')}</h1>
-      <p style="font-size: 0.875rem; color: #888; margin: 0;">{t('appSubtitle')}</p>
+<div class="flex min-h-screen flex-col">
+  <header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/80 backdrop-blur-xl">
+    <div
+      class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+    >
+      <a
+        href={baseUrl}
+        onclick={handleLogoClick}
+        class="group flex items-center gap-2.5"
+        aria-label="ForDev — voltar ao início"
+      >
+        <span
+          class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/25 transition-transform group-hover:scale-105"
+        >
+          <Icon name="code" size={18} strokeWidth={2.5} />
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-ink">
+          For<span
+            class="bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-violet-400"
+            >Dev</span
+          >
+        </span>
+      </a>
 
-      <select bind:value={selectedLang} onchange={(e) => { const val = (e.target as HTMLSelectElement).value; setLanguage(val); }} >
-        <option value="pt-BR">Português</option>
-        <option value="en">English</option>
-        <option value="es">Español</option>
-      </select>
+      <nav
+        class="flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1 shadow-sm backdrop-blur"
+        aria-label="Navegação principal"
+      >
+        <button
+          type="button"
+          onclick={() => setView('explore')}
+          aria-pressed={view === 'explore'}
+          aria-label="Explorar ferramentas"
+          title="Explorar ferramentas"
+          class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+            view === 'explore'
+              ? 'bg-ink text-canvas shadow-sm'
+              : 'text-muted hover:text-ink'
+          }`}
+        >
+          <Icon name="grid" size={14} />
+          <span class="hidden sm:inline">Explorar</span>
+        </button>
+        <button
+          type="button"
+          onclick={() => setView('needs')}
+          aria-pressed={view === 'needs'}
+          aria-label="Encontrar por necessidade"
+          title="Encontrar por necessidade"
+          class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+            view === 'needs'
+              ? 'bg-ink text-canvas shadow-sm'
+              : 'text-muted hover:text-ink'
+          }`}
+        >
+          <Icon name="compass" size={14} />
+          <span class="hidden sm:inline">Por necessidade</span>
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        onclick={toggleTheme}
+        class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
+        aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+        title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+      >
+        <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+      </button>
     </div>
   </header>
 
-  <!-- Main content -->
-  <main style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
-    {#if currentCategory}
-      <div style="margin-bottom: 2rem; color: #646cff; font-size: 0.875rem; margin-bottom: 0.5rem;">
-        Todas categorias: {tCategory(currentCategory)}
+  <div class="flex-1">
+    <section class="relative overflow-hidden border-b border-line/60">
+      <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="hero-glow-1 pointer-events-none absolute" aria-hidden="true"></div>
+      <div class="hero-glow-2 pointer-events-none absolute" aria-hidden="true"></div>
+
+      <div
+        class="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24"
+      >
+        <div class="mx-auto max-w-5xl text-center">
+          <div
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted shadow-sm backdrop-blur"
+          >
+            <span class="relative flex size-2">
+              <span
+                class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70"
+              ></span>
+              <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+            </span>
+            {TOTAL_TOOLS} ferramentas · {TOTAL_CATEGORIES} categorias · curadoria para devs
+          </div>
+
+          <h1
+            class="mx-auto max-w-3xl text-balance text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+          >
+            Encontre a ferramenta certa
+            <span
+              class="block bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-300 sm:inline"
+              >em segundos.</span
+            >
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+            Uma coleção curada de ferramentas e recursos para desenvolvedores — de IA
+            para código a fontes, hospedagem, bancos de dados e APIs.
+          </p>
+
+          <div class="relative mx-auto mt-8 max-w-2xl">
+            <div
+              class="absolute -inset-1 rounded-[1.35rem] bg-gradient-to-r from-indigo-500/25 via-violet-500/25 to-cyan-400/25 opacity-70 blur-xl transition-opacity focus-within:opacity-100"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="relative flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xl shadow-black/5 transition-colors focus-within:border-indigo-400/60 dark:shadow-black/30 sm:px-5 sm:py-3.5"
+            >
+              <Icon name="search" size={20} className="shrink-0 text-muted" />
+              <input
+                bind:this={searchInput}
+                bind:value={query}
+                oninput={handleSearchInput}
+                onkeydown={scrollToResultsOnEnter}
+                type="search"
+                placeholder="Buscar ferramenta ou categoria..."
+                class="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted/70 [&::-webkit-search-cancel-button]:hidden"
+                aria-label="Buscar ferramentas"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              {#if query}
+                <button
+                  type="button"
+                  onclick={clearSearch}
+                  class="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink"
+                  aria-label="Limpar busca"
+                >
+                  <Icon name="x" size={16} />
+                </button>
+              {:else}
+                <kbd
+                  class="hidden h-7 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 px-2.5 font-mono text-xs font-medium text-muted sm:inline-flex"
+                  title="Pressione / para buscar"
+                >
+                  /
+                </kbd>
+              {/if}
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-[0.8rem]">
+            <span class="mr-1 text-muted/80">Tente buscar:</span>
+            {#each quickLinks as link (link.label)}
+              <button
+                type="button"
+                onclick={() => applyQuickLink(link)}
+                class="rounded-full border border-line bg-surface/70 px-3 py-1.5 font-medium text-muted transition hover:border-indigo-400/40 hover:bg-surface hover:text-ink"
+              >
+                {link.label}
+              </button>
+            {/each}
+          </div>
+        </div>
       </div>
-    {/if}
+    </section>
 
-    {#if currentCategory}
-      <!-- Links grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
-        {#each currentLinks as link}
-          <a href="{link.url}" target="_blank" rel="noopener noreferrer" class="link-card" style="background: #252526; border: 1px solid #3f3f46; border-radius: 8px; padding: 1.5rem; text-decoration: none; display: block;">
-            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; color: #e0e0e0;">{link.name}</h3>
-            <p style="font-size: 0.875rem; color: #888; line-height: 1.4;">{link.description}</p>
-          </a>
-        {/each}
+    <main class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+      {#if view === 'explore'}
+        <div bind:this={catalogEl} class="scroll-mt-24">
+          <!-- Category filters on mobile -->
+          <div class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar lg:hidden">
+            <button
+              type="button"
+              onclick={() => setCategory('all')}
+              aria-pressed={category === 'all'}
+              class={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                category === 'all'
+                  ? 'border-transparent bg-ink font-semibold text-canvas'
+                  : 'border-line bg-surface text-muted'
+              }`}
+            >
+              Todas ({TOTAL_TOOLS})
+            </button>
+            {#each categories as cat (cat.name)}
+              <button
+                type="button"
+                onclick={() => setCategory(cat.name)}
+                aria-pressed={category === cat.name}
+                style={`--cat: ${cat.color}`}
+                class={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  category === cat.name
+                    ? 'border-[color-mix(in_srgb,var(--cat)_50%,transparent)] bg-[color-mix(in_srgb,var(--cat)_18%,transparent)] font-semibold text-ink'
+                    : 'border-line bg-surface text-muted'
+                }`}
+              >
+                <span class="size-1.5 rounded-full" style={`background: ${cat.color}`}></span>
+                {cat.name} ({categoryCounts[cat.name]})
+              </button>
+            {/each}
+          </div>
+
+          <div class="grid gap-8 lg:grid-cols-[276px_minmax(0,1fr)]">
+            <!-- Sidebar desktop -->
+            <aside class="hidden lg:block">
+              <div class="sticky top-24 space-y-4">
+                <nav
+                  class="rounded-2xl border border-line bg-surface p-3"
+                  aria-label="Filtrar por categoria"
+                >
+                  <p
+                    class="px-3 pb-2 pt-1 text-[0.68rem] font-semibold uppercase tracking-wider text-muted"
+                  >
+                    Categorias
+                  </p>
+                  <ul class="space-y-1">
+                    <li>
+                      <button
+                        type="button"
+                        onclick={() => setCategory('all')}
+                        aria-pressed={category === 'all'}
+                        class={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
+                          category === 'all'
+                            ? 'bg-indigo-500/10 font-semibold text-indigo-600 dark:text-indigo-300'
+                            : 'text-muted hover:bg-surface-2 hover:text-ink'
+                        }`}
+                      >
+                        <Icon name="grid" size={16} className="shrink-0" />
+                        <span class="flex-1 truncate">Todas as ferramentas</span>
+                        <span
+                          class="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 text-[0.68rem] font-medium text-muted"
+                          >{TOTAL_TOOLS}</span
+                        >
+                      </button>
+                    </li>
+                    {#each categories as cat (cat.name)}
+                      <li>
+                        <button
+                          type="button"
+                          onclick={() => setCategory(cat.name)}
+                          aria-pressed={category === cat.name}
+                          style={`--cat: ${cat.color}`}
+                          class={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
+                            category === cat.name
+                              ? 'bg-[color-mix(in_srgb,var(--cat)_14%,transparent)] font-semibold text-ink'
+                              : 'text-muted hover:bg-surface-2 hover:text-ink'
+                          }`}
+                        >
+                          <span style={`color: ${cat.color}`} class="shrink-0">
+                            <Icon name={cat.icon} size={16} />
+                          </span>
+                          <span class="flex-1 truncate">{cat.name}</span>
+                          <span
+                            class="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 text-[0.68rem] font-medium text-muted"
+                            >{categoryCounts[cat.name]}</span
+                          >
+                        </button>
+                      </li>
+                    {/each}
+                  </ul>
+                </nav>
+
+                <div
+                  class="rounded-2xl border border-line bg-gradient-to-br from-indigo-500/10 via-violet-500/5 to-cyan-400/10 p-4"
+                >
+                  <div class="flex items-center gap-2">
+                    <Icon name="lightbulb" size={16} className="text-indigo-500 dark:text-indigo-300" />
+                    <p class="text-sm font-semibold text-ink">Não sabe o que procura?</p>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                    Escolha um objetivo e veja ferramentas recomendadas para cada
+                    necessidade.
+                  </p>
+                  <button
+                    type="button"
+                    onclick={() => setView('needs')}
+                    class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:opacity-90"
+                  >
+                    Encontrar por necessidade
+                    <Icon name="arrow-right" size={13} />
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Tool list -->
+            <div class="min-w-0">
+              <div
+                class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div class="flex flex-wrap items-center gap-2" aria-live="polite">
+                  {#if isSearching}
+                    <p class="text-sm text-muted">
+                      <span class="font-semibold text-ink">{filteredTools.length}</span>
+                      {filteredTools.length === 1 ? 'resultado' : 'resultados'} para
+                      <span class="font-medium text-ink">“{query.trim()}”</span>
+                    </p>
+                  {:else if activeCategory}
+                    <p class="text-sm text-muted">
+                      <span class="font-semibold text-ink">{filteredTools.length}</span>
+                      {filteredTools.length === 1 ? 'ferramenta' : 'ferramentas'} em
+                      <span class="font-medium text-ink">{activeCategory.name}</span>
+                    </p>
+                  {:else}
+                    <p class="text-sm text-muted">
+                      <span class="font-semibold text-ink">{TOTAL_TOOLS}</span> ferramentas em
+                      <span class="font-semibold text-ink">{TOTAL_CATEGORIES}</span> categorias
+                    </p>
+                  {/if}
+                </div>
+
+                {#if hasFilters}
+                  <button
+                    type="button"
+                    onclick={clearFilters}
+                    class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-line hover:text-ink sm:self-auto"
+                  >
+                    <Icon name="x" size={13} />
+                    Limpar filtros
+                  </button>
+                {/if}
+              </div>
+
+              {#if isSearching && (query.trim() !== '' || activeCategory)}
+                <div class="mb-5 flex flex-wrap items-center gap-2">
+                  {#if isSearching}
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs text-muted"
+                    >
+                      Busca:
+                      <strong class="font-semibold text-ink">{query.trim()}</strong>
+                      <button
+                        type="button"
+                        onclick={clearSearch}
+                        class="flex size-5 items-center justify-center rounded-full transition hover:bg-surface-2 hover:text-ink"
+                        aria-label="Remover busca"
+                      >
+                        <Icon name="x" size={12} />
+                      </button>
+                    </span>
+                  {/if}
+                  {#if activeCategory}
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs text-muted"
+                      style={`--cat: ${activeCategory.color}`}
+                    >
+                      Categoria:
+                      <strong class="font-semibold text-ink">{activeCategory.name}</strong>
+                      <button
+                        type="button"
+                        onclick={() => setCategory('all', false)}
+                        class="flex size-5 items-center justify-center rounded-full transition hover:bg-surface-2 hover:text-ink"
+                        aria-label="Remover filtro de categoria"
+                      >
+                        <Icon name="x" size={12} />
+                      </button>
+                    </span>
+                  {/if}
+                </div>
+              {/if}
+
+              {#if isSearching}
+                {#if filteredTools.length > 0}
+                  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {#each filteredTools as tool (tool.id)}
+                      <ToolCard {tool} {tokens} />
+                    {/each}
+                  </div>
+                {:else}
+                  <div
+                    class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line bg-surface/50 px-6 py-16 text-center"
+                  >
+                    <div
+                      class="flex size-14 items-center justify-center rounded-2xl bg-surface-2 text-muted"
+                    >
+                      <Icon name="search" size={24} />
+                    </div>
+                    <h2 class="mt-4 text-lg font-semibold text-ink">
+                      Nenhuma ferramenta encontrada
+                    </h2>
+                    <p class="mt-1 max-w-md text-sm leading-relaxed text-muted">
+                      Não encontramos resultados para
+                      <span class="font-medium text-ink">“{query.trim()}”</span>
+                      {#if activeCategory}em {activeCategory.name}{/if}. Tente outro termo ou
+                      explore as sugestões abaixo.
+                    </p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onclick={clearFilters}
+                        class="rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-canvas transition hover:opacity-90"
+                      >
+                        Limpar filtros
+                      </button>
+                      {#each quickLinks.slice(0, 3) as link (link.label)}
+                        <button
+                          type="button"
+                          onclick={() => applyQuickLink(link)}
+                          class="rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition hover:text-ink"
+                        >
+                          {link.label}
+                        </button>
+                      {/each}
+                    </div>
+                  </div>
+                {/if}
+              {:else}
+                <div class="space-y-12">
+                  {#each groupedSections as group (group.meta.name)}
+                    <section style={`--cat: ${group.meta.color}`} class="scroll-mt-24">
+                      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                          <span
+                            class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--cat)_25%,transparent)] bg-[color-mix(in_srgb,var(--cat)_12%,transparent)] text-[var(--cat)]"
+                          >
+                            <Icon name={group.meta.icon} size={22} />
+                          </span>
+                          <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                              <h2 class="text-xl font-bold tracking-tight text-ink">
+                                {group.meta.name}
+                              </h2>
+                              <span
+                                class="inline-flex items-center rounded-full border border-line bg-surface px-2 py-0.5 text-[0.7rem] font-semibold text-muted"
+                                >{group.tools.length}</span
+                              >
+                            </div>
+                            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+                              {group.meta.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        {#if category === 'all' && group.tools.length > PREVIEW_LIMIT}
+                          <button
+                            type="button"
+                            onclick={() => toggleCategoryExpand(group.meta.name)}
+                            aria-expanded={group.isExpanded}
+                            class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-[color-mix(in_srgb,var(--cat)_45%,transparent)] hover:text-ink"
+                          >
+                            {group.isExpanded
+                              ? 'Mostrar menos'
+                              : `Ver todas (${group.tools.length})`}
+                            <Icon
+                              name="chevron-down"
+                              size={14}
+                              className={`transition-transform ${group.isExpanded ? 'rotate-180' : ''}`}
+                            />
+                          </button>
+                        {/if}
+                      </div>
+
+                      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {#each group.visibleTools as tool (tool.id)}
+                          <ToolCard {tool} {tokens} />
+                        {/each}
+                      </div>
+                    </section>
+                  {/each}
+                </div>
+              {/if}
+            </div>
+          </div>
+        </div>
+      {:else}
+        <div bind:this={needsEl} class="scroll-mt-24">
+          <div class="mb-8 max-w-2xl">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted"
+            >
+              <Icon name="compass" size={13} />
+              Guia por necessidade
+            </span>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              O que você precisa fazer hoje?
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Escolha um objetivo e veja uma seleção de ferramentas recomendadas para ele.
+              Você também pode buscar diretamente no catálogo pelo campo acima.
+            </p>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {#each needCards as card (card.need.id)}
+              <button
+                type="button"
+                onclick={() => selectNeed(card.need.id)}
+                aria-pressed={card.active}
+                style={`--cat: ${card.meta?.color ?? '#818cf8'}`}
+                class={`group relative flex h-full items-start gap-3.5 rounded-2xl border p-4 text-left transition duration-200 ${
+                  card.active
+                    ? 'border-[color-mix(in_srgb,var(--cat)_55%,transparent)] bg-[color-mix(in_srgb,var(--cat)_9%,var(--surface))] shadow-[0_12px_35px_-22px_var(--cat)]'
+                    : 'border-line bg-surface hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--cat)_35%,transparent)]'
+                }`}
+              >
+                <span
+                  class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--cat)_25%,transparent)] bg-[color-mix(in_srgb,var(--cat)_12%,transparent)] text-[var(--cat)]"
+                >
+                  <Icon name={card.need.icon} size={20} />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="block text-sm font-semibold leading-snug text-ink">
+                      {card.need.title}
+                    </span>
+                    {#if card.active}
+                      <span
+                        class="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--cat)] text-slate-950"
+                      >
+                        <Icon name="check" size={12} strokeWidth={3} />
+                      </span>
+                    {/if}
+                  </span>
+                  <span class="mt-1 block text-xs leading-relaxed text-muted">
+                    {card.need.description}
+                  </span>
+                  <span
+                    class="mt-2.5 inline-flex items-center gap-1 text-[0.7rem] font-semibold text-[var(--cat)]"
+                  >
+                    {card.count} {card.count === 1 ? 'ferramenta' : 'ferramentas'}
+                    <Icon name="chevron-right" size={12} />
+                  </span>
+                </span>
+              </button>
+            {/each}
+          </div>
+
+          {#if selectedNeed && selectedNeedMeta}
+            <div bind:this={needResultsEl} class="mt-10 scroll-mt-24">
+              <div
+                class="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6"
+                style={`--cat: ${selectedNeedMeta.color}`}
+              >
+                <div class="flex items-start gap-3.5">
+                  <span
+                    class="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--cat)_25%,transparent)] bg-[color-mix(in_srgb,var(--cat)_12%,transparent)] text-[var(--cat)]"
+                  >
+                    <Icon name={selectedNeed.icon} size={22} />
+                  </span>
+                  <div>
+                    <p
+                      class="text-[0.68rem] font-semibold uppercase tracking-wider text-[var(--cat)]"
+                    >
+                      Recomendadas para você
+                    </p>
+                    <h3 class="mt-0.5 text-xl font-bold tracking-tight text-ink">
+                      {selectedNeed.title}
+                    </h3>
+                    <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+                      {selectedNeed.description}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick={openCategoryFromNeed}
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-[color-mix(in_srgb,var(--cat)_45%,transparent)]"
+                >
+                  Abrir categoria no catálogo
+                  <Icon name="arrow-right" size={14} />
+                </button>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {#each selectedNeedTools as tool (tool.id)}
+                  <ToolCard {tool} />
+                {/each}
+              </div>
+            </div>
+          {/if}
+        </div>
+      {/if}
+    </main>
+  </div>
+
+  <footer class="border-t border-line bg-surface/40">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white"
+        >
+          <Icon name="code" size={16} strokeWidth={2.5} />
+        </span>
+        <div>
+          <p class="text-sm font-bold tracking-tight text-ink">ForDev</p>
+          <p class="text-xs text-muted">Ferramentas e recursos para desenvolvedores.</p>
+        </div>
       </div>
-    {/if}
 
-    {#if !currentCategory && allLinks.length > 0}
-      <p style="color: #6b7280; font-size: 0.875rem; text-align: center; margin: 3rem 0;">{t('allCategories')}</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
-        {#each allLinks.slice(0, 16) as link}
-          <a href="{link.url}" target="_blank" rel="noopener noreferrer" class="link-preview" style="background: #252526; border: 1px solid #3f3f46; border-radius: 6px; padding: 0.75rem; text-decoration: none; display: block; color: #e0e0e0; font-size: 0.875rem;">
-            <div style="font-weight: 500; margin-bottom: 0.25rem;">{link.name}</div>
-            <div style="font-size: 0.75rem; color: #6b7280;">{link.category}</div>
-          </a>
-        {/each}
+      <div
+        class="flex flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:gap-4"
+      >
+        <span>{TOTAL_TOOLS} ferramentas em {TOTAL_CATEGORIES} categorias</span>
+        <span class="hidden text-line sm:inline">•</span>
+        <button
+          type="button"
+          onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          class="inline-flex items-center gap-1 self-start font-medium text-muted transition hover:text-ink sm:self-auto"
+        >
+          Voltar ao topo
+          <Icon name="arrow-up-right" size={13} className="-rotate-45" />
+        </button>
       </div>
-    {/if}
-
-    {#if !currentCategory && allLinks.length > 0}
-      <p style="color: #6b7280; font-size: 0.875rem; text-align: center; margin: 3rem 0;">Selecione uma categoria acima</p>
-    {/if}
-  </main>
-
-  <!-- Footer -->
-  <footer style="border-top: 1px solid #303030; background: #181818; padding: 1.5rem 2rem; margin-top: 4rem; font-size: 0.875rem; color: #6b7280; text-align: center;">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <p>{t('copyright')}</p>
     </div>
   </footer>
 </div>
-
-<style>
-  .link-card:hover { border-color: #646cff; box-shadow: 0 4px 12px rgba(100, 109, 255, 0.15); }
-  .link-preview:hover { border-color: #646cff; }
-  :global(.primary) { color: #646cff; }
-</style>

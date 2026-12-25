@@ -22,4 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-*.csv
+
+# Planilha de dados do projeto (fonte das ferramentas)
+!./scripts/data.csv
