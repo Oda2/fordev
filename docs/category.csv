@@ -1,0 +1,47 @@
+Categoria,Subcategoria
+Gerador de Documentos,CPF / CNPJ / RG
+Gerador de Documentos,Dados Falsos para Testes
+IA,Código
+IA,Vídeo
+IA,Imagem
+IA,Áudio / Música / Voz
+IA,Texto / Escrita / Tradução
+IA,Transcrição / Legendas
+IA,Design / UI / Prototipagem
+IA,Agentes / Frameworks
+Hospedagem,Frontend / Estático
+Hospedagem,Backend / Serverless
+Hospedagem,Banco de Dados como Serviço
+Hospedagem,Autenticação e BaaS
+Banco de Dados e APIs,Clientes de Banco de Dados
+Banco de Dados e APIs,ORM
+Banco de Dados e APIs,Clientes de API
+Banco de Dados e APIs,Mock de API
+Banco de Dados e APIs,Webhook
+Banco de Dados e APIs,Testes de Browser
+Banco de Dados e APIs,Qualidade de Código
+Produtividade,Documentação de API
+Produtividade,Formatação e Validação
+Produtividade,Listas de APIs Públicas
+Fontes,Webfonts
+Fontes,Fontes Gratuitas
+Fontes,Fontes para Desenvolvedores
+Fontes,Fontes Open-Source
+Fontes,Fontes Não-Latinas
+Jogos,CSS / Layout
+Jogos,JavaScript
+Jogos,Block-based
+Jogos,Desafios de Código
+Jogos,MMORPG / Multiplayer
+Awesome,Índices e Coletâneas
+Awesome,Por Linguagem
+Websec,Scanner de Vulnerabilidades (DAST)
+Websec,Cabeçalhos de Segurança HTTP
+Websec,CORS
+Websec,Análise de Dependências (SCA)
+Websec,Cabeçalhos de E-mail (SPF/DKIM/DMARC)
+Websec,SAML / OAuth / OIDC
+Websec,WebAuthn / Passkey
+Websec,X.509 / Certificados / TLS
+Websec,Payloads XSS / SQLi / SSRF
+Websec,Exposição de Informações (.git / .env / backups)

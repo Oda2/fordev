@@ -27,7 +27,7 @@ export const needs: Need[] = [
     description:
       'Assistentes, editores e agentes autônomos para escrever, revisar e testar código.',
     icon: 'sparkles',
-    category: 'IA para Código',
+    category: 'IA',
   },
   {
     id: 'hospedagem',
@@ -44,7 +44,7 @@ export const needs: Need[] = [
       'Clientes HTTP, servidores mock e captura de webhooks para validar suas integrações.',
     icon: 'zap',
     category: 'Banco de Dados e APIs',
-    toolNames: ['Bruno', 'Hoppscotch', 'Mockoon', 'Postman', 'JSONPlaceholder', 'Webhook.site'],
+    toolNames: ['Bruno', 'Hoppscotch', 'Mockoon', 'Postman', 'Microcks', 'Webhook.site'],
   },
   {
     id: 'banco-dados',
@@ -53,16 +53,16 @@ export const needs: Need[] = [
       'Clientes SQL/NoSQL, ORMs type-safe e bancos serverless para o seu projeto.',
     icon: 'database',
     category: 'Banco de Dados e APIs',
-    toolNames: ['DBeaver Community', 'Prisma', 'Supabase', 'Neon', 'Turso', 'Cloudflare D1'],
+    toolNames: ['pgAdmin', 'Prisma', 'Supabase', 'Neon', 'Turso', 'Cloudflare D1'],
   },
   {
     id: 'json-docs',
     title: 'Validar JSON e consultar documentação',
     description:
-      'Utilitários para formatar e comparar JSON, docs de APIs e catálogo de APIs públicas.',
+      'Utilitários para validar JSON, documentar APIs e consultar catálogos de APIs públicas.',
     icon: 'file-text',
     category: 'Produtividade',
-    toolNames: ['BestJSON', 'DevDocs', 'Public APIs'],
+    toolNames: ['stury', 'superform', 'Spectral', 'Stoplight', 'Public APIs (public-apis)'],
   },
   {
     id: 'seguranca',

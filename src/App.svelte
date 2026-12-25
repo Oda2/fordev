@@ -5,35 +5,28 @@
     categories,
     categoryCounts,
     categoryMap,
+    groupToolsBySubcategory,
     TOTAL_CATEGORIES,
     TOTAL_TOOLS,
     type CategoryMeta,
   } from './lib/categories'
   import { getNeedCount, getNeedTools, needs, type Need } from './lib/needs'
-  import { scoreTool, tokenize } from './lib/search'
   import Icon from './lib/Icon.svelte'
   import ToolCard from './lib/ToolCard.svelte'
+  import CommandPalette from './lib/CommandPalette.svelte'
+  import InternalToolView from './lib/InternalToolView.svelte'
+  import { getInternalSubTool, internalTools, type InternalToolId } from './lib/tools'
 
-  type View = 'explore' | 'needs'
+  type View = 'explore' | 'needs' | 'tools'
 
   const baseUrl = import.meta.env.BASE_URL
 
-  interface QuickLink {
-    label: string
-    type: 'category' | 'query'
-    value: string
-  }
-
   const PREVIEW_LIMIT = 6
 
-  const quickLinks: QuickLink[] = [
-    { label: 'Gerar CPF/CNPJ', type: 'query', value: 'CPF' },
-    { label: 'IA para código', type: 'category', value: 'IA para Código' },
-    { label: 'Hospedar projeto', type: 'category', value: 'Hospedagem' },
-    { label: 'Testar APIs', type: 'query', value: 'API' },
-    { label: 'Fontes monoespaçadas', type: 'query', value: 'monoespaçada' },
-    { label: 'Jogos para aprender', type: 'category', value: 'Jogos' },
-  ]
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
+  const shortcutLabel = isMac ? '⌘ K' : 'Ctrl K'
 
   function getInitialTheme(): 'dark' | 'light' {
     if (typeof document === 'undefined') return 'dark'
@@ -42,40 +35,30 @@
 
   let view = $state<View>('explore')
   let category = $state('all')
-  let query = $state('')
   let theme = $state<'dark' | 'light'>(getInitialTheme())
   let selectedNeedId = $state<string | null>(needs[0]?.id ?? null)
   let expandedCategories = $state<string[]>([])
+  let paletteOpen = $state(false)
+  let paletteQuery = $state('')
+  let activeTool = $state<InternalToolId>('base64.encode')
+  let toolModalOpen = $state(false)
 
-  let searchInput: HTMLInputElement | undefined = $state()
+  const activeToolEntry = $derived(getInternalSubTool(activeTool))
+
   let catalogEl: HTMLDivElement | undefined = $state()
   let needsEl: HTMLDivElement | undefined = $state()
   let needResultsEl: HTMLDivElement | undefined = $state()
-  let hasAutoScrolledForQuery = false
+  let toolsEl: HTMLDivElement | undefined = $state()
 
-  const tokens = $derived(tokenize(query))
-  const isSearching = $derived(tokens.length > 0)
   const activeCategory = $derived(
     category === 'all' ? null : (categoryMap[category] ?? null),
   )
-  const hasFilters = $derived(isSearching || category !== 'all')
 
-  const filteredTools = $derived.by(() => {
-    const inCategory =
-      category === 'all' ? tools : tools.filter((tool) => tool.category === category)
-
-    if (tokens.length === 0) return inCategory
-
-    return inCategory
-      .map((tool, index) => ({ tool, index, score: scoreTool(tool, tokens) }))
-      .filter((entry) => entry.score >= 0)
-      .sort((a, b) => b.score - a.score || a.index - b.index)
-      .map((entry) => entry.tool)
-  })
+  const filteredTools = $derived(
+    category === 'all' ? tools : tools.filter((tool) => tool.category === category),
+  )
 
   const groupedTools = $derived.by(() => {
-    if (isSearching) return [] as { meta: CategoryMeta; tools: typeof tools }[]
-
     if (category !== 'all') {
       const meta = categoryMap[category]
       return meta ? [{ meta, tools: filteredTools }] : []
@@ -101,11 +84,13 @@
     groupedTools.map((group) => {
       const isExpanded = expandedCategories.includes(group.meta.name)
       const showAll = category !== 'all' || isExpanded
+      const visibleTools = showAll ? group.tools : group.tools.slice(0, PREVIEW_LIMIT)
       return {
         meta: group.meta,
         tools: group.tools,
         isExpanded,
-        visibleTools: showAll ? group.tools : group.tools.slice(0, PREVIEW_LIMIT),
+        visibleTools,
+        subcategories: groupToolsBySubcategory(group.meta.name, visibleTools),
       }
     }),
   )
@@ -138,25 +123,22 @@
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable)
 
-      const isShortcut =
-        (event.key === '/' && !isTyping) ||
-        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')
-
-      if (isShortcut) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        view = 'explore'
-        searchInput?.focus()
-        searchInput?.select()
+        if (paletteOpen) paletteOpen = false
+        else openPalette()
         return
       }
 
-      if (event.key === 'Escape' && target === searchInput) {
-        if (query) {
-          query = ''
-          hasAutoScrolledForQuery = false
-        } else {
-          searchInput?.blur()
-        }
+      if (event.key === '/' && !isTyping && !paletteOpen) {
+        event.preventDefault()
+        openPalette()
+        return
+      }
+
+      if (event.key === 'Escape') {
+        if (paletteOpen) paletteOpen = false
+        else if (toolModalOpen) toolModalOpen = false
       }
     }
 
@@ -164,8 +146,21 @@
     return () => window.removeEventListener('keydown', handleKeydown)
   })
 
+  $effect(() => {
+    if (!toolModalOpen || typeof document === 'undefined') return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  })
+
   function toggleTheme() {
     theme = theme === 'dark' ? 'light' : 'dark'
+  }
+
+  function openPalette() {
+    paletteOpen = true
   }
 
   async function scrollToCatalog() {
@@ -175,13 +170,11 @@
 
   async function setView(nextView: View) {
     view = nextView
-    if (nextView === 'needs') {
-      query = ''
-      hasAutoScrolledForQuery = false
-    }
     await tick()
     if (nextView === 'needs') {
       needsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else if (nextView === 'tools') {
+      toolsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } else {
       catalogEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -191,16 +184,7 @@
     event.preventDefault()
     view = 'explore'
     category = 'all'
-    query = ''
-    hasAutoScrolledForQuery = false
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  function scrollToResultsOnEnter(event: KeyboardEvent) {
-    if (event.key === 'Enter') {
-      ;(event.currentTarget as HTMLInputElement).blur()
-      void scrollToCatalog()
-    }
   }
 
   function setCategory(name: string, shouldScroll = true) {
@@ -209,46 +193,8 @@
     if (shouldScroll) void scrollToCatalog()
   }
 
-  function clearSearch() {
-    query = ''
-    hasAutoScrolledForQuery = false
-    searchInput?.focus()
-  }
-
   function clearFilters() {
-    query = ''
     category = 'all'
-    hasAutoScrolledForQuery = false
-  }
-
-  function handleSearchInput(event: Event) {
-    const value = (event.currentTarget as HTMLInputElement).value
-    if (view === 'needs' && value.trim().length > 0) {
-      view = 'explore'
-      category = 'all'
-    }
-
-    if (value.trim().length === 0) {
-      hasAutoScrolledForQuery = false
-    } else if (!hasAutoScrolledForQuery && typeof window !== 'undefined') {
-      hasAutoScrolledForQuery = true
-      // On desktop, scroll to results as soon as the first character is typed.
-      if (window.innerWidth >= 1024) void scrollToCatalog()
-    }
-  }
-
-  function applyQuickLink(link: QuickLink) {
-    view = 'explore'
-    if (link.type === 'category') {
-      category = link.value
-      query = ''
-      hasAutoScrolledForQuery = false
-    } else {
-      category = 'all'
-      query = link.value
-      hasAutoScrolledForQuery = true
-    }
-    void scrollToCatalog()
   }
 
   function toggleCategoryExpand(name: string) {
@@ -266,9 +212,16 @@
   function openCategoryFromNeed() {
     if (!selectedNeed) return
     view = 'explore'
-    query = ''
     category = selectedNeed.category
     void scrollToCatalog()
+  }
+
+  async function openInternalTool(id: InternalToolId) {
+    paletteOpen = false
+    view = 'tools'
+    activeTool = id
+    await tick()
+    toolsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 </script>
 
@@ -296,51 +249,78 @@
         </span>
       </a>
 
-      <nav
-        class="flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1 shadow-sm backdrop-blur"
-        aria-label="Navegação principal"
-      >
+      <div class="ml-auto flex items-center gap-2">
         <button
           type="button"
-          onclick={() => setView('explore')}
-          aria-pressed={view === 'explore'}
-          aria-label="Explorar ferramentas"
-          title="Explorar ferramentas"
-          class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
-            view === 'explore'
-              ? 'bg-ink text-canvas shadow-sm'
-              : 'text-muted hover:text-ink'
-          }`}
+          onclick={() => openPalette()}
+          class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
+          aria-label={`Buscar ferramentas (${shortcutLabel})`}
+          title={`Buscar ferramentas (${shortcutLabel})`}
         >
-          <Icon name="grid" size={14} />
-          <span class="hidden sm:inline">Explorar</span>
+          <Icon name="search" size={17} />
         </button>
-        <button
-          type="button"
-          onclick={() => setView('needs')}
-          aria-pressed={view === 'needs'}
-          aria-label="Encontrar por necessidade"
-          title="Encontrar por necessidade"
-          class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
-            view === 'needs'
-              ? 'bg-ink text-canvas shadow-sm'
-              : 'text-muted hover:text-ink'
-          }`}
-        >
-          <Icon name="compass" size={14} />
-          <span class="hidden sm:inline">Por necessidade</span>
-        </button>
-      </nav>
 
-      <button
-        type="button"
-        onclick={toggleTheme}
-        class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
-        aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
-        title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
-      >
-        <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
-      </button>
+        <nav
+          class="flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1 shadow-sm backdrop-blur"
+          aria-label="Navegação principal"
+        >
+          <button
+            type="button"
+            onclick={() => setView('explore')}
+            aria-pressed={view === 'explore'}
+            aria-label="Explorar ferramentas"
+            title="Explorar ferramentas"
+            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+              view === 'explore'
+                ? 'bg-ink text-canvas shadow-sm'
+                : 'text-muted hover:text-ink'
+            }`}
+          >
+            <Icon name="grid" size={14} />
+            <span class="hidden lg:inline">Explorar</span>
+          </button>
+          <button
+            type="button"
+            onclick={() => setView('needs')}
+            aria-pressed={view === 'needs'}
+            aria-label="Encontrar por necessidade"
+            title="Encontrar por necessidade"
+            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+              view === 'needs'
+                ? 'bg-ink text-canvas shadow-sm'
+                : 'text-muted hover:text-ink'
+            }`}
+          >
+            <Icon name="compass" size={14} />
+            <span class="hidden lg:inline">Por necessidade</span>
+          </button>
+          <button
+            type="button"
+            onclick={() => setView('tools')}
+            aria-pressed={view === 'tools'}
+            aria-label="Ferramentas internas"
+            title="Ferramentas internas"
+            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+              view === 'tools'
+                ? 'bg-ink text-canvas shadow-sm'
+                : 'text-muted hover:text-ink'
+            }`}
+          >
+            <Icon name="wrench" size={14} />
+            <span class="hidden lg:inline">Ferramentas</span>
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          onclick={toggleTheme}
+          class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
+          aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+          title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+        >
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+        </button>
+      </div>
     </div>
   </header>
 
@@ -351,7 +331,7 @@
       <div class="hero-glow-2 pointer-events-none absolute" aria-hidden="true"></div>
 
       <div
-        class="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24"
+        class="relative mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16"
       >
         <div class="mx-auto max-w-5xl text-center">
           <div
@@ -380,60 +360,6 @@
             Uma coleção curada de ferramentas e recursos para desenvolvedores — de IA
             para código a fontes, hospedagem, bancos de dados e APIs.
           </p>
-
-          <div class="relative mx-auto mt-8 max-w-2xl">
-            <div
-              class="absolute -inset-1 rounded-[1.35rem] bg-gradient-to-r from-indigo-500/25 via-violet-500/25 to-cyan-400/25 opacity-70 blur-xl transition-opacity focus-within:opacity-100"
-              aria-hidden="true"
-            ></div>
-            <div
-              class="relative flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xl shadow-black/5 transition-colors focus-within:border-indigo-400/60 dark:shadow-black/30 sm:px-5 sm:py-3.5"
-            >
-              <Icon name="search" size={20} className="shrink-0 text-muted" />
-              <input
-                bind:this={searchInput}
-                bind:value={query}
-                oninput={handleSearchInput}
-                onkeydown={scrollToResultsOnEnter}
-                type="search"
-                placeholder="Buscar ferramenta ou categoria..."
-                class="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted/70 [&::-webkit-search-cancel-button]:hidden"
-                aria-label="Buscar ferramentas"
-                autocomplete="off"
-                spellcheck="false"
-              />
-              {#if query}
-                <button
-                  type="button"
-                  onclick={clearSearch}
-                  class="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink"
-                  aria-label="Limpar busca"
-                >
-                  <Icon name="x" size={16} />
-                </button>
-              {:else}
-                <kbd
-                  class="hidden h-7 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 px-2.5 font-mono text-xs font-medium text-muted sm:inline-flex"
-                  title="Pressione / para buscar"
-                >
-                  /
-                </kbd>
-              {/if}
-            </div>
-          </div>
-
-          <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-[0.8rem]">
-            <span class="mr-1 text-muted/80">Tente buscar:</span>
-            {#each quickLinks as link (link.label)}
-              <button
-                type="button"
-                onclick={() => applyQuickLink(link)}
-                class="rounded-full border border-line bg-surface/70 px-3 py-1.5 font-medium text-muted transition hover:border-indigo-400/40 hover:bg-surface hover:text-ink"
-              >
-                {link.label}
-              </button>
-            {/each}
-          </div>
         </div>
       </div>
     </section>
@@ -562,13 +488,7 @@
                 class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div class="flex flex-wrap items-center gap-2" aria-live="polite">
-                  {#if isSearching}
-                    <p class="text-sm text-muted">
-                      <span class="font-semibold text-ink">{filteredTools.length}</span>
-                      {filteredTools.length === 1 ? 'resultado' : 'resultados'} para
-                      <span class="font-medium text-ink">“{query.trim()}”</span>
-                    </p>
-                  {:else if activeCategory}
+                  {#if activeCategory}
                     <p class="text-sm text-muted">
                       <span class="font-semibold text-ink">{filteredTools.length}</span>
                       {filteredTools.length === 1 ? 'ferramenta' : 'ferramentas'} em
@@ -582,7 +502,7 @@
                   {/if}
                 </div>
 
-                {#if hasFilters}
+                {#if category !== 'all'}
                   <button
                     type="button"
                     onclick={clearFilters}
@@ -594,148 +514,100 @@
                 {/if}
               </div>
 
-              {#if isSearching && (query.trim() !== '' || activeCategory)}
+              {#if activeCategory}
                 <div class="mb-5 flex flex-wrap items-center gap-2">
-                  {#if isSearching}
-                    <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs text-muted"
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs text-muted"
+                    style={`--cat: ${activeCategory.color}`}
+                  >
+                    Categoria:
+                    <strong class="font-semibold text-ink">{activeCategory.name}</strong>
+                    <button
+                      type="button"
+                      onclick={() => setCategory('all', false)}
+                      class="flex size-5 items-center justify-center rounded-full transition hover:bg-surface-2 hover:text-ink"
+                      aria-label="Remover filtro de categoria"
                     >
-                      Busca:
-                      <strong class="font-semibold text-ink">{query.trim()}</strong>
-                      <button
-                        type="button"
-                        onclick={clearSearch}
-                        class="flex size-5 items-center justify-center rounded-full transition hover:bg-surface-2 hover:text-ink"
-                        aria-label="Remover busca"
-                      >
-                        <Icon name="x" size={12} />
-                      </button>
-                    </span>
-                  {/if}
-                  {#if activeCategory}
-                    <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs text-muted"
-                      style={`--cat: ${activeCategory.color}`}
-                    >
-                      Categoria:
-                      <strong class="font-semibold text-ink">{activeCategory.name}</strong>
-                      <button
-                        type="button"
-                        onclick={() => setCategory('all', false)}
-                        class="flex size-5 items-center justify-center rounded-full transition hover:bg-surface-2 hover:text-ink"
-                        aria-label="Remover filtro de categoria"
-                      >
-                        <Icon name="x" size={12} />
-                      </button>
-                    </span>
-                  {/if}
+                      <Icon name="x" size={12} />
+                    </button>
+                  </span>
                 </div>
               {/if}
 
-              {#if isSearching}
-                {#if filteredTools.length > 0}
-                  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {#each filteredTools as tool (tool.id)}
-                      <ToolCard {tool} {tokens} />
-                    {/each}
-                  </div>
-                {:else}
-                  <div
-                    class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line bg-surface/50 px-6 py-16 text-center"
-                  >
-                    <div
-                      class="flex size-14 items-center justify-center rounded-2xl bg-surface-2 text-muted"
-                    >
-                      <Icon name="search" size={24} />
-                    </div>
-                    <h2 class="mt-4 text-lg font-semibold text-ink">
-                      Nenhuma ferramenta encontrada
-                    </h2>
-                    <p class="mt-1 max-w-md text-sm leading-relaxed text-muted">
-                      Não encontramos resultados para
-                      <span class="font-medium text-ink">“{query.trim()}”</span>
-                      {#if activeCategory}em {activeCategory.name}{/if}. Tente outro termo ou
-                      explore as sugestões abaixo.
-                    </p>
-                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-                      <button
-                        type="button"
-                        onclick={clearFilters}
-                        class="rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-canvas transition hover:opacity-90"
-                      >
-                        Limpar filtros
-                      </button>
-                      {#each quickLinks.slice(0, 3) as link (link.label)}
+              <div class="space-y-12">
+                {#each groupedSections as group (group.meta.name)}
+                  <section style={`--cat: ${group.meta.color}`} class="scroll-mt-24">
+                    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+                      <div class="flex items-start gap-3.5">
+                        <span
+                          class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--cat)_25%,transparent)] bg-[color-mix(in_srgb,var(--cat)_12%,transparent)] text-[var(--cat)]"
+                        >
+                          <Icon name={group.meta.icon} size={22} />
+                        </span>
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-xl font-bold tracking-tight text-ink">
+                              {group.meta.name}
+                            </h2>
+                            <span
+                              class="inline-flex items-center rounded-full border border-line bg-surface px-2 py-0.5 text-[0.7rem] font-semibold text-muted"
+                              >{group.tools.length}</span
+                            >
+                          </div>
+                          <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+                            {group.meta.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {#if category === 'all' && group.tools.length > PREVIEW_LIMIT}
                         <button
                           type="button"
-                          onclick={() => applyQuickLink(link)}
-                          class="rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition hover:text-ink"
+                          onclick={() => toggleCategoryExpand(group.meta.name)}
+                          aria-expanded={group.isExpanded}
+                          class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-[color-mix(in_srgb,var(--cat)_45%,transparent)] hover:text-ink"
                         >
-                          {link.label}
+                          {group.isExpanded
+                            ? 'Mostrar menos'
+                            : `Ver todas (${group.tools.length})`}
+                          <Icon
+                            name="chevron-down"
+                            size={14}
+                            className={`transition-transform ${group.isExpanded ? 'rotate-180' : ''}`}
+                          />
                         </button>
-                      {/each}
+                      {/if}
                     </div>
-                  </div>
-                {/if}
-              {:else}
-                <div class="space-y-12">
-                  {#each groupedSections as group (group.meta.name)}
-                    <section style={`--cat: ${group.meta.color}`} class="scroll-mt-24">
-                      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-                        <div class="flex items-start gap-3.5">
-                          <span
-                            class="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--cat)_25%,transparent)] bg-[color-mix(in_srgb,var(--cat)_12%,transparent)] text-[var(--cat)]"
-                          >
-                            <Icon name={group.meta.icon} size={22} />
-                          </span>
-                          <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                              <h2 class="text-xl font-bold tracking-tight text-ink">
-                                {group.meta.name}
-                              </h2>
-                              <span
-                                class="inline-flex items-center rounded-full border border-line bg-surface px-2 py-0.5 text-[0.7rem] font-semibold text-muted"
-                                >{group.tools.length}</span
-                              >
-                            </div>
-                            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
-                              {group.meta.description}
-                            </p>
+
+                    <div class="space-y-8">
+                      {#each group.subcategories as subcategory (subcategory.name)}
+                        <div>
+                          <div class="mb-3 flex items-center gap-2">
+                            <h3
+                              class="text-sm font-semibold tracking-tight text-ink"
+                            >
+                              {subcategory.name}
+                            </h3>
+                            <span
+                              class="inline-flex items-center rounded-full border border-line bg-surface px-2 py-0.5 text-[0.65rem] font-semibold text-muted"
+                              >{subcategory.tools.length}</span
+                            >
+                          </div>
+                          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            {#each subcategory.tools as tool (tool.id)}
+                              <ToolCard {tool} />
+                            {/each}
                           </div>
                         </div>
-
-                        {#if category === 'all' && group.tools.length > PREVIEW_LIMIT}
-                          <button
-                            type="button"
-                            onclick={() => toggleCategoryExpand(group.meta.name)}
-                            aria-expanded={group.isExpanded}
-                            class="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-[color-mix(in_srgb,var(--cat)_45%,transparent)] hover:text-ink"
-                          >
-                            {group.isExpanded
-                              ? 'Mostrar menos'
-                              : `Ver todas (${group.tools.length})`}
-                            <Icon
-                              name="chevron-down"
-                              size={14}
-                              className={`transition-transform ${group.isExpanded ? 'rotate-180' : ''}`}
-                            />
-                          </button>
-                        {/if}
-                      </div>
-
-                      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                        {#each group.visibleTools as tool (tool.id)}
-                          <ToolCard {tool} {tokens} />
-                        {/each}
-                      </div>
-                    </section>
-                  {/each}
-                </div>
-              {/if}
+                      {/each}
+                    </div>
+                  </section>
+                {/each}
+              </div>
             </div>
           </div>
         </div>
-      {:else}
+      {:else if view === 'needs'}
         <div bind:this={needsEl} class="scroll-mt-24">
           <div class="mb-8 max-w-2xl">
             <span
@@ -749,7 +621,11 @@
             </h2>
             <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
               Escolha um objetivo e veja uma seleção de ferramentas recomendadas para ele.
-              Você também pode buscar diretamente no catálogo pelo campo acima.
+              Você também pode buscar no catálogo com
+              <kbd
+                class="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.7rem] text-ink"
+                >{shortcutLabel}</kbd
+              >.
             </p>
           </div>
 
@@ -843,9 +719,191 @@
             </div>
           {/if}
         </div>
+      {:else}
+        <div bind:this={toolsEl} class="scroll-mt-24">
+          <div class="mb-8 max-w-2xl">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted"
+            >
+              <Icon name="wrench" size={13} />
+              Ferramentas internas
+            </span>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Utilitários que rodam no seu navegador
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Conversões e leituras rápidas do dia a dia, sem enviar seus dados para
+              servidores. Use o menu
+              <kbd
+                class="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.7rem] text-ink"
+                >{shortcutLabel}</kbd
+              >
+              para acessar de qualquer lugar.
+            </p>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+            <aside class="hidden lg:block">
+              <nav
+                class="sticky top-24 rounded-2xl border border-line bg-surface p-3"
+                aria-label="Menu de ferramentas"
+              >
+                <p
+                  class="px-3 pb-2 pt-1 text-[0.68rem] font-semibold uppercase tracking-wider text-muted"
+                >
+                  Ferramentas
+                </p>
+                <div class="space-y-3">
+                  {#each internalTools as tool (tool.id)}
+                    <div style={`--cat: ${tool.color}`}>
+                      <p class="flex items-center gap-2 px-3 pb-1.5 pt-1 text-xs font-semibold text-ink">
+                        <span style={`color: ${tool.color}`}>
+                          <Icon name={tool.icon} size={14} />
+                        </span>
+                        {tool.name}
+                      </p>
+                      <ul class="space-y-1">
+                        {#each tool.subtools as sub (sub.id)}
+                          <li>
+                            <button
+                              type="button"
+                              onclick={() => (activeTool = sub.id)}
+                              aria-current={activeTool === sub.id ? 'page' : undefined}
+                              class={`flex w-full items-center gap-2 rounded-xl py-2 pl-7 pr-3 text-left text-sm transition ${
+                                activeTool === sub.id
+                                  ? 'bg-[color-mix(in_srgb,var(--cat)_14%,transparent)] font-semibold text-ink'
+                                  : 'text-muted hover:bg-surface-2 hover:text-ink'
+                              }`}
+                            >
+                              <span
+                                class={`size-1.5 shrink-0 rounded-full ${
+                                  activeTool === sub.id ? 'bg-[var(--cat)]' : 'bg-line'
+                                }`}
+                              ></span>
+                              {sub.name}
+                            </button>
+                          </li>
+                        {/each}
+                      </ul>
+                    </div>
+                  {/each}
+                </div>
+              </nav>
+            </aside>
+
+            <div class="min-w-0">
+              <div class="mb-4 lg:hidden">
+                <label
+                  for="internal-tool-select"
+                  class="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-wider text-muted"
+                >
+                  Ferramenta
+                </label>
+                <select
+                  id="internal-tool-select"
+                  value={activeTool}
+                  onchange={(event) => {
+                    activeTool = (event.currentTarget as HTMLSelectElement).value as InternalToolId
+                  }}
+                  class="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
+                >
+                  {#each internalTools as tool (tool.id)}
+                    <optgroup label={tool.name}>
+                      {#each tool.subtools as sub (sub.id)}
+                        <option value={sub.id}>{tool.name} · {sub.name}</option>
+                      {/each}
+                    </optgroup>
+                  {/each}
+                </select>
+              </div>
+
+              <div class="mb-3 flex justify-end">
+                <button
+                  type="button"
+                  onclick={() => (toolModalOpen = true)}
+                  class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-indigo-400/40 hover:text-ink"
+                >
+                  <Icon name="maximize" size={13} />
+                  Abrir em tela cheia
+                </button>
+              </div>
+
+              <InternalToolView
+                id={activeTool}
+                onSelectTool={(id) => {
+                  activeTool = id
+                }}
+              />
+            </div>
+          </div>
+        </div>
       {/if}
     </main>
   </div>
+
+  <CommandPalette
+    bind:open={paletteOpen}
+    bind:query={paletteQuery}
+    onOpenInternal={openInternalTool}
+    {isMac}
+  />
+
+  {#if toolModalOpen && activeToolEntry}
+    <div
+      class="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-950/60 p-0 backdrop-blur-sm dark:bg-black/75 sm:p-3"
+      role="presentation"
+      onclick={(event) => {
+        if (event.target === event.currentTarget) toolModalOpen = false
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${activeToolEntry.parent.name} · ${activeToolEntry.name} em tela cheia`}
+        class="flex h-full w-full flex-col overflow-hidden border border-line bg-canvas shadow-2xl shadow-black/30 sm:rounded-3xl"
+      >
+        <div
+          class="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur-xl sm:px-6"
+        >
+          <div class="flex min-w-0 items-center gap-3">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-xl border"
+              style={`color: ${activeToolEntry.parent.color}; border-color: ${activeToolEntry.parent.color}33; background: ${activeToolEntry.parent.color}18`}
+            >
+              <Icon name={activeToolEntry.parent.icon} size={17} />
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-ink">
+                {activeToolEntry.parent.name} · {activeToolEntry.name}
+              </p>
+              <p class="truncate text-[0.7rem] text-muted">
+                Ferramenta interna em tela cheia
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick={() => (toolModalOpen = false)}
+            class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:text-ink"
+            aria-label="Fechar tela cheia"
+          >
+            <Icon name="x" size={17} />
+          </button>
+        </div>
+
+        <div class="min-h-0 flex-1 overflow-auto p-3 sm:p-5">
+          <div class="mx-auto w-full max-w-7xl">
+            <InternalToolView
+              id={activeTool}
+              onSelectTool={(id) => {
+                activeTool = id
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  {/if}
 
   <footer class="border-t border-line bg-surface/40">
     <div

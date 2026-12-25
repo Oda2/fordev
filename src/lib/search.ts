@@ -16,7 +16,9 @@ export function tokenize(query: string): string[] {
 
 /** Normalized text used to match name, description and category. */
 export function buildHaystack(tool: Tool): string {
-  return normalize(`${tool.name} ${tool.description} ${tool.category}`)
+  return normalize(
+    `${tool.name} ${tool.description} ${tool.category} ${tool.subcategory} ${tool.type}`,
+  )
 }
 
 /**
@@ -28,7 +30,8 @@ export function scoreTool(tool: Tool, tokens: string[]): number {
   const name = normalize(tool.name)
   const description = normalize(tool.description)
   const category = normalize(tool.category)
-  const haystack = `${name} ${description} ${category}`
+  const subcategory = normalize(tool.subcategory)
+  const haystack = buildHaystack(tool)
 
   if (!tokens.every((token) => haystack.includes(token))) return -1
 
@@ -39,6 +42,7 @@ export function scoreTool(tool: Tool, tokens: string[]): number {
 
     if (description.includes(token)) score += 2
     if (category.includes(token)) score += 1
+    if (subcategory.includes(token)) score += 1
   }
   return score
 }
@@ -47,7 +51,7 @@ export function scoreTool(tool: Tool, tokens: string[]): number {
 export function matchesText(tool: Tool, query: string): boolean {
   const tokens = tokenize(query)
   if (tokens.length === 0) return true
-  const haystack = normalize(`${tool.name} ${tool.description}`)
+  const haystack = buildHaystack(tool)
   return tokens.every((token) => haystack.includes(token))
 }
 

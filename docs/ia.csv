@@ -1,0 +1,71 @@
+Categoria,Subcategoria,Tipo,Nome,URL,Descricao
+IA,Código,Assistente em IDE,GitHub Copilot,https://github.com/features/copilot,Assistente de código com chat e agente autônomo; lidera o Terminal-Bench 4.1 com Copilot Fusion (71,2%)
+IA,Código,Agente em Terminal/CLI,Claude Code,https://claude.ai/code,Ferramenta agêntica que planeja lê gera código edita arquivos e roda testes; aceitação de PR 92,3% em documentação
+IA,Código,Assistente em IDE,Cursor,https://cursor.com,Editor de código com agente que entende o codebase; excelente em tarefas de fix (80,4% de aceitação)
+IA,Código,Assistente em IDE,Windsurf,https://windsurf.com,IDE com agente Cascade que raciocina e trabalha de forma autônoma
+IA,Código,Assistente em IDE,Gemini Code Assist,https://codeassist.google,Extensão para IDEs com chat autocompletar e modo agente; integrado ao Firebase e Google Cloud
+IA,Código,Agente em Terminal/CLI,Aider,https://aider.chat,Programação em par com IA no terminal com integração git
+IA,Código,Agente Open-Source,Continue,https://www.continue.dev,Agente de código open-source para VS Code e JetBrains
+IA,Código,Agente Open-Source,Cline,https://cline.bot,Agente de código open-source para IDE e terminal
+IA,Código,Agente Open-Source,OpenCode,https://opencode.ai,Agente de código open-source para terminal IDE e desktop
+IA,Código,Agente Open-Source,Goose,https://block.github.io/goose,Agente de IA open-source para código workflows e automação
+IA,Código,Assistente Enterprise,Tabnine,https://www.tabnine.com,Assistente de IA focado em empresas com aprendizado do codebase
+IA,Código,Assistente Enterprise,Amazon Q Developer,https://aws.amazon.com/q/developer,Assistente de IA da AWS com capacidades agênticas
+IA,Código,Agente em Terminal/CLI,OpenAI Codex,https://openai.com/codex,Agente de código da OpenAI; alta aceitação de PR em todas as 9 categorias de tarefa (59,6%–88,6%)
+IA,Código,Vibe Coding,Lovable,https://lovable.dev,Plataforma de vibe coding: descreva em português e gere app com tela banco de dados e login
+IA,Código,Vibe Coding,Bolt,https://bolt.new,Plataforma de vibe coding para criar apps sem programar
+IA,Código,Vibe Coding,V0 (Vercel),https://v0.dev,Plataforma de vibe coding da Vercel para criar sites e sistemas
+IA,Vídeo,Geração (Comercial),Seedance 2.6,https://seed.bytedance.com,ByteDance; foco em movimento de câmera e qualidade cinematográfica; 2.5 suporta 30s
+IA,Vídeo,Geração (Comercial),Seedance 2.5 Flash,https://seed.bytedance.com,ByteDance; versão de custo reduzido; $0.2268/s
+IA,Vídeo,Geração (Comercial),Seedance 2.0 Mini,https://seed.bytedance.com,ByteDance; $0.1134/s
+IA,Vídeo,Geração (Comercial),Kling 4.5 Preview,https://klingai.com,Kuaishou; até 45s; preço 1080p ¥0.57/s
+IA,Vídeo,Geração (Comercial),HappyWan,https://wan.alibaba.com,Alibaba; primeiro modelo a gerar 45s em um único clipe
+IA,Vídeo,Geração (Comercial),PixVerse V7,https://pixverse.ai,AiShi Technology; até 60s; 1º lugar em text-to-video com áudio no Artificial Analysis
+IA,Vídeo,Geração (Comercial),Veo 3.1 Lite,https://deepmind.google/models/veo/,Google; melhor custo-benefício 1080p ($0.045/s 720p)
+IA,Vídeo,Geração (Comercial),Wan 3.0 Prime,https://wan.alibaba.com,Alibaba; 30s em 58s medianos; $0.21/s
+IA,Vídeo,Geração (Comercial),Wan 3.0,https://wan.alibaba.com,Alibaba; $0.15/s 720p
+IA,Vídeo,Geração (Comercial),Grok Imagine Video 1.5 Lite,https://x.ai,xAI; $0.045/s 720p
+IA,Vídeo,Geração (Comercial),Gemini Omni 1.2 Flash,https://gemini.google.com,Google; até 15s; $0.0348/s 720p
+IA,Vídeo,Geração (Comercial),HeyGen Video,https://heygen.com,Avatar/marketing; $0.03/s 720p
+IA,Vídeo,Geração (Comercial),MiniMax H3,https://www.minimax.io,MiniMax; pesos abertos; 200 milhões de downloads
+IA,Vídeo,Geração (Comercial),MAGI-2,https://sand.ai,Sand.ai; 30s; preço ¥0.5/s (1/10 do Seedance 2.5)
+IA,Vídeo,Geração (Comercial),OpenAI Sora,https://openai.com/sora,Modelo de vídeo com arquitetura DiT; simulação física e vídeos longos
+IA,Vídeo,Geração (Comercial),Runway Gen-2/Gen-3,https://runwayml.com,Geração e edição de vídeo com Motion Brush e transferência de estilo
+IA,Vídeo,Geração (Comercial),Pika,https://pika.art,Geração de vídeos curtos para redes sociais com controle fino
+IA,Vídeo,Geração (Comercial),OmniHuman (ByteDance),https://www.bytedance.com,Geração de avatares e lipsync multi-personagem
+IA,Vídeo,Geração (Comercial),Fabric 1.0,https://fal.ai,Image-to-video com lipsync realista
+IA,Vídeo,Geração (Open-Source),HunyuanVideo-1.5,https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5,Tencent; 8.3B; 14GB VRAM; T2V/I2V
+IA,Vídeo,Geração (Open-Source),Kandinsky 6.0 Video Lite/Pro,https://github.com/ai-forever/Kandinsky-6.0,3B/29B; 5s com áudio 44kHz; licença MIT
+IA,Vídeo,Geração (Open-Source),Kandinsky 5.0 Video Lite/Pro,https://github.com/ai-forever/Kandinsky-5.0,2B/19B; vídeo de 10s; código aberto
+IA,Vídeo,Geração (Open-Source),HiDream-O1-Video,https://hidream.ai,5-20s 1080p; VBench Total 89.74 (1º lugar)
+IA,Vídeo,Geração (Open-Source),OmniWeaving,https://omniweaving.github.io,Modelo unificado open-source; composição multimodal
+IA,Vídeo,Edição,Phedra X,https://chromewebstore.google.com/detail/phedra-x,Extensão Chrome; edição de vídeo/imagem por linguagem natural; 70k usuários
+IA,Vídeo,Edição,framx,https://pypi.org/project/framx/,Edição de vídeo com agente de código (Claude Code/Codex); reduz tokens em 50%
+IA,Vídeo,Edição,cutnow,https://pypi.org/project/cutnow/,Motor de edição determinístico; EDL em JSON; sem modelo generativo
+IA,Vídeo,Edição,Topaz Video Upscaler,https://www.topazlabs.com,Upscaling de qualidade de vídeo com IA
+IA,Imagem,Geração (Comercial),GPT Image 2.5 Flare,https://openai.com,Modelo de imagem da OpenAI; 1º lugar geral no ranking editorial TGK (total 20)
+IA,Imagem,Geração (Comercial),Midjourney 8.2,https://www.midjourney.com,Geração de imagens artísticas; 3º lugar no ranking TGK
+IA,Imagem,Geração (Comercial),Ideogram 4.5,https://ideogram.ai,Geração de imagens com texto preciso; 5º lugar no ranking TGK
+IA,Imagem,Geração (Comercial),Nano Banana 3,https://deepmind.google,Modelo do Google; venceu os testes de realismo candid e coerência espacial
+IA,Imagem,Geração (Comercial),Seedream 5.5 (ByteDance),https://seed.bytedance.com,Modelo de imagem da ByteDance; 8º lugar no ranking TGK
+IA,Imagem,Geração (Comercial),MiniMax H3-Image,https://www.minimax.io,Modelo de imagem; 5º lugar no ranking TGK v6
+IA,Imagem,Geração (Open-Source),Stable Diffusion,https://stability.ai,Modelo open-source de geração de imagens
+IA,Imagem,Geração (Open-Source),FLUX,https://blackforestlabs.ai,Modelo de imagem da Black Forest Labs
+IA,Áudio / Música / Voz,Geração (Comercial),Suno v5,https://suno.com,Geração de música completa com vocais; líder de qualidade ELO 1293
+IA,Áudio / Música / Voz,Geração (Comercial),Udio v4,https://www.udio.com,Geração de música com inpainting e separação de stems (bass drums vocals)
+IA,Áudio / Música / Voz,Geração (Comercial),Google Lyria 4,https://deepmind.google/models/lyria/,Geração de música do Google; até 5 min em 48 kHz com edição por seção e tradução de letras
+IA,Áudio / Música / Voz,Geração (Open-Source),MusicGen (Meta),https://github.com/facebookresearch/audiocraft,Geração de música open-source (MIT); até 30s
+IA,Áudio / Música / Voz,Geração (Open-Source),Stable Audio Open,https://stability.ai,Geração de áudio open-source para loops e sound design
+IA,Áudio / Música / Voz,Geração (Open-Source),ACE-Step XL,https://github.com/ace-step/ACE-Step,Modelo open-source (Apache-2.0) para músicas completas com vocais; até 2+ min
+IA,Áudio / Música / Voz,Geração (Open-Source),YuE,https://github.com/multimodal-art-projection/YuE,Modelo open-source (Apache-2.0) para música com vocais multilíngues
+IA,Texto / Tradução,Geração (Comercial),ChatGPT (GPT-6.3 Astra),https://chatgpt.com,Modelo da OpenAI; 1º em instruction following (89,6) e creative writing
+IA,Texto / Tradução,Geração (Comercial),Claude (Fable 5.2),https://claude.ai,Modelo da Anthropic; 1º em tradução multilíngue (87,7)
+IA,Texto / Tradução,Geração (Comercial),Gemini (4 Neon),https://gemini.google.com,Modelo do Google; 87,7 em instruction following
+IA,Texto / Tradução,Utilitário,Monica,https://monica.im,Extensão all-in-one com chat tradução resumo e geração de imagens/vídeos
+IA,Design / UI / Prototipagem,Geração (Comercial),Galileo AI,https://www.usegalileo.ai,Geração de UI a partir de texto (não verificado nos resultados)
+IA,Design / UI / Prototipagem,Geração (Comercial),Uizard,https://uizard.io,Prototipagem de UI com IA (não verificado nos resultados)
+IA,Agentes / Frameworks,Agente Autônomo,Manus AI,https://manus.im,Agente autônomo que decide o caminho navega na web gera arquivos e relatórios
+IA,Agentes / Frameworks,Agente Autônomo,Claude Cowork,https://claude.ai/code,Agente que consolida planilhas e gera relatórios sem intervenção manual
+IA,Agentes / Frameworks,Framework,LangChain,https://www.langchain.com,Framework para construção de aplicações com modelos de linguagem
+IA,Agentes / Frameworks,Automação,n8n,https://n8n.io,Automação de tarefas e criação de agentes
+IA,Agentes / Frameworks,Automação,Make.com,https://www.make.com,Automação de tarefas e criação de agentes

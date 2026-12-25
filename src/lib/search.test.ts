@@ -68,12 +68,12 @@ describe('search scoring and filtering', () => {
   })
 
   it('matches free text for the need-based guide', () => {
-    const bestJson = toolByName('BestJSON')
+    const stury = toolByName('stury')
 
-    expect(matchesText(bestJson, 'json')).toBe(true)
-    expect(matchesText(bestJson, 'formatação')).toBe(true)
-    expect(matchesText(bestJson, 'json api')).toBe(false)
-    expect(matchesText(bestJson, '')).toBe(true)
+    expect(matchesText(stury, 'json')).toBe(true)
+    expect(matchesText(stury, 'formatação')).toBe(true)
+    expect(matchesText(stury, 'json api')).toBe(false)
+    expect(matchesText(stury, '')).toBe(true)
   })
 })
 

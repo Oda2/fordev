@@ -1,0 +1,67 @@
+Categoria,Subcategoria,Tipo,Nome,URL,Descricao
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,OpenNavicat,https://pypi.org/project/open-navicat/,Alternativa open-source ao Navicat; CLI-first com GUI opcional; AI-native para NL→SQL e otimização; MySQL/MariaDB PostgreSQL SQLite; MIT 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,DB33 Studio,https://pypi.org/project/db33studio/,Cliente free e open-source (Apache-2.0) para PostgreSQL MySQL SQLite e Redis; roda no browser; ~60 MB RAM; sem login ou telemetria 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,HeidiSQL,https://github.com/HeidiSQL/HeidiSQL,Cliente leve para MySQL MSSQL e PostgreSQL escrito em Delphi 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Beekeeper Studio,https://github.com/beekeeper-studio/beekeeper-studio,Editor SQL e gerenciador de banco open-source com compromisso de privacidade 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,DbGate,https://github.com/dbgate/dbgate,Gerenciador para MySQL PostgreSQL SQL Server MongoDB SQLite; roda em Windows Linux Mac ou como web app 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Sequel Pro,https://github.com/sequelpro/sequelpro,Aplicativo macOS rápido para MySQL e MariaDB 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Sequel Ace,https://github.com/Sequel-Ace/Sequel-Ace,Gerenciador MySQL/MariaDB para macOS (sucessor do Sequel Pro) 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,pgAdmin,https://www.pgadmin.org,Plataforma de administração e desenvolvimento open-source mais popular para PostgreSQL 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Azure Data Studio,https://github.com/microsoft/azuredatastudio,Ferramenta da Microsoft para SQL Server PostgreSQL Azure SQL DB e SQL DW em Windows macOS Linux 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Antares SQL,https://github.com/antares-sql/antares,Cliente SQL moderno e rápido com foco em UX; Mac Linux Windows 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,DataStation,https://github.com/multiprocessio/datastation,Consulta script e visualização de dados de bancos arquivos e APIs 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Clidey WhoDB,https://github.com/clidey/whodb,Explorador leve com UX next-gen para SQL NoSQL caches e filas 
+Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Valentina Studio,https://www.valentina-db.com/en/valentina-studio-overview,Admin e query para Valentina DB MySQL MariaDB PostgreSQL SQLite (free) 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,sqlite-utils,https://github.com/simonw/sqlite-utils,Ferramentas CLI para manipular arquivos SQLite: inserir dados queries índices full-text search 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,sqlite-tui,https://github.com/mathaou/sqlite-tui,TUI em Go para visualizar bancos SQLite 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,usql,https://github.com/xo/usql,Interface CLI universal para PostgreSQL MySQL Oracle SQLite3 SQL Server 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,SQLcl,https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/,CLI free da Oracle para Oracle Database 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,ipython-sql,https://github.com/catherinedevlin/ipython-sql,Conecta a bancos para executar SQL dentro do IPython ou Jupyter Notebook 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,athenacli,https://github.com/dbcli/athenacli,CLI para AWS Athena com autocompletar e syntax highlighting 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,mssql-cli,https://github.com/dbcli/mssql-cli,Cliente CLI para SQL Server com autocompletar e syntax highlighting 
+Banco de Dados e APIs,Clientes de Banco de Dados,Web,TeamPostgreSQL,http://www.teampostgresql.com,GUI web de administração PostgreSQL com interface AJAX 
+Banco de Dados e APIs,Clientes de Banco de Dados,Web,phpLiteAdmin,https://www.phpliteadmin.org,Ferramenta web em PHP para administrar SQLite3 e SQLite2 
+Banco de Dados e APIs,ORM / Migração,ORM,Prisma,https://www.prisma.io,ORM type-safe para TypeScript e Node.js (já listado em Hospedagem; mantido aqui como referência de ORM)
+Banco de Dados e APIs,ORM / Migração,Migração,SchemaHero,https://github.com/schemahero/schemahero,Operador Kubernetes para gerenciamento declarativo de schema (gitops para bancos) 
+Banco de Dados e APIs,ORM / Migração,Migração,Sqitch,https://github.com/sqitchers/sqitch,Gerenciamento de mudanças nativo de banco para desenvolvimento e deploy confiável 
+Banco de Dados e APIs,ORM / Migração,Migração,sqldef,https://github.com/k0kubun/sqldef,Gerenciamento idempotente de schema para MySQL PostgreSQL e outros 
+Banco de Dados e APIs,ORM / Migração,Migração,pg-osc,https://github.com/shayonj/pg-osc,CLI para mudanças de schema e backfills sem downtime no PostgreSQL 
+Banco de Dados e APIs,ORM / Migração,Migração,scheme2ddl,https://github.com/qwazer/scheme2ddl,Utilitário CLI para exportar schema Oracle para scripts DDL 
+Banco de Dados e APIs,Clientes de API,Cliente,Bruno,https://github.com/usebruno/bruno,Cliente de API offline-first e git-friendly; 45k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,Hoppscotch,https://github.com/hoppscotch/hoppscotch,Cliente de API web leve com testes em tempo real; 79k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,Postman,https://www.postman.com/product/api-client/,Cliente de API padrão da indústria com automação mock servers e documentação colaborativa 
+Banco de Dados e APIs,Clientes de API,Cliente,HTTPie,https://github.com/httpie/httpie,Cliente HTTP CLI intuitivo para montar requisições e inspecionar respostas; 38k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,curlie,https://github.com/rs/curlie,Frontend moderno para curl que combina simplicidade com performance; 3.6k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,grpcurl,https://github.com/fullstorydev/grpcurl,CLI para interagir com servidores gRPC com server reflection e arquivos proto; 12k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,posting,https://github.com/darrenburns/posting,Cliente de API moderno baseado em terminal; 12k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,resty,https://github.com/micha/resty,Cliente REST CLI implementado como funções shell em torno do curl; 2.6k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,Requestly,https://github.com/requestly/requestly,Cliente de API leve e git-friendly para desenvolvedores modernos; 6.7k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,SoapUI,https://github.com/SmartBear/soapui,Solução open-source para testar serviços SOAP e REST com automação; 1.6k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,Yaade,https://github.com/EsperoTech/yaade,Cliente de API self-hosted e colaborativo; 1.9k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,gRPC UI,https://github.com/fullstorydev/grpcui,Ferramenta web interativa para APIs gRPC; 5.9k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,HttpMaster,https://www.httpmaster.net/,Ferramenta desktop free e leve para testes e debugging HTTP 
+Banco de Dados e APIs,Mock de API,Mock,Microcks,https://microcks.io,Plataforma open-source cloud-native para mock e teste de APIs; suporta OpenAPI AsyncAPI gRPC GraphQL Postman SOAP; CNCF incubating 
+Banco de Dados e APIs,Mock de API,Mock,imnot,https://pypi.org/project/imnot/,Mock server stateful a partir de YAML; suporta OAuth polling callbacks paginação; Admin UI; JSON apenas 
+Banco de Dados e APIs,Mock de API,Mock,API-Mocker,https://pypi.org/project/api-mocker/,Mock server FastAPI-based com respostas dinâmicas hot reload rate limiting cache e import/export OpenAPI/Postman 
+Banco de Dados e APIs,Mock de API,Mock,Mockoon,https://mockoon.com,Criação e execução de mock APIs REST localmente (já listado em Banco de Dados e APIs no CSV original)
+Banco de Dados e APIs,Webhook,Debug,Webhook.site,https://webhook.site,Teste e depuração instantânea de webhooks (já listado no CSV original)
+Banco de Dados e APIs,Testes,Agente,Hermetic,https://pypi.org/project/hermetic-agent/,Testador agêntico open-source para microserviços REST; descobre dependências gera mocks e suite de testes a partir de OpenAPI 
+Banco de Dados e APIs,Testes,Browser,Cypress,https://www.cypress.io,Automação de testes de browser (já listado no CSV original)
+Banco de Dados e APIs,Testes,Segurança,OWASP ZAP,https://www.zaproxy.org,Ferramenta de teste de segurança web open-source (já listado no CSV original)
+Banco de Dados e APIs,Qualidade de Código,Análise,SonarQube Community Build,https://www.sonarsource.com/open-source-editions/sonarqube-community-edition,Análise de código self-hosted (já listado no CSV original)
+Banco de Dados e APIs,Qualidade de Código,API Design,oasdiff,https://github.com/oasdiff/oasdiff,Compara specs OpenAPI e detecta breaking changes com geração de changelog 
+Banco de Dados e APIs,Qualidade de Código,API Design,Redocly CLI,https://github.com/Redocly/redocly-cli,Lint bundle e preview de descrições OpenAPI com rulesets configuráveis 
+Banco de Dados e APIs,Qualidade de Código,API Design,vacuum,https://github.com/daveshanley/vacuum,Linter OpenAPI ultrarrápido e análise de qualidade compatível com Spectral 
+Banco de Dados e APIs,Qualidade de Código,API Design,Zally,https://github.com/zalando/zally,Linter de specs OpenAPI com análise extensiva e feedback 
+Banco de Dados e APIs,Qualidade de Código,API Design,OpenAPI Style Validator,https://github.com/OpenAPITools/openapi-style-validator,Validador de estilo OpenAPI flexível e customizável 
+Banco de Dados e APIs,Documentação de API,Doc,Scalar,https://github.com/scalar/scalar,Renderiza referências de API modernas e interativas a partir de OpenAPI/Swagger com cliente integrado; 15k stars 
+Banco de Dados e APIs,Documentação de API,Doc,Fern,https://github.com/fern-api/fern,Gera SDKs e documentação interativa a partir de OpenAPI ou formato próprio; 3.6k stars 
+Banco de Dados e APIs,Documentação de API,Doc,OpenAPI Explorer,https://github.com/Rhosys/openapi-explorer,Cria interfaces interativas a partir de specs OpenAPI simplificando exploração e teste; 350 stars 
+Banco de Dados e APIs,Documentação de API,Doc,Zudoku,https://github.com/zuplo/zudoku,Framework customizável baseado em OpenAPI focado em documentação de qualidade; 549 stars 
+Banco de Dados e APIs,Documentação de API,Doc,Bump.sh,https://bump.sh/,Gera documentação hospedada e changelogs a partir de OpenAPI e AsyncAPI com detecção de breaking changes 
+Banco de Dados e APIs,Documentação de API,Doc,ReadMe,https://readme.com/,Hubs de desenvolvedor hospedados que transformam definições OpenAPI em documentação interativa com métricas de uso 
+Banco de Dados e APIs,Gateway / Management,API Gateway,Envoy Gateway,https://github.com/envoyproxy/gateway,Gateway CNCF baseado em Envoy com Gateway API mTLS JWT e outros built-ins; 2.8k stars 
+Banco de Dados e APIs,Gateway / Management,API Gateway,Gloo Edge,https://github.com/solo-io/gloo,Gateway baseado em Envoy Proxy com controle de tráfego segurança e observabilidade; 163 stars 
+Banco de Dados e APIs,Gateway / Management,API Gateway,Higress,https://github.com/higress-group/higress,Gateway cloud-native de próxima geração baseado em Envoy e Istio; 8.6k stars 
+Banco de Dados e APIs,Gateway / Management,API Management,Gravitee.io,https://github.com/gravitee-io/gravitee-api-management,Plataforma open-source leve de API management com governança flexível e segurança; 421 stars 
+Banco de Dados e APIs,Gateway / Management,API Management,WSO2 API Manager,https://github.com/wso2/product-apim,Plataforma API open-source completa com governança e deployment flexível; 988 stars 

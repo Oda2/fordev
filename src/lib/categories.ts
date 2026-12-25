@@ -1,5 +1,5 @@
 import type { IconName } from './icons'
-import { categoryOrder, tools, type Tool } from './data/tools'
+import { categoryOrder, subcategoryOrder, tools, type Tool } from './data/tools'
 
 export interface CategoryMeta {
   name: string
@@ -15,9 +15,9 @@ const details: Record<string, { description: string; icon: IconName; color: stri
     icon: 'file-text',
     color: '#34d399',
   },
-  'IA para Código': {
+  IA: {
     description:
-      'Assistentes, editores e agentes com IA para escrever, revisar e testar código.',
+      'Assistentes, editores, agentes e modelos de IA para código, texto, imagem, vídeo, áudio e design.',
     icon: 'sparkles',
     color: '#a78bfa',
   },
@@ -57,6 +57,12 @@ const details: Record<string, { description: string; icon: IconName; color: stri
     icon: 'layers',
     color: '#22d3ee',
   },
+  Websec: {
+    description:
+      'Scanners, validadores e utilitários para encontrar e corrigir vulnerabilidades web.',
+    icon: 'shield',
+    color: '#f472b6',
+  },
 }
 
 export const categories: CategoryMeta[] = categoryOrder.map((name) => ({
@@ -77,6 +83,31 @@ export const categoryCounts: Record<string, number> = Object.fromEntries(
 export const toolsByCategory: Record<string, Tool[]> = Object.fromEntries(
   categoryOrder.map((name) => [name, tools.filter((tool) => tool.category === name)]),
 )
+
+export interface SubcategoryGroup {
+  name: string
+  tools: Tool[]
+}
+
+export function groupToolsBySubcategory(
+  categoryName: string,
+  list: Tool[],
+): SubcategoryGroup[] {
+  const grouped = new Map<string, Tool[]>()
+  for (const tool of list) {
+    const current = grouped.get(tool.subcategory) ?? []
+    current.push(tool)
+    grouped.set(tool.subcategory, current)
+  }
+
+  const order = subcategoryOrder[categoryName] ?? []
+  const names = [
+    ...order.filter((name) => grouped.has(name)),
+    ...[...grouped.keys()].filter((name) => !order.includes(name)),
+  ]
+
+  return names.map((name) => ({ name, tools: grouped.get(name) ?? [] }))
+}
 
 export const TOTAL_TOOLS = tools.length
 export const TOTAL_CATEGORIES = categories.length

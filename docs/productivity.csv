@@ -1,0 +1,33 @@
+Categoria,Subcategoria,Tipo,Nome,URL,Descricao
+Produtividade,Documentação de API,Plataforma,GitBook,https://www.gitbook.com/,Documentação técnica colaborativa; plataforma SaaS gerenciada 
+Produtividade,Documentação de API,Plataforma,Mintlify,https://mintlify.com/,Documentação moderna AI-ready otimizada para velocidade; plataforma SaaS gerenciada 
+Produtividade,Documentação de API,Plataforma,ReadMe,https://readme.com/,Hubs de desenvolvedor interativos e onboarding; plataforma SaaS gerenciada 
+Produtividade,Documentação de API,Plataforma,Stoplight,https://stoplight.io/,Plataforma design-first para modelagem de API; SaaS gerenciada 
+Produtividade,Documentação de API,Framework,Docusaurus,https://docusaurus.io/,Framework docs-as-code baseado em React; open-source self-hosted 
+Produtividade,Documentação de API,Framework,Docsify,https://docsify.js.org/,Gerador leve sem etapa de build; open-source self-hosted 
+Produtividade,Documentação de API,Framework,MkDocs,https://www.mkdocs.org/,Gerador de site estático rápido e simples; open-source self-hosted 
+Produtividade,Documentação de API,Renderizador,Redoc,https://github.com/Redocly/redoc,Referência OpenAPI limpa e customizável em 3 colunas; open-source 
+Produtividade,Documentação de API,Renderizador,Scalar,https://scalar.com/,Documentação OpenAPI moderna com referência interativa e testes; open-source 
+Produtividade,Documentação de API,Renderizador,Swagger UI,https://swagger.io/tools/swagger-ui/,Renderizador de referência interativa OpenAPI; open-source 
+Produtividade,Documentação de API,Geração de SDK,APIMatic,https://www.apimatic.io/,Geração de SDK enterprise-grade e portal de experiência do desenvolvedor 
+Produtividade,Documentação de API,Geração de SDK,Fern,https://fernapi.com/,Ferramenta end-to-end para gerar site de documentação e SDKs a partir de uma definição 
+Produtividade,Documentação de API,Geração de SDK,Liblab,https://liblab.com/,Pipeline automatizado de SDK com segurança e validação integradas 
+Produtividade,Documentação de API,Geração de SDK,Speakeasy,https://www.speakeasy.com/,Geração de SDK de alta fidelidade (TS Python Go) integrada à documentação 
+Produtividade,Documentação de API,Linting,Dredd,https://github.com/apiaryio/dredd,Valida documentação de API contra a implementação backend 
+Produtividade,Documentação de API,Linting,Spectral,https://github.com/stoplightio/spectral,Linter para OpenAPI AsyncAPI e JSON Schema 
+Produtividade,Documentação de API,Linting,Vale,https://vale.sh/,Linter de prosa técnica com consciência sintática 
+Produtividade,Documentação de API,Automação,Bump.sh,https://bump.sh/,Plataforma CI/CD para versionamento deploy e changelog de documentação de API 
+Produtividade,Documentação de API,Automação,Mermaid,https://mermaid.js.org/,Diagramas como código para fluxogramas e diagramas de sequência 
+Produtividade,Documentação de API,Automação,OpenAPI Generator,https://openapi-generator.tech/,Gera SDKs e amostras a partir de specs OpenAPI 
+Produtividade,Documentação de API,Automação,Prism,https://github.com/stoplightio/prism,Mock servers e contract testing a partir de OpenAPI 
+Produtividade,Documentação de API,Cliente de API,Hoppscotch,https://hoppscotch.io/,Ferramenta de desenvolvimento de API leve e open-source baseada em browser 
+Produtividade,Documentação de API,Cliente de API,Insomnia,https://insomnia.rest/,Cliente desktop open-source com foco em simplicidade e suporte a GraphQL 
+Produtividade,Documentação de API,Cliente de API,Postman,https://www.postman.com/,Cliente ubíquo para testes de API e docs baseadas em coleções 
+Produtividade,Formatação e Validação,CLI,superform,https://pypi.org/project/superform/,CLI que escaneia valida e auto-corrige arquivos estruturados recursivamente; suporta YAML JSON e família XML (xml xsd xsl svg wsdl plist xhtml config csproj vbproj fsproj props targets resx) 
+Produtividade,Formatação e Validação,CLI,stury,https://pypi.org/project/stury/,Motor de consulta e validação de schema e editor lossless em 12+ formatos (JSON JSONC JSON5 NDJSON CSV TSV TOML YAML XML HTML CBOR MessagePack); jq 1.8.2 + JSONPath RFC 9535; JSON Schema Drafts 4–2020-12; diff estrutural e RFC 6902 
+Produtividade,Formatação e Validação,CLI,omnist,https://pypi.org/project/omnist/,Modelo de dados canônico para JSON YAML TOML XML e OML; validação contra schema; comparação de versões de schema para compatibilidade backward 
+Produtividade,Listas de APIs Públicas,Lista,Public APIs (public-apis),https://github.com/public-apis/public-apis,Lista coletiva de APIs gratuitas curada manualmente pela comunidade e por pessoas da APILayer; extensa lista de APIs públicas de muitos domínios 
+Produtividade,Listas de APIs Públicas,Lista,Apivault,https://apivault.dev/,Maior coleção de APIs gratuitas e públicas categorizadas para busca fácil; open-source e comunitário 
+Produtividade,Listas de APIs Públicas,Lista,AgentAPI,https://agentapihub.com/,Diretório de APIs compatíveis com MCP (Search AI Communication Database Payments Scraping Developer Productivity); 50+ APIs; acesso gratuito ao diretório e busca 
+Produtividade,Listas de APIs Públicas,Lista,APIs.guru,https://apis.guru/,Diretório de definições de API públicas 
+Produtividade,Listas de APIs Públicas,Lista,Public APIs (trackawesomelist),https://github.com/trackawesomelist/trackawesomelist,Espelho de atualizações diárias do repositório public-apis/public-apis com dados de APIs adicionadas recentemente 

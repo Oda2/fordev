@@ -1,0 +1,52 @@
+Categoria,Subcategoria,Tipo,Nome,URL,Descricao
+Hospedagem,Frontend / Estático,Estático,Cloudflare Pages,https://pages.cloudflare.com,Unlimited sites e bandwidth; 500 builds/mo; 20K arquivos por site; permite uso comercial 
+Hospedagem,Frontend / Estático,Estático,Netlify,https://www.netlify.com,100 GB/mo bandwidth; 300 build minutes/mo; 10 GB storage; 125K serverless invocations/mo; plano free baseado em créditos 
+Hospedagem,Frontend / Estático,Estático,GitHub Pages,https://pages.github.com,1 GB site size; 100 GB/mo bandwidth (soft); apenas sites estáticos; não permitido para negócios online/SaaS no free 
+Hospedagem,Frontend / Estático,Estático,Firebase Hosting,https://firebase.google.com/products/hosting,10 GB storage; 360 MB/day transfer (~10 GB/mo); SSL incluído; domínios customizados no plano Spark 
+Hospedagem,Frontend / Estático,Estático,Azure Static Web Apps,https://learn.microsoft.com/en-us/azure/static-web-apps/quotas,100 GB bandwidth/mo; 500 MB across environments; 2 custom domains; integração GitHub/Azure DevOps 
+Hospedagem,Frontend / Estático,Estático,Surge.sh,https://surge.sh,Unlimited static sites; custom domains; SSL básico em *.surge.sh; sem custom SSL no free tier 
+Hospedagem,Frontend / Estático,Estático,AnyShare,https://anyshare.ai,Drop de arquivo/pasta/zip e gera página compartilhável; REST API, CLI e MCP server; free sem signup 
+Hospedagem,Frontend / Estático,Estático,BrewPage,https://brewpage.app,Hosting instantâneo para HTML, Markdown, JSON, key-value e arquivos; REST API + MCP server; free sem signup 
+Hospedagem,Frontend / Estático,Estático,harvis.dev,https://harvis.dev,Zero-setup static hosting; npx harvis ou drag-and-drop; CLI, HTTP API e MCP server; free para sites pequenos 
+Hospedagem,Frontend / Estático,Estático,Hostilo,https://hostilo.app,Static hosting para páginas feitas com IA; 5 sites, 50 MB storage; 50 form messages/mo; sites pausam após 30 dias sem atividade 
+Hospedagem,Frontend / Estático,Estático,Pagehaus,https://pagehaus.app,Hosting para HTML puro; 1 site, 250 MB, 20 GB/mo traffic; 50 form messages/mo; SFTP, CLI ou MCP 
+Hospedagem,Frontend / Estático,Estático,Reliant,https://reliantlabs.io,Static site e SPA hosting em CDN; 1 GiB por site, 10 GiB storage e 10 GiB traffic/mo no total; deploys sem conta duram 72h 
+Hospedagem,Frontend / Estático,Estático,host-html,https://host-html.com,API-first hosting para HTML estático; 5 sites, 1 MB storage per site; password protection e analytics pagos 
+Hospedagem,Backend / Serverless,Serverless,Vercel,https://vercel.com,Hobby plan (pessoal/não-comercial); 100 GB bandwidth/mo; 1M edge requests/mo; 1M function invocations/mo; 4 hrs active CPU/mo 
+Hospedagem,Backend / Serverless,Serverless,Render,https://render.com,750 free instance hours/mo; 100 GB bandwidth/mo; 500 build minutes/mo; serviços dormem após 15 min idle (~1 min cold start) 
+Hospedagem,Backend / Serverless,Serverless,Cloudflare Workers,https://workers.cloudflare.com,100,000 requests/day; static asset requests free e unlimited; 10 ms CPU time per request no free plan 
+Hospedagem,Backend / Serverless,Serverless,Fly.io,https://fly.io,$5 de usage/mo no Free plan (requer cartão); começa com $1 de crédito sem cartão; sem free tier para novos usuários desde 2024 
+Hospedagem,Backend / Serverless,Serverless,Railway,https://railway.app,$5 de usage credits/mo, sem cartão; serviços dormem após 5-10 min sem tráfego outbound; databases gerenciados começam no plano Hobby $5 
+Hospedagem,Backend / Serverless,Serverless,AWS Amplify,https://aws.amazon.com/amplify,5 vCPU-hours de compute (builds incluídos); 1M CDN requests; 100 GB data transfer; builds e server renders compartilham o pool 
+Hospedagem,Backend / Serverless,Serverless,Light Cloud,https://light-cloud.com,Git-based app e static site hosting; $1 de usage/mo; 3 server apps (scale to zero); unlimited static sites; sem cartão 
+Hospedagem,Backend / Serverless,Serverless,blitz.cloud,https://blitz.cloud,Docker/GitHub/App Store deploys; 5 apps, 512 MB RAM, 10 GB storage, 1 database; sem cartão; dorme após 30 min idle 
+Hospedagem,Backend / Serverless,Serverless,Bot-Hosting.net,https://bot-hosting.net,Bot/app/website/database hosting; 1 deployment, 256 MB RAM, 512 MB storage; sem cartão; sem sleep (click a cada 4 dias) 
+Hospedagem,Backend / Serverless,Serverless,Uppcoder,https://portal.uppcoder.com,App hosting com database próprio, VS Code no browser e SSH; 1 app + PostgreSQL/MySQL/MariaDB, 2 GB RAM, 2 GB disk; não dorme 
+Hospedagem,Backend / Serverless,Serverless,Zenavo,https://www.zenavo.app,Deploys Git ou Docker apps para seu próprio VPS via SSH; free plan requer trazer seu próprio VPS 
+Hospedagem,Backend / Serverless,Serverless,Qoddi,https://qoddi.com,Heroku-like PaaS; 1 app free 
+Hospedagem,Backend / Serverless,Serverless,SnapDeploy,https://snapdeploy.dev,Docker container hosting na AWS; 4 containers, 100 hrs/mo; sem cartão 
+Hospedagem,Backend / Serverless,Serverless,Peon,https://peon.sh,Open-source self-hostable Docker PaaS (alternativa a Vercel/Heroku); self-host free (MIT) 
+Hospedagem,Backend / Serverless,Serverless,velixir,https://velixir.net,PaaS hospedado na UE; builds de qualquer linguagem sem Dockerfile; 1 app (0.25 vCPU, 256 MB RAM); dorme quando idle; sem cartão 
+Hospedagem,Backend / Serverless,Serverless,Staxa,https://staxa.dev,Multi-tenant app hosting; 2 tenants com até 2 serviços cada (0.5 vCPU, 512 MB); apps dormem após 24h idle 
+Hospedagem,Backend / Serverless,Serverless,The Vibe Hosting,https://thevibehosting.com,Vibe hosting para coding agents; 1 curl dá um root Linux box em subdomínio HTTPS; free tier: 2-core, 512 MB 24/7 com telefone verificado 
+Hospedagem,Backend / Serverless,Serverless,Alwaysdata,https://www.alwaysdata.com,1 GB free web hosting; MySQL, PostgreSQL, RabbitMQ, .NET, Deno, Elixir, Go, Java, Lua, Node.js, PHP, Python, Ruby, Rust; sem custom domain no free 
+Hospedagem,Backend / Serverless,Serverless,AwardSpace,https://www.awardspace.com,PHP/MySQL hosting; 1 GB storage; free short domain; App Installer; Email Sending; sem ads 
+Hospedagem,Backend / Serverless,Serverless,Koyeb,https://www.koyeb.com,Serverless platform com free Hobby plan: 550 compute hours/mo (512 MB RAM), 1 free PostgreSQL, custom domain SSL 
+Hospedagem,Backend / Serverless,Serverless,pythonanywhere,https://www.pythonanywhere.com,Cloud Python app hosting; 1 Python Web app, 512 MB private file storage, 1 MySQL database 
+Hospedagem,Backend / Serverless,Serverless,Northflank,https://northflank.com,Build e deploy de microserviços, jobs e databases gerenciados; free tier: 2 services, 2 cron jobs, 1 database 
+Hospedagem,Backend / Serverless,Serverless,WunderGraph,https://cloud.wundergraph.com,Plataforma open-source para APIs modernas; free plan: até 3 projetos, 1 GB egress, 300 min build time/mo 
+Hospedagem,Backend / Serverless,Serverless,gigalixir,https://gigalixir.com,Elixir/Phoenix app hosting; 1 free instance que não dorme + free PostgreSQL (2 connections, 10,000 rows, sem backup) 
+Hospedagem,Backend / Serverless,Serverless,Runsite,https://runsite.app,PaaS europeu; 1 Web app (0.1 vCPU/256 MB), PostgreSQL e Valkey free 30 dias; email transacional 3,000/mo; S3-compatible 5 GB 
+Hospedagem,Banco de Dados como Serviço,DBaaS,Supabase,https://supabase.com,2 active projects; 500 MB database; 50,000 monthly active users; 1 GB file storage; 5 GB egress; projetos pausam após 1 semana sem atividade 
+Hospedagem,Banco de Dados como Serviço,DBaaS,Neon,https://neon.tech,PostgreSQL serverless; free tier com branching e scale-to-zero (não verificado nos resultados desta rodada)
+Hospedagem,Banco de Dados como Serviço,DBaaS,Turso,https://turso.tech,SQLite serverless com replicação na edge (não verificado nos resultados desta rodada)
+Hospedagem,Banco de Dados como Serviço,DBaaS,Cloudflare D1,https://developers.cloudflare.com/d1,Banco de dados SQL serverless baseado em SQLite (não verificado nos resultados desta rodada)
+Hospedagem,Banco de Dados como Serviço,DBaaS,Oracle Autonomous AI Database Always Free,https://www.oracle.com/cloud/free/,2 instâncias Always Free por tenancy; 20 GB storage cada; 30 sessões simultâneas; HTTP interface rate-limited (~3-6 usuários simultâneos) 
+Hospedagem,Banco de Dados como Serviço,DBaaS,Prisma,https://www.prisma.io,Developer platform para TypeScript: managed Postgres, app hosting e ORM; Postgres: 50 databases, 2 GB, 200k operations/mo; scales to zero, sem cartão 
+Hospedagem,Banco de Dados como Serviço,DBaaS,Render Postgres,https://render.com,Free Postgres database; expira após 30 dias (deletado 44 dias após criação se não upgradar) 
+Hospedagem,Banco de Dados como Serviço,DBaaS,Convex,https://convex.dev,Reactive backend as a service; free para projetos pequenos: até 1M records, 5M monthly function calls 
+Hospedagem,Banco de Dados como Serviço,DBaaS,nhost,https://nhost.io,Serverless backend para web e mobile; free plan: PostgreSQL, GraphQL (Hasura), Authentication, Storage, Serverless Functions 
+Hospedagem,BaaS / Auth,Backend as a Service,Firebase,https://firebase.google.com,Spark plan: 1 GiB database, 50,000 reads e 20,000 writes/day, 50,000 signed-in users/mo; App Hosting e Cloud Functions só no Blaze 
+Hospedagem,BaaS / Auth,Backend as a Service,Supabase,https://supabase.com,PostgreSQL hospedado com Auth, Storage e Realtime; 2 active projects, 500 MB database, 50,000 MAU, 1 GB file storage, 5 GB egress 
+Hospedagem,Edge / CDN,Edge,Cloudflare Pages,https://pages.cloudflare.com,Unlimited bandwidth e requests; 500 builds/mo; 20K files per site; 25 MB max file size; 100K Workers/Functions requests/day compartilhados 
+Hospedagem,Edge / CDN,Edge,Cloudflare Workers,https://workers.cloudflare.com,100,000 requests/day; static asset requests free e unlimited; 10 ms CPU time per request no free plan 

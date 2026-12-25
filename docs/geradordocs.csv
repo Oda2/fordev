@@ -1,0 +1,15 @@
+Categoria,Subcategoria,Nome,URL,Descricao
+Gerador de Documentos,CPF / CNPJ / RG,Gerador.dev.br,https://gerador.dev.br,Gerador de CPF CNPJ e RG válidos para testes de desenvolvimento sem anúncios [citation:7][citation:13]
+Gerador de Documentos,CPF / CNPJ / RG,GeraDev,https://geradev.com.br,Plataforma com 37 ferramentas incluindo gerador de CPF/CNPJ alfanumérico e validador
+Gerador de Documentos,CPF / CNPJ / RG,pybrdocs,https://pypi.org/project/pybrdocs/,Biblioteca Python para validar formatar e gerar CPF CNPJ (numérico e alfanumérico) RG CEP CNH PIS e título de eleitor [citation:1]
+Gerador de Documentos,CPF / CNPJ / RG,nini-datagen,https://pypi.org/project/nini-datagen/,Gerador de dados sintéticos brasileiros em escala com CPF CNPJ alfanumérico nomes IBGE endereços CNEFE e telefones [citation:5]
+Gerador de Documentos,CPF / CNPJ / RG,faker (Go),https://pkg.go.dev/github.com/evertonmsantos/faker,Pacote Go para gerar CPF e CNPJ válidos com dígitos verificadores corretos [citation:11]
+Gerador de Documentos,CPF / CNPJ / RG,Gerador Doc BR (Extensão),https://chromewebstore.google.com/detail/gerador-doc-br,Extensão Chrome que gera CPF CNPJ CNH PIS RENAVAM RG e título de eleitor via menu de contexto [citation:10]
+Gerador de Documentos,CPF / CNPJ / RG,Gerador Doc BR (Firefox),https://addons.mozilla.org/firefox/addon/gerador-doc-br/,Extensão Firefox com as mesmas funções de geração de documentos brasileiros de teste [citation:2]
+Gerador de Documentos,CPF / CNPJ / RG,Faker BR (Extensão Chrome),https://chromewebstore.google.com/detail/faker-br,Extensão que gera CPF CNPJ nomes e endereços para preencher formulários de teste
+Gerador de Documentos,Dados Falsos / Cartão,datafake,https://pypi.org/project/datafake/,Biblioteca Python para gerar datasets sintéticos realistas em 10 domínios com distribuições estatísticas e reprodutibilidade [citation:3]
+Gerador de Documentos,Dados Falsos / Cartão,Faker (Python),https://github.com/joke2k/faker,Pacote Python amplamente usado para gerar dados falsos de diversos tipos [citation:6]
+Gerador de Documentos,Dados Falsos / Cartão,Faker.js,https://github.com/faker-js/faker,Gerador de dados falsos para browser e Node.js [citation:6]
+Gerador de Documentos,Dados Falsos / Cartão,Bogus,https://github.com/bchavez/Bogus,Gerador de dados falsos para C# F# e VB.NET baseado no Faker.js [citation:6]
+Gerador de Documentos,Dados Falsos / Cartão,VCCGenerator,https://vccgenerator.org,Gerador de cartões de crédito de teste com validação Luhn para QA e sandbox [citation:15]
+Gerador de Documentos,Dados Falsos / Cartão,Test Card Generator API,https://pypi.org/project/apiverve-testcardgenerator/,API Python para gerar números de cartão de teste que passam no checksum Luhn [citation:4]

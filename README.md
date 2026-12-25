@@ -1,23 +1,32 @@
 # ForDev
 
 A curated collection of developer tools and resources, organized by category
-with fast search. The catalog is generated from `example.csv`.
+and subcategory with fast search. The catalog is generated from the CSV files in
+`docs/`.
 
 ## ✨ Features
 
-- **Category catalog** — 140 tools across 8 categories (Gerador de Documentos,
-  IA para Código, Hospedagem, Banco de Dados e APIs, Produtividade, Fontes,
-  Jogos and Awesome), with per-category counts.
-- **Instant search** — search by name, description or category, ignoring accents
-  and casing, with matched terms highlighted and relevance-based ordering.
-  Shortcuts: `/`, `Ctrl/Cmd + K` and `Esc`.
+- **Category catalog** — 458 tools across 9 categories and their subcategories
+  (Gerador de Documentos, IA, Hospedagem, Banco de Dados e APIs, Produtividade,
+  Fontes, Jogos, Awesome and Websec), with per-category counts.
+- **Spotlight-style search** — `Ctrl/Cmd + K` (or `/`) opens a macOS Spotlight-like
+  command palette with live search by name, description or category, ignoring
+  accents and casing, with matched terms highlighted and keyboard navigation.
+- **Internal tools** — utilities that run entirely in the browser, organized as a
+  nested menu with tools and sub-tools: Base64 (Codificar / Decodificar, UTF-8
+  safe), JSON (Formatar / Validar with minify, indentation and error line/column;
+  Visualizar árvore with collapsible colored nodes) and QR Code (Ler QR Code from
+  dragged, pasted or selected images; Gerar QR Code for text, URL, WhatsApp,
+  Telegram, Wi-Fi, Pix, e-mail and phone, with brand templates, center logo, side
+  frame image upload and PNG download). Internal tools can also be opened in a
+  fullscreen modal for focused use.
 - **Need-based guide** — a page with common goals ("Testar e mockar APIs",
   "Publicar meu site ou aplicação", "Programar com ajuda de IA", etc.) that
   recommends curated tools for each situation.
 - **Modern UI with Tailwind CSS 4** — dark/light theme persisted in the browser,
   responsive layout, category-colored cards and smooth transitions.
 - **Friendly navigation** — sticky category sidebar on desktop, chip filters on
-  mobile, expandable sections and an empty state with search suggestions.
+  mobile and expandable catalog sections.
 
 ## 🧱 Stack
 
@@ -56,22 +65,35 @@ the repository name).
 
 ## 🗂️ Data
 
-The data comes from `example.csv` (columns `Categoria, Nome, URL, Descricao`) and
-is transformed into `src/lib/data/tools.ts` by the script:
+The catalog source lives in `docs/`:
+
+- `docs/category.csv` (or `docs/categories.csv`) lists the category and
+  subcategory order (`Categoria,Subcategoria`).
+- Each category has its own CSV file with the tools, using the columns
+  `Categoria,Subcategoria,Nome,URL,Descricao` (an optional `Tipo` column is also
+  supported).
+
+The script `scripts/generate-tools.mjs` reads all of them and generates
+`src/lib/data/tools.ts`:
 
 ```bash
 npm run data:generate
 ```
 
-Whenever you edit `example.csv`, run the command above to update the catalog.
+The generator also runs automatically before `dev`, `build`, `check` and `test`,
+so updating the CSV files is enough to refresh the static catalog. It tolerates
+unescaped commas in `Descricao` and appends new categories or subcategories not
+listed in `category.csv`, printing warnings when `category.csv` and the tool
+files are out of sync.
+
 Visual metadata for categories (icon, color and description) lives in
 `src/lib/categories.ts`, and the need-based guide lives in `src/lib/needs.ts`.
 
 ## 📁 Project structure
 
 ```
-example.csv                 source list of tools
-scripts/generate-tools.mjs  generates the typed catalog from the CSV
+scripts/generate-tools.mjs  generates the typed catalog from docs/*.csv
+docs/                       source list of tools
 src/
   App.svelte                main page (explore + need-based guide)
   app.css                   Tailwind + theme tokens and visual utilities
@@ -80,6 +102,16 @@ src/
     categories.ts           categories, icons, colors and counts
     needs.ts                goals for the need-based guide
     search.ts               normalization, relevance scoring and highlighting
+    tools.ts                internal tools metadata
+    base64.ts               UTF-8 safe Base64 encode/decode helpers
+    json.ts                 JSON parsing, formatting, error location and tree helpers
+    qr.ts                   QR payload builders (Wi-Fi, Pix BR Code, email, phone, WhatsApp, Telegram)
+    CommandPalette.svelte   Ctrl/Cmd + K Spotlight-style search modal
+    Base64Tool.svelte       Base64 encode/decode tool UI
+    JsonTool.svelte         JSON formatter/validator and tree viewer UI
+    InternalToolView.svelte renders the active internal tool in inline or modal mode
+    QrReader.svelte         QR Code image reader UI (uses jsQR)
+    QrGenerator.svelte      QR Code generator UI (uses qrcode)
     Icon.svelte             inline SVG icons
     Highlight.svelte        highlights search terms
     ToolCard.svelte         tool card
