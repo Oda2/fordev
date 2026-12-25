@@ -21,12 +21,8 @@
       onSwitchMode={() =>
         onSelectTool(id === 'base64.encode' ? 'base64.decode' : 'base64.encode')}
     />
-  {:else if id === 'json.format' || id === 'json.viewer'}
-    <JsonTool
-      mode={id === 'json.format' ? 'format' : 'viewer'}
-      onSwitchMode={() =>
-        onSelectTool(id === 'json.format' ? 'json.viewer' : 'json.format')}
-    />
+  {:else if id === 'json'}
+    <JsonTool />
   {:else if id === 'qrcode.generate'}
     <QrGenerator />
   {:else}

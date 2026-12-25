@@ -14,8 +14,8 @@ and subcategory with fast search. The catalog is generated from the CSV files in
   accents and casing, with matched terms highlighted and keyboard navigation.
 - **Internal tools** — utilities that run entirely in the browser, organized as a
   nested menu with tools and sub-tools: Base64 (Codificar / Decodificar, UTF-8
-  safe), JSON (Formatar / Validar with minify, indentation and error line/column;
-  Visualizar árvore with collapsible colored nodes) and QR Code (Ler QR Code from
+  safe), JSON (single tool to validate, format, minify and explore the same JSON
+  in a collapsible colored tree, with error line/column) and QR Code (Ler QR Code from
   dragged, pasted or selected images; Gerar QR Code for text, URL, WhatsApp,
   Telegram, Wi-Fi, Pix, e-mail and phone, with brand templates, center logo, side
   frame image upload and PNG download). Internal tools can also be opened in a

@@ -3,8 +3,7 @@ import type { IconName } from './icons'
 export type InternalToolId =
   | 'base64.encode'
   | 'base64.decode'
-  | 'json.format'
-  | 'json.viewer'
+  | 'json'
   | 'qrcode.read'
   | 'qrcode.generate'
 
@@ -72,10 +71,10 @@ export const internalTools: InternalTool[] = [
     ],
     subtools: [
       {
-        id: 'json.format',
-        name: 'Formatar / Validar',
+        id: 'json',
+        name: 'Formatar e visualizar',
         description:
-          'Valide, formate ou minifique JSON com indentação configurável e mensagens de erro com linha e coluna.',
+          'Valide, formate, minifique e visualize JSON em árvore no mesmo lugar, com erro por linha e coluna.',
         keywords: [
           'formatar',
           'formatador',
@@ -83,16 +82,6 @@ export const internalTools: InternalTool[] = [
           'minificar',
           'validar',
           'indentação',
-          'erro',
-          'json',
-        ],
-      },
-      {
-        id: 'json.viewer',
-        name: 'Visualizar árvore',
-        description:
-          'Explore JSON em uma árvore expansível com cores por tipo, contagem de itens e expandir/recolher tudo.',
-        keywords: [
           'viewer',
           'visualizador',
           'visualizar',

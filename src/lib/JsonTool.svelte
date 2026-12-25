@@ -10,15 +10,7 @@
   } from './json'
   import Icon from './Icon.svelte'
 
-  type JsonToolMode = 'format' | 'viewer'
-
-  let {
-    mode,
-    onSwitchMode,
-  }: {
-    mode: JsonToolMode
-    onSwitchMode: () => void
-  } = $props()
+  type JsonView = 'tree' | 'text'
 
   const sample = JSON.stringify(
     {
@@ -36,6 +28,7 @@
   )
 
   let input = $state('')
+  let view = $state<JsonView>('tree')
   let indent = $state<JsonIndent>(2)
   let minified = $state(false)
   let copied = $state(false)
@@ -54,11 +47,13 @@
 
   const copyable = $derived.by(() => {
     if (!parsed.ok) return ''
-    return mode === 'format' ? formatted : formatJson(parsed.value, 2)
+    return formatJson(parsed.value, indent, minified)
   })
 
   const tree = $derived.by(() => {
-    if (mode !== 'viewer' || !parsed.ok) return { rows: [] as JsonRow[], truncated: false }
+    if (view !== 'tree' || !parsed.ok || !hasInput) {
+      return { rows: [] as JsonRow[], truncated: false }
+    }
     return buildJsonRows(parsed.value, expanded)
   })
 
@@ -78,11 +73,17 @@
     copied = false
   }
 
+  function showFormatted(nextMinified: boolean) {
+    minified = nextMinified
+    view = 'text'
+  }
+
   function useOutputAsInput() {
     if (!formatted) return
     input = formatted
     copied = false
     minified = false
+    view = 'tree'
   }
 
   async function copyOutput() {
@@ -146,33 +147,21 @@
 </script>
 
 <div class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
-  <div class="flex flex-wrap items-start justify-between gap-3">
-    <div>
-      <h3 class="text-lg font-bold tracking-tight text-ink">
-        JSON · {mode === 'format' ? 'Formatar / Validar' : 'Visualizar árvore'}
-      </h3>
-      <p class="mt-1 max-w-2xl text-sm text-muted">
-        {mode === 'format'
-          ? 'Valide, formate ou minifique JSON com indentação configurável. O conteúdo fica apenas no seu navegador.'
-          : 'Explore o JSON em uma árvore expansível, com cores por tipo e contagem de itens. Nada é enviado para servidores.'}
-      </p>
-    </div>
-
-    <button
-      type="button"
-      onclick={onSwitchMode}
-      class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 py-2 text-xs font-semibold text-muted transition hover:border-indigo-400/40 hover:text-ink"
-    >
-      <Icon name="arrow-left-right" size={13} />
-      {mode === 'format' ? 'Ir para Visualizar árvore' : 'Ir para Formatador'}
-    </button>
+  <div>
+    <h3 class="text-lg font-bold tracking-tight text-ink">
+      JSON · Formatar e visualizar
+    </h3>
+    <p class="mt-1 max-w-3xl text-sm text-muted">
+      Valide, formate, minifique e explore o mesmo JSON em árvore, sem separar em
+      telas diferentes. Tudo fica apenas no seu navegador.
+    </p>
   </div>
 
   <div class="mt-5 grid gap-4 lg:grid-cols-2">
     <div class="flex flex-col">
       <div class="mb-2 flex items-center justify-between gap-2">
         <label
-          for={`json-${mode}-input`}
+          for="json-input"
           class="text-xs font-semibold uppercase tracking-wider text-muted"
         >
           JSON de entrada
@@ -199,7 +188,7 @@
       </div>
 
       <textarea
-        id={`json-${mode}-input`}
+        id="json-input"
         bind:value={input}
         rows="15"
         spellcheck="false"
@@ -222,57 +211,104 @@
       </div>
     </div>
 
-    {#if mode === 'format'}
-      <div class="flex flex-col">
-        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-muted">
-            Saída
-          </span>
-          <div class="flex flex-wrap items-center gap-3">
-            <div
-              class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
-              role="group"
-              aria-label="Modo de saída"
+    <div class="flex flex-col">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div
+          class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
+          role="group"
+          aria-label="Visualização do JSON"
+        >
+          <button
+            type="button"
+            onclick={() => (view = 'tree')}
+            aria-pressed={view === 'tree'}
+            class={`rounded-full px-3 py-1 text-[0.7rem] font-semibold transition ${
+              view === 'tree'
+                ? 'bg-ink text-canvas shadow-sm'
+                : 'text-muted hover:text-ink'
+            }`}
+          >
+            Árvore
+          </button>
+          <button
+            type="button"
+            onclick={() => (view = 'text')}
+            aria-pressed={view === 'text'}
+            class={`rounded-full px-3 py-1 text-[0.7rem] font-semibold transition ${
+              view === 'text'
+                ? 'bg-ink text-canvas shadow-sm'
+                : 'text-muted hover:text-ink'
+            }`}
+          >
+            Texto
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div
+            class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
+            role="group"
+            aria-label="Formatação do JSON"
+          >
+            <button
+              type="button"
+              onclick={() => showFormatted(false)}
+              aria-pressed={view === 'text' && !minified}
+              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
+                view === 'text' && !minified
+                  ? 'bg-ink text-canvas shadow-sm'
+                  : 'text-muted hover:text-ink'
+              }`}
             >
-              <button
-                type="button"
-                onclick={() => (minified = false)}
-                aria-pressed={!minified}
-                class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
-                  !minified
-                    ? 'bg-ink text-canvas shadow-sm'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                Formatar
-              </button>
-              <button
-                type="button"
-                onclick={() => (minified = true)}
-                aria-pressed={minified}
-                class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
-                  minified
-                    ? 'bg-ink text-canvas shadow-sm'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                Minificar
-              </button>
-            </div>
+              Formatar
+            </button>
+            <button
+              type="button"
+              onclick={() => showFormatted(true)}
+              aria-pressed={view === 'text' && minified}
+              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
+                view === 'text' && minified
+                  ? 'bg-ink text-canvas shadow-sm'
+                  : 'text-muted hover:text-ink'
+              }`}
+            >
+              Minificar
+            </button>
+          </div>
 
-            {#if !minified}
-              <select
-                aria-label="Indentação"
-                bind:value={indent}
-                class="rounded-lg border border-line bg-surface px-2 py-1 text-[0.7rem] font-medium text-ink outline-none transition focus:border-indigo-400/60"
-              >
-                <option value={2}>2 espaços</option>
-                <option value={4}>4 espaços</option>
-                <option value={'\t'}>Tab</option>
-              </select>
-            {/if}
+          {#if view === 'text' && !minified}
+            <select
+              aria-label="Indentação"
+              bind:value={indent}
+              class="rounded-lg border border-line bg-surface px-2 py-1 text-[0.7rem] font-medium text-ink outline-none transition focus:border-indigo-400/60"
+            >
+              <option value={2}>2 espaços</option>
+              <option value={4}>4 espaços</option>
+              <option value={'\t'}>Tab</option>
+            </select>
+          {/if}
 
-            {#if formatted}
+          {#if view === 'tree' && parsed.ok && hasInput}
+            <button
+              type="button"
+              onclick={expandAll}
+              class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
+            >
+              <Icon name="chevron-down" size={12} />
+              Expandir tudo
+            </button>
+            <button
+              type="button"
+              onclick={collapseAll}
+              class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
+            >
+              <Icon name="chevron-right" size={12} />
+              Recolher tudo
+            </button>
+          {/if}
+
+          {#if copyable}
+            {#if view === 'text'}
               <button
                 type="button"
                 onclick={useOutputAsInput}
@@ -282,18 +318,24 @@
                 <Icon name="arrow-left-right" size={12} />
                 Usar como entrada
               </button>
-              <button
-                type="button"
-                onclick={copyOutput}
-                class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
-              >
-                <Icon name={copied ? 'check' : 'copy'} size={12} />
-                {copied ? 'Copiado!' : 'Copiar'}
-              </button>
             {/if}
-          </div>
+            <button
+              type="button"
+              onclick={copyOutput}
+              class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
+            >
+              <Icon name={copied ? 'check' : 'copy'} size={12} />
+              {copied ? 'Copiado!' : 'Copiar'}
+            </button>
+          {/if}
         </div>
+      </div>
 
+      <div
+        class={view === 'tree'
+          ? 'min-h-[22rem] max-h-[34rem] overflow-auto rounded-2xl border border-line bg-surface-2/40 p-2.5'
+          : 'contents'}
+      >
         {#if !hasInput}
           <div
             class="flex min-h-[22rem] flex-col items-center justify-center rounded-2xl border border-line bg-surface-2/40 p-6 text-center"
@@ -305,7 +347,7 @@
             </span>
             <p class="mt-3 text-sm font-medium text-ink">Cole um JSON para começar</p>
             <p class="mt-1 max-w-xs text-xs leading-relaxed text-muted">
-              O JSON validado e formatado aparece aqui automaticamente.
+              Valide, formate, minifique ou visualize a estrutura em árvore.
             </p>
           </div>
         {:else if !parsed.ok}
@@ -327,6 +369,75 @@
               {/if}
             </div>
           </div>
+        {:else if view === 'tree'}
+          {#each tree.rows as row (row.id)}
+            {#if row.kind === 'close'}
+              <div
+                class="px-2 font-mono text-xs leading-6 text-muted"
+                style={`padding-left: ${row.depth * 1.25 + 1.75}rem`}
+              >
+                {row.closing}
+              </div>
+            {:else}
+              <div
+                class="flex items-start gap-1 rounded-lg px-2 py-0.5 font-mono text-xs leading-6 transition hover:bg-surface-2/80"
+                style={`padding-left: ${row.depth * 1.25 + 0.5}rem`}
+              >
+                {#if row.expandable}
+                  <button
+                    type="button"
+                    onclick={() => toggleNode(row.id)}
+                    aria-expanded={row.expanded}
+                    aria-label={row.expanded ? 'Recolher nó' : 'Expandir nó'}
+                    class="mt-1 flex size-4 shrink-0 items-center justify-center rounded text-muted transition hover:bg-surface hover:text-ink"
+                  >
+                    <Icon
+                      name={row.expanded ? 'chevron-down' : 'chevron-right'}
+                      size={12}
+                    />
+                  </button>
+                {:else}
+                  <span class="mt-0.5 size-4 shrink-0"></span>
+                {/if}
+
+                <span class="min-w-0 whitespace-pre-wrap break-words">
+                  {#if row.key !== null}
+                    <span class="text-violet-600 dark:text-violet-300">
+                      {formatKey(row.key)}
+                    </span><span class="text-muted">: </span>
+                  {/if}
+
+                  {#if row.kind === 'object' || row.kind === 'array'}
+                    <span class="text-muted">{row.kind === 'object' ? '{' : '['}</span>
+                    {#if !row.expanded}
+                      {#if row.childCount > 0}
+                        <span class="text-muted">…</span>
+                        <span class="text-muted">{row.closing}</span>
+                        <span
+                          class="ml-1.5 inline-flex items-center rounded-full border border-line bg-surface px-1.5 py-0.5 text-[0.6rem] font-semibold leading-none text-muted"
+                        >
+                          {countLabel(row.childCount)}
+                        </span>
+                      {:else}
+                        <span class="text-muted">{row.closing}</span>
+                      {/if}
+                    {/if}
+                  {:else}
+                    <span class={valueColor(row.kind as JsonKind)}>
+                      {displayValue(row)}
+                    </span>
+                  {/if}
+                </span>
+              </div>
+            {/if}
+          {/each}
+
+          {#if tree.truncated}
+            <p class="px-3 py-2 text-[0.7rem] text-muted">
+              Mostrando os primeiros 2.000 nós da árvore. Feche alguns objetos para
+              visualizar o restante.
+            </p>
+          {/if}
         {:else}
           <textarea
             id="json-format-output"
@@ -337,163 +448,20 @@
             class="min-h-[22rem] w-full resize-y rounded-2xl border border-line bg-surface-2/60 p-3.5 font-mono text-sm leading-relaxed text-ink outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
           ></textarea>
         {/if}
-        <p class="mt-1.5 text-[0.7rem] text-muted">
-          {formatted.length} caracteres · {lineCount} {lineCount === 1 ? 'linha' : 'linhas'}
-        </p>
       </div>
-    {:else}
-      <div class="flex flex-col">
-        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-muted">
-            Árvore
-          </span>
-          <div class="flex flex-wrap items-center gap-3">
-            {#if parsed.ok}
-              <button
-                type="button"
-                onclick={expandAll}
-                class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
-              >
-                <Icon name="chevron-down" size={12} />
-                Expandir tudo
-              </button>
-              <button
-                type="button"
-                onclick={collapseAll}
-                class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
-              >
-                <Icon name="chevron-right" size={12} />
-                Recolher tudo
-              </button>
-              <button
-                type="button"
-                onclick={copyOutput}
-                class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
-              >
-                <Icon name={copied ? 'check' : 'copy'} size={12} />
-                {copied ? 'Copiado!' : 'Copiar JSON'}
-              </button>
-            {/if}
-          </div>
-        </div>
 
-        <div
-          class="min-h-[22rem] max-h-[34rem] overflow-auto rounded-2xl border border-line bg-surface-2/40 p-2.5"
-        >
-          {#if !hasInput}
-            <div
-              class="flex min-h-[20rem] flex-col items-center justify-center px-6 text-center"
-            >
-              <span
-                class="flex size-12 items-center justify-center rounded-2xl border border-line bg-surface text-muted"
-              >
-                <Icon name="braces" size={22} />
-              </span>
-              <p class="mt-3 text-sm font-medium text-ink">Visualize a estrutura</p>
-              <p class="mt-1 max-w-xs text-xs leading-relaxed text-muted">
-                Cole um JSON à esquerda para explorar objetos e arrays em uma árvore
-                interativa.
-              </p>
-            </div>
-          {:else if !parsed.ok}
-            <div
-              class="flex min-h-[20rem] items-center justify-center p-5 text-center"
-              role="alert"
-            >
-              <div>
-                <span
-                  class="mx-auto flex size-10 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500 dark:text-rose-400"
-                >
-                  <Icon name="x" size={18} />
-                </span>
-                <p class="mt-2.5 text-sm font-medium text-ink">{parsed.error.message}</p>
-                {#if parsed.error.line && parsed.error.column}
-                  <p class="mt-1 text-xs text-muted">
-                    Linha {parsed.error.line}, coluna {parsed.error.column}
-                  </p>
-                {/if}
-              </div>
-            </div>
-          {:else}
-            {#each tree.rows as row (row.id)}
-              {#if row.kind === 'close'}
-                <div
-                  class="px-2 font-mono text-xs leading-6 text-muted"
-                  style={`padding-left: ${row.depth * 1.25 + 1.75}rem`}
-                >
-                  {row.closing}
-                </div>
-              {:else}
-                <div
-                  class="flex items-start gap-1 rounded-lg px-2 py-0.5 font-mono text-xs leading-6 transition hover:bg-surface-2/80"
-                  style={`padding-left: ${row.depth * 1.25 + 0.5}rem`}
-                >
-                  {#if row.expandable}
-                    <button
-                      type="button"
-                      onclick={() => toggleNode(row.id)}
-                      aria-expanded={row.expanded}
-                      aria-label={row.expanded ? 'Recolher nó' : 'Expandir nó'}
-                      class="mt-1 flex size-4 shrink-0 items-center justify-center rounded text-muted transition hover:bg-surface hover:text-ink"
-                    >
-                      <Icon
-                        name={row.expanded ? 'chevron-down' : 'chevron-right'}
-                        size={12}
-                      />
-                    </button>
-                  {:else}
-                    <span class="mt-0.5 size-4 shrink-0"></span>
-                  {/if}
-
-                  <span class="min-w-0 whitespace-pre-wrap break-words">
-                    {#if row.key !== null}
-                      <span class="text-violet-600 dark:text-violet-300">
-                        {formatKey(row.key)}
-                      </span><span class="text-muted">: </span>
-                    {/if}
-
-                    {#if row.kind === 'object' || row.kind === 'array'}
-                      <span class="text-muted">{row.kind === 'object' ? '{' : '['}</span>
-                      {#if !row.expanded}
-                        {#if row.childCount > 0}
-                          <span class="text-muted">…</span>
-                          <span class="text-muted">{row.closing}</span>
-                          <span
-                            class="ml-1.5 inline-flex items-center rounded-full border border-line bg-surface px-1.5 py-0.5 text-[0.6rem] font-semibold leading-none text-muted"
-                          >
-                            {countLabel(row.childCount)}
-                          </span>
-                        {:else}
-                          <span class="text-muted">{row.closing}</span>
-                        {/if}
-                      {/if}
-                    {:else}
-                      <span class={valueColor(row.kind as JsonKind)}>
-                        {displayValue(row)}
-                      </span>
-                    {/if}
-                  </span>
-                </div>
-              {/if}
-            {/each}
-
-            {#if tree.truncated}
-              <p class="px-3 py-2 text-[0.7rem] text-muted">
-                Mostrando os primeiros 2.000 nós da árvore. Feche alguns objetos para
-                visualizar o restante.
-              </p>
-            {/if}
-          {/if}
-        </div>
-
-        <p class="mt-1.5 text-[0.7rem] text-muted">
-          {#if parsed.ok}
-            Clique nas setas para expandir ou recolher objetos e arrays.
-          {:else}
-            Corrija o JSON para visualizar a árvore.
-          {/if}
-        </p>
-      </div>
-    {/if}
+      <p class="mt-1.5 text-[0.7rem] text-muted">
+        {#if view === 'tree' && parsed.ok && hasInput}
+          Clique nas setas para expandir ou recolher objetos e arrays.
+        {:else if view === 'text' && parsed.ok && hasInput}
+          {formatted.length} caracteres · {lineCount}
+          {lineCount === 1 ? 'linha' : 'linhas'}
+        {:else if !hasInput}
+          O resultado aparece aqui conforme você digita.
+        {:else}
+          Corrija o JSON para visualizar o resultado.
+        {/if}
+      </p>
+    </div>
   </div>
 </div>
