@@ -228,20 +228,20 @@
 <div class="flex min-h-screen flex-col">
   <header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/80 backdrop-blur-xl">
     <div
-      class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+      class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8"
     >
       <a
         href={baseUrl}
         onclick={handleLogoClick}
-        class="group flex items-center gap-2.5"
+        class="group flex shrink-0 items-center gap-2 sm:gap-2.5"
         aria-label="ForDev — voltar ao início"
       >
         <span
-          class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/25 transition-transform group-hover:scale-105"
+          class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-lg shadow-indigo-500/25 transition-transform group-hover:scale-105 sm:size-9 sm:rounded-xl"
         >
-          <Icon name="code" size={18} strokeWidth={2.5} />
+          <Icon name="code" size={17} strokeWidth={2.5} />
         </span>
-        <span class="text-lg font-extrabold tracking-tight text-ink">
+        <span class="text-base font-extrabold tracking-tight text-ink sm:text-lg">
           For<span
             class="bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-violet-400"
             >Dev</span
@@ -249,11 +249,11 @@
         </span>
       </a>
 
-      <div class="ml-auto flex items-center gap-2">
+      <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onclick={() => openPalette()}
-          class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink sm:size-9 sm:rounded-xl"
           aria-label={`Buscar ferramentas (${shortcutLabel})`}
           title={`Buscar ferramentas (${shortcutLabel})`}
         >
@@ -261,7 +261,7 @@
         </button>
 
         <nav
-          class="flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1 shadow-sm backdrop-blur"
+          class="flex shrink-0 items-center gap-0.5 rounded-full border border-line bg-surface/80 p-0.5 shadow-sm backdrop-blur sm:gap-1 sm:p-1"
           aria-label="Navegação principal"
         >
           <button
@@ -270,7 +270,7 @@
             aria-pressed={view === 'explore'}
             aria-label="Explorar ferramentas"
             title="Explorar ferramentas"
-            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+            class={`inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-semibold transition sm:px-3 ${
               view === 'explore'
                 ? 'bg-ink text-canvas shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -285,7 +285,7 @@
             aria-pressed={view === 'needs'}
             aria-label="Encontrar por necessidade"
             title="Encontrar por necessidade"
-            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+            class={`inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-semibold transition sm:px-3 ${
               view === 'needs'
                 ? 'bg-ink text-canvas shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -300,7 +300,7 @@
             aria-pressed={view === 'tools'}
             aria-label="Ferramentas internas"
             title="Ferramentas internas"
-            class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition sm:px-3.5 ${
+            class={`inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-semibold transition sm:px-3 ${
               view === 'tools'
                 ? 'bg-ink text-canvas shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -314,7 +314,7 @@
         <button
           type="button"
           onclick={toggleTheme}
-          class="flex size-9 items-center justify-center rounded-xl border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink"
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-indigo-400/50 hover:text-ink sm:size-9 sm:rounded-xl"
           aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
           title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
         >
@@ -331,11 +331,11 @@
       <div class="hero-glow-2 pointer-events-none absolute" aria-hidden="true"></div>
 
       <div
-        class="relative mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16"
+        class="relative mx-auto max-w-7xl px-3 pb-8 pt-8 sm:px-6 sm:pb-12 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16"
       >
         <div class="mx-auto max-w-5xl text-center">
           <div
-            class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted shadow-sm backdrop-blur"
+            class="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-line bg-surface/70 px-3 py-1.5 text-center text-[0.7rem] font-medium text-muted shadow-sm backdrop-blur sm:mb-6 sm:rounded-full sm:px-3.5 sm:text-xs"
           >
             <span class="relative flex size-2">
               <span
@@ -347,7 +347,7 @@
           </div>
 
           <h1
-            class="mx-auto max-w-3xl text-balance text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            class="mx-auto max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl"
           >
             Encontre a ferramenta certa
             <span
@@ -356,7 +356,7 @@
             >
           </h1>
 
-          <p class="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+          <p class="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:mt-5 sm:text-lg">
             Uma coleção curada de ferramentas e recursos para desenvolvedores — de IA
             para código a fontes, hospedagem, bancos de dados e APIs.
           </p>
@@ -364,11 +364,13 @@
       </div>
     </section>
 
-    <main class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+    <main
+      class={`mx-auto ${view === 'tools' ? 'max-w-[1600px]' : 'max-w-7xl'} px-3 pb-20 pt-6 sm:px-6 sm:pt-10 lg:px-8`}
+    >
       {#if view === 'explore'}
         <div bind:this={catalogEl} class="scroll-mt-24">
           <!-- Category filters on mobile -->
-          <div class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar lg:hidden">
+          <div class="-mx-3 mb-5 flex gap-2 overflow-x-auto px-3 pb-1 no-scrollbar sm:-mx-6 sm:px-6 lg:hidden">
             <button
               type="button"
               onclick={() => setCategory('all')}
@@ -399,7 +401,7 @@
             {/each}
           </div>
 
-          <div class="grid gap-8 lg:grid-cols-[276px_minmax(0,1fr)]">
+          <div class="grid gap-6 lg:grid-cols-[256px_minmax(0,1fr)] lg:gap-8">
             <!-- Sidebar desktop -->
             <aside class="hidden lg:block">
               <div class="sticky top-24 space-y-4">
@@ -742,7 +744,7 @@
             </p>
           </div>
 
-          <div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+          <div class="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-6">
             <aside class="hidden lg:block">
               <nav
                 class="sticky top-24 rounded-2xl border border-line bg-surface p-3"
@@ -821,7 +823,7 @@
                 <button
                   type="button"
                   onclick={() => (toolModalOpen = true)}
-                  class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-indigo-400/40 hover:text-ink"
+                  class="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:border-indigo-400/40 hover:text-ink sm:w-auto sm:py-1.5"
                 >
                   <Icon name="maximize" size={13} />
                   Abrir em tela cheia
@@ -863,7 +865,7 @@
         class="flex h-full w-full flex-col overflow-hidden border border-line bg-canvas shadow-2xl shadow-black/30 sm:rounded-3xl"
       >
         <div
-          class="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur-xl sm:px-6"
+          class="flex shrink-0 items-center justify-between gap-2 border-b border-line bg-surface/90 px-3 py-2.5 backdrop-blur-xl sm:gap-3 sm:px-6 sm:py-3"
         >
           <div class="flex min-w-0 items-center gap-3">
             <span
@@ -891,8 +893,8 @@
           </button>
         </div>
 
-        <div class="min-h-0 flex-1 overflow-auto p-3 sm:p-5">
-          <div class="mx-auto w-full max-w-7xl">
+        <div class="min-h-0 flex-1 overflow-auto p-2 sm:p-5">
+          <div class="mx-auto w-full max-w-[1600px]">
             <InternalToolView
               id={activeTool}
               onSelectTool={(id) => {
@@ -907,7 +909,7 @@
 
   <footer class="border-t border-line bg-surface/40">
     <div
-      class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
+      class="mx-auto flex max-w-7xl flex-col gap-5 px-3 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
     >
       <div class="flex items-center gap-3">
         <span

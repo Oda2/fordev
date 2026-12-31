@@ -86,9 +86,15 @@ export function buildTelegramPayload(target: string): string {
   return `https://t.me/${value.replace(/^\/+/, '')}`
 }
 
-/** EMVCo TLV field: 2-digit id, 2-digit length, value. */
+const textEncoder = new TextEncoder()
+
+function byteLength(value: string): number {
+  return textEncoder.encode(value).length
+}
+
+/** EMVCo TLV field: 2-digit id, 2-digit length (in bytes), value. */
 function emvField(id: string, value: string): string {
-  return `${id}${value.length.toString().padStart(2, '0')}${value}`
+  return `${id}${byteLength(value).toString().padStart(2, '0')}${value}`
 }
 
 function sanitizePixText(value: string, maxLength: number): string {
@@ -110,15 +116,95 @@ function formatPixAmount(value: string | number | undefined): string {
 /** CRC16-CCITT (polynomial 0x1021, init 0xFFFF), returned as 4 hex chars. */
 export function crc16(payload: string): string {
   let crc = 0xffff
+  const bytes = textEncoder.encode(payload)
 
-  for (let i = 0; i < payload.length; i++) {
-    crc ^= payload.charCodeAt(i) << 8
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i] << 8
     for (let bit = 0; bit < 8; bit++) {
       crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff
     }
   }
 
   return (crc & 0xffff).toString(16).toUpperCase().padStart(4, '0')
+}
+
+export interface PixValidation {
+  valid: boolean
+  crcOk: boolean
+  reason?: string
+}
+
+/**
+ * Removes line breaks and surrounding whitespace from a pasted Pix code without
+ * touching meaningful spaces inside fields such as the merchant name or city.
+ */
+export function normalizePixRaw(value: string): string {
+  return value
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/[\r\n\t]+/g, '')
+    .trim()
+}
+
+function validateEmvStructure(payload: string): string | undefined {
+  const bytes = textEncoder.encode(payload)
+  let index = 0
+
+  while (index < bytes.length) {
+    if (bytes.length - index < 4) return 'Estrutura EMV incompleta.'
+    const id = String.fromCharCode(bytes[index], bytes[index + 1])
+    const lengthText = String.fromCharCode(bytes[index + 2], bytes[index + 3])
+    if (!/^\d{2}$/.test(id) || !/^\d{2}$/.test(lengthText)) {
+      return 'Estrutura EMV inválida (ID ou tamanho não numérico).'
+    }
+    const length = Number(lengthText)
+    const end = index + 4 + length
+    if (end > bytes.length) {
+      return `Campo ${id} declara ${length} bytes, mas o código termina antes.`
+    }
+    index = end
+  }
+
+  return undefined
+}
+
+/** Validates the EMV structure and CRC16 of a static Pix BR Code payload. */
+export function validatePixPayload(payload: string): PixValidation {
+  const value = payload.trim()
+  if (!value) return { valid: false, crcOk: false, reason: '' }
+  if (!value.startsWith('000201')) {
+    return { valid: false, crcOk: false, reason: 'O código Pix deve começar com 000201.' }
+  }
+
+  const structureError = validateEmvStructure(value)
+  if (structureError) return { valid: false, crcOk: false, reason: structureError }
+
+  if (value.length < 8 || value.slice(-8, -4) !== '6304') {
+    return {
+      valid: false,
+      crcOk: false,
+      reason: 'Campo de CRC (6304) não encontrado no final do código.',
+    }
+  }
+
+  const expected = crc16(value.slice(0, -4))
+  const actual = value.slice(-4).toUpperCase()
+  if (actual !== expected) {
+    return {
+      valid: false,
+      crcOk: false,
+      reason: `CRC inválido: esperado ${expected}, encontrado ${actual}.`,
+    }
+  }
+
+  return { valid: true, crcOk: true }
+}
+
+/** Recalculates the trailing CRC16 of a Pix BR Code payload. */
+export function fixPixCrc(payload: string): string {
+  const value = normalizePixRaw(payload)
+  if (value.length < 8 || value.slice(-8, -4) !== '6304') return ''
+  const prefix = value.slice(0, -4)
+  return prefix + crc16(prefix)
 }
 
 export interface PixInput {

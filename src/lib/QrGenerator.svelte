@@ -17,7 +17,10 @@
     buildTelegramPayload,
     buildWhatsAppPayload,
     buildWifiPayload,
+    fixPixCrc,
+    normalizePixRaw,
     normalizeUrl,
+    validatePixPayload,
     type WifiSecurity,
   } from './qr'
 
@@ -92,7 +95,7 @@
   }))
 
   const inputClass =
-    'w-full rounded-xl border border-line bg-canvas/60 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15'
+    'w-full rounded-xl border border-line bg-canvas/60 px-3.5 py-2.5 text-base text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:text-sm'
   const labelClass = 'mb-1.5 block text-xs font-semibold text-ink'
 
   let qrType = $state<QrType>('text')
@@ -159,7 +162,7 @@
         })
       case 'pix':
         return pixInputMode === 'raw'
-          ? pixRaw.replace(/\s+/g, '')
+          ? normalizePixRaw(pixRaw)
           : buildPixPayload({
               key: pixKey,
               name: pixName,
@@ -173,6 +176,13 @@
         return buildPhonePayload(phone)
     }
   })
+
+  const pixValidation = $derived(
+    qrType === 'pix' && payload ? validatePixPayload(payload) : null,
+  )
+  const canFixPixCrc = $derived(
+    qrType === 'pix' && pixInputMode === 'raw' && Boolean(fixPixCrc(pixRaw)),
+  )
 
   const activeTemplateId = $derived(
     templates.find(
@@ -199,6 +209,11 @@
   function logoDataUrl(icon: { path: string; hex: string }): string {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${icon.hex}" d="${icon.path}"/></svg>`
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+  }
+
+  function fixRawPixCrc() {
+    const fixed = fixPixCrc(pixRaw)
+    if (fixed) pixRaw = fixed
   }
 
   function applyTemplate(template: QrTemplate) {
@@ -272,7 +287,7 @@
         const qrCanvas = document.createElement('canvas')
         await toCanvas(qrCanvas, data, {
           width,
-          margin: 2,
+          margin: 4,
           errorCorrectionLevel: level,
           color: { dark, light },
         })
@@ -311,7 +326,7 @@
         context.drawImage(qrCanvas, 0, 0)
 
         if (logoImage) {
-          const box = Math.round(width * 0.26)
+          const box = Math.round(width * 0.2)
           const padding = Math.round(box * 0.16)
           const x = Math.round((width - box) / 2)
           const y = Math.round((finalHeight - box) / 2)
@@ -385,7 +400,7 @@
   }
 </script>
 
-<div class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
+<div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div>
     <h3 class="text-lg font-bold tracking-tight text-ink">QR Code · Gerar</h3>
     <p class="mt-1 max-w-2xl text-sm text-muted">
@@ -395,27 +410,27 @@
     </p>
   </div>
 
+  <div class="mt-5 flex flex-wrap gap-1.5" role="group" aria-label="Tipo de conteúdo">
+    {#each qrTypes as type (type.id)}
+      <button
+        type="button"
+        onclick={() => (qrType = type.id)}
+        aria-pressed={qrType === type.id}
+        class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition sm:px-3.5 ${
+          qrType === type.id
+            ? 'border-transparent bg-ink text-canvas shadow-sm'
+            : 'border-line bg-surface text-muted hover:border-indigo-400/40 hover:text-ink'
+        }`}
+      >
+        <Icon name={type.icon} size={14} />
+        {type.label}
+      </button>
+    {/each}
+  </div>
+
   <div class="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0">
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Tipo de conteúdo">
-        {#each qrTypes as type (type.id)}
-          <button
-            type="button"
-            onclick={() => (qrType = type.id)}
-            aria-pressed={qrType === type.id}
-            class={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
-              qrType === type.id
-                ? 'border-transparent bg-ink text-canvas shadow-sm'
-                : 'border-line bg-surface text-muted hover:border-indigo-400/40 hover:text-ink'
-            }`}
-          >
-            <Icon name={type.icon} size={14} />
-            {type.label}
-          </button>
-        {/each}
-      </div>
-
-      <div class="mt-5 space-y-4">
+      <div class="space-y-4">
         {#if qrType === 'text'}
           <div>
             <label for="qr-text" class={labelClass}>Texto</label>
@@ -576,12 +591,41 @@
                   rows="5"
                   spellcheck="false"
                   placeholder="Cole aqui o texto do Pix copia e cola, começando com 000201..."
-                  class={`${inputClass} resize-y font-mono text-xs leading-relaxed`}
+                  class="w-full resize-y rounded-xl border border-line bg-canvas/60 px-3.5 py-2.5 font-mono text-base leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:text-xs"
                 ></textarea>
                 <p class="mt-1.5 text-[0.7rem] leading-relaxed text-muted">
-                  O texto colado é usado integralmente como conteúdo do QR Code, sem
-                  alterações — ideal para transformar um Pix copia e cola em imagem.
+                  O texto colado é preservado (inclusive espaços no nome e na cidade); apenas
+                  quebras de linha são removidas. Ideal para transformar um Pix copia e cola em
+                  imagem.
                 </p>
+                {#if pixRaw.trim() && pixValidation}
+                  {#if pixValidation.valid}
+                    <p
+                      class="mt-2 flex items-start gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/5 px-3 py-2 text-[0.7rem] font-medium text-emerald-700 dark:text-emerald-300"
+                    >
+                      <Icon name="check" size={13} className="mt-px shrink-0" />
+                      Código Pix válido — estrutura EMV e CRC16 conferidos.
+                    </p>
+                  {:else}
+                    <div
+                      class="mt-2 rounded-xl border border-amber-400/40 bg-amber-500/5 px-3 py-2.5 text-[0.7rem] leading-relaxed text-amber-800 dark:text-amber-200"
+                      role="alert"
+                    >
+                      <p class="font-semibold">Código Pix inválido para leitura</p>
+                      <p class="mt-0.5">{pixValidation.reason}</p>
+                      {#if canFixPixCrc}
+                        <button
+                          type="button"
+                          onclick={fixRawPixCrc}
+                          class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.7rem] font-semibold text-canvas transition hover:opacity-90"
+                        >
+                          <Icon name="rotate-ccw" size={12} />
+                          Recalcular CRC16
+                        </button>
+                      {/if}
+                    </div>
+                  {/if}
+                {/if}
               </div>
             {:else}
               <div class="grid gap-4 sm:grid-cols-2">
@@ -851,7 +895,9 @@
       </div>
     </div>
 
-    <div class="lg:sticky lg:top-24 lg:self-start">
+    <div
+      class="order-first mx-auto w-full max-w-sm lg:order-none lg:sticky lg:top-24 lg:max-w-none lg:self-start"
+    >
       <div class="rounded-2xl border border-line bg-surface-2/40 p-4">
         <div
           class="relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-surface p-3"
