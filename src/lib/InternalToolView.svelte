@@ -5,6 +5,19 @@
   import QrGenerator from './QrGenerator.svelte'
   import type { InternalToolId } from './tools'
 
+  let pdfToolModule: Promise<{ default: typeof import('./PdfTool.svelte').default }> | null =
+    null
+
+  function loadPdfTool() {
+    if (!pdfToolModule) {
+      pdfToolModule = import('./PdfTool.svelte').catch((error: unknown) => {
+        pdfToolModule = null
+        throw error
+      })
+    }
+    return pdfToolModule
+  }
+
   let {
     id,
     onSelectTool,
@@ -25,6 +38,28 @@
     <JsonTool />
   {:else if id === 'qrcode.generate'}
     <QrGenerator />
+  {:else if id === 'pdf.unlock' || id === 'pdf.protect'}
+    {#await loadPdfTool()}
+      <div
+        class="flex min-h-[16rem] items-center justify-center rounded-2xl border border-line bg-surface p-6 text-sm text-muted"
+      >
+        Carregando ferramenta de PDF...
+      </div>
+    {:then { default: PdfTool }}
+      <PdfTool
+        mode={id === 'pdf.unlock' ? 'unlock' : 'protect'}
+        onSwitchMode={() =>
+          onSelectTool(id === 'pdf.unlock' ? 'pdf.protect' : 'pdf.unlock')}
+      />
+    {:catch}
+      <div
+        class="rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-sm text-muted"
+        role="alert"
+      >
+        Não foi possível carregar a ferramenta de PDF. Verifique sua conexão e
+        recarregue a página.
+      </div>
+    {/await}
   {:else}
     <QrReader />
   {/if}

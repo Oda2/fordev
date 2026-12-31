@@ -6,6 +6,8 @@ export type InternalToolId =
   | 'json'
   | 'qrcode.read'
   | 'qrcode.generate'
+  | 'pdf.unlock'
+  | 'pdf.protect'
 
 export interface InternalSubTool {
   id: InternalToolId
@@ -147,6 +149,67 @@ export const internalTools: InternalTool[] = [
           'template',
           'logo',
           'moldura',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'pdf',
+    name: 'PDF',
+    description:
+      'Remova ou adicione senha em arquivos PDF com criptografia AES-256, direto no navegador.',
+    icon: 'lock',
+    color: '#fb7185',
+    keywords: [
+      'pdf',
+      'senha',
+      'password',
+      'proteger',
+      'desproteger',
+      'remover senha',
+      'adicionar senha',
+      'criptografar',
+      'descriptografar',
+      'encrypt',
+      'decrypt',
+      'unlock',
+      'lock',
+      'aes',
+      'segurança',
+      'documento',
+    ],
+    subtools: [
+      {
+        id: 'pdf.unlock',
+        name: 'Remover senha',
+        description:
+          'Abra um PDF protegido com a senha e baixe uma cópia sem criptografia.',
+        keywords: [
+          'remover',
+          'senha',
+          'desbloquear',
+          'desproteger',
+          'descriptografar',
+          'decrypt',
+          'unlock',
+          'pdf',
+        ],
+      },
+      {
+        id: 'pdf.protect',
+        name: 'Adicionar senha',
+        description:
+          'Proteja um PDF com senha de abertura, senha de proprietário e permissões.',
+        keywords: [
+          'adicionar',
+          'senha',
+          'proteger',
+          'bloquear',
+          'criptografar',
+          'encrypt',
+          'lock',
+          'pdf',
+          'aes',
         ],
       },
     ],

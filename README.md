@@ -18,8 +18,9 @@ and subcategory with fast search. The catalog is generated from the CSV files in
   in a collapsible colored tree, with error line/column) and QR Code (Ler QR Code from
   dragged, pasted or selected images; Gerar QR Code for text, URL, WhatsApp,
   Telegram, Wi-Fi, Pix, e-mail and phone, with brand templates, center logo, side
-  frame image upload and PNG download). Internal tools can also be opened in a
-  fullscreen modal for focused use.
+  frame image upload and PNG download) and PDF (remove or add password, with
+  AES-256 encryption and optional permissions via qpdf WASM, loaded on demand).
+  Internal tools can also be opened in a fullscreen modal for focused use.
 - **Need-based guide** — a page with common goals ("Testar e mockar APIs",
   "Publicar meu site ou aplicação", "Programar com ajuda de IA", etc.) that
   recommends curated tools for each situation.
@@ -33,6 +34,7 @@ and subcategory with fast search. The catalog is generated from the CSV files in
 - [Svelte 5](https://svelte.dev/) + TypeScript
 - [Vite 8](https://vite.dev/)
 - [Tailwind CSS 4](https://tailwindcss.com/) (`@tailwindcss/vite`)
+- [qpdf-wasm](https://www.npmjs.com/package/@mssio/qpdf-wasm) for the on-demand PDF tools
 
 ## 🚀 Getting started
 
@@ -106,12 +108,15 @@ src/
     base64.ts               UTF-8 safe Base64 encode/decode helpers
     json.ts                 JSON parsing, formatting, error location and tree helpers
     qr.ts                   QR payload builders (Wi-Fi, Pix BR Code, email, phone, WhatsApp, Telegram)
+    pdf.ts                  PDF helpers (validation, output names, error messages)
+    pdfEngine.ts            lazy loader for the qpdf WASM engine and worker
     CommandPalette.svelte   Ctrl/Cmd + K Spotlight-style search modal
     Base64Tool.svelte       Base64 encode/decode tool UI
     JsonTool.svelte         JSON formatter/validator and tree viewer UI
     InternalToolView.svelte renders the active internal tool in inline or modal mode
     QrReader.svelte         QR Code image reader UI (uses jsQR)
     QrGenerator.svelte      QR Code generator UI (uses qrcode)
+    PdfTool.svelte          PDF password removal/addition tool UI (lazy loaded)
     Icon.svelte             inline SVG icons
     Highlight.svelte        highlights search terms
     ToolCard.svelte         tool card
