@@ -57,7 +57,7 @@
   }
 </script>
 
-<div class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
+<div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <h3 class="text-lg font-bold tracking-tight text-ink">
@@ -81,8 +81,8 @@
   </div>
 
   <div class="mt-5 grid gap-4 lg:grid-cols-2">
-    <div class="flex flex-col">
-      <div class="mb-2 flex items-center justify-between gap-2">
+    <div class="flex min-w-0 flex-col">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <label for="base64-input" class="text-xs font-semibold uppercase tracking-wider text-muted">
           {mode === 'encode' ? 'Texto original' : 'Base64'}
         </label>
@@ -105,17 +105,17 @@
         placeholder={mode === 'encode'
           ? 'Digite ou cole o texto aqui...'
           : 'Cole o texto em Base64 aqui...'}
-        class="min-h-[15rem] w-full resize-y rounded-2xl border border-line bg-canvas/60 p-3.5 font-mono text-sm leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
+        class="min-h-[12rem] w-full resize-y rounded-2xl border border-line bg-canvas/60 p-3.5 font-mono text-base leading-relaxed sm:min-h-[15rem] sm:text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
       ></textarea>
       <p class="mt-1.5 text-[0.7rem] text-muted">{input.length} caracteres</p>
     </div>
 
-    <div class="flex flex-col">
-      <div class="mb-2 flex items-center justify-between gap-2">
+    <div class="flex min-w-0 flex-col">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <label for="base64-output" class="text-xs font-semibold uppercase tracking-wider text-muted">
           {mode === 'encode' ? 'Base64' : 'Texto decodificado'}
         </label>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           {#if result.value}
             <button
               type="button"
@@ -140,7 +140,7 @@
 
       {#if result.error}
         <div
-          class="flex min-h-[15rem] items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-center"
+          class="flex min-h-[12rem] items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-center sm:min-h-[15rem]"
           role="alert"
         >
           <div>
@@ -159,7 +159,7 @@
           value={result.value}
           rows="10"
           placeholder="O resultado aparece aqui automaticamente..."
-          class="min-h-[15rem] w-full resize-y rounded-2xl border border-line bg-surface-2/60 p-3.5 font-mono text-sm leading-relaxed text-ink outline-none placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
+          class="min-h-[12rem] w-full resize-y rounded-2xl border border-line bg-surface-2/60 p-3.5 font-mono text-base leading-relaxed sm:min-h-[15rem] sm:text-sm text-ink outline-none placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
         ></textarea>
       {/if}
       <p class="mt-1.5 text-[0.7rem] text-muted">

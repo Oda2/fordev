@@ -74,8 +74,19 @@
   }
 
   function showFormatted(nextMinified: boolean) {
+    if (!parsed.ok) return
     minified = nextMinified
+    // Also format the input field itself, not only the output preview.
+    input = formatJson(parsed.value, indent, nextMinified)
     view = 'text'
+  }
+
+  function handleIndentChange(event: Event) {
+    const nextIndent = (event.currentTarget as HTMLSelectElement).value as JsonIndent
+    indent = nextIndent
+    if (parsed.ok && !minified) {
+      input = formatJson(parsed.value, nextIndent, false)
+    }
   }
 
   function useOutputAsInput() {
@@ -146,7 +157,7 @@
   }
 </script>
 
-<div class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
+<div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div>
     <h3 class="text-lg font-bold tracking-tight text-ink">
       JSON · Formatar e visualizar
@@ -158,8 +169,8 @@
   </div>
 
   <div class="mt-5 grid gap-4 lg:grid-cols-2">
-    <div class="flex flex-col">
-      <div class="mb-2 flex items-center justify-between gap-2">
+    <div class="flex min-w-0 flex-col">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <label
           for="json-input"
           class="text-xs font-semibold uppercase tracking-wider text-muted"
@@ -193,7 +204,7 @@
         rows="15"
         spellcheck="false"
         placeholder={'Cole ou digite seu JSON aqui... Ex.: {"nome": "ForDev", "ativo": true}'}
-        class="min-h-[22rem] w-full resize-y rounded-2xl border border-line bg-canvas/60 p-3.5 font-mono text-sm leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
+        class="min-h-[17rem] w-full resize-y rounded-2xl border border-line bg-canvas/60 p-3.5 font-mono text-base leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:min-h-[24rem] lg:min-h-[32rem]"
       ></textarea>
       <div class="mt-1.5 flex items-center justify-between gap-2 text-[0.7rem] text-muted">
         <span>{input.length} caracteres</span>
@@ -211,7 +222,7 @@
       </div>
     </div>
 
-    <div class="flex flex-col">
+    <div class="flex min-w-0 flex-col">
       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div
           class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
@@ -253,8 +264,10 @@
             <button
               type="button"
               onclick={() => showFormatted(false)}
+              disabled={!parsed.ok}
               aria-pressed={view === 'text' && !minified}
-              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
+              title="Formata o JSON e atualiza o campo de entrada"
+              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 view === 'text' && !minified
                   ? 'bg-ink text-canvas shadow-sm'
                   : 'text-muted hover:text-ink'
@@ -265,8 +278,10 @@
             <button
               type="button"
               onclick={() => showFormatted(true)}
+              disabled={!parsed.ok}
               aria-pressed={view === 'text' && minified}
-              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition ${
+              title="Minifica o JSON e atualiza o campo de entrada"
+              class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 view === 'text' && minified
                   ? 'bg-ink text-canvas shadow-sm'
                   : 'text-muted hover:text-ink'
@@ -279,7 +294,8 @@
           {#if view === 'text' && !minified}
             <select
               aria-label="Indentação"
-              bind:value={indent}
+              value={indent}
+              onchange={handleIndentChange}
               class="rounded-lg border border-line bg-surface px-2 py-1 text-[0.7rem] font-medium text-ink outline-none transition focus:border-indigo-400/60"
             >
               <option value={2}>2 espaços</option>
@@ -333,12 +349,12 @@
 
       <div
         class={view === 'tree'
-          ? 'min-h-[22rem] max-h-[34rem] overflow-auto rounded-2xl border border-line bg-surface-2/40 p-2.5'
+          ? 'min-h-[17rem] max-h-[60vh] overflow-auto rounded-2xl border border-line bg-surface-2/40 p-2.5 sm:min-h-[24rem] sm:max-h-[70vh] lg:min-h-[32rem]'
           : 'contents'}
       >
         {#if !hasInput}
           <div
-            class="flex min-h-[22rem] flex-col items-center justify-center rounded-2xl border border-line bg-surface-2/40 p-6 text-center"
+            class="flex min-h-[17rem] flex-col items-center justify-center rounded-2xl border border-line bg-surface-2/40 p-6 text-center sm:min-h-[24rem] lg:min-h-[32rem]"
           >
             <span
               class="flex size-12 items-center justify-center rounded-2xl border border-line bg-surface text-muted"
@@ -352,7 +368,7 @@
           </div>
         {:else if !parsed.ok}
           <div
-            class="flex min-h-[22rem] items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-center"
+            class="flex min-h-[17rem] items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-center sm:min-h-[24rem] lg:min-h-[32rem]"
             role="alert"
           >
             <div>
@@ -445,7 +461,7 @@
             value={formatted}
             rows="15"
             spellcheck="false"
-            class="min-h-[22rem] w-full resize-y rounded-2xl border border-line bg-surface-2/60 p-3.5 font-mono text-sm leading-relaxed text-ink outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15"
+            class="min-h-[17rem] w-full resize-y rounded-2xl border border-line bg-surface-2/60 p-3.5 font-mono text-base leading-relaxed text-ink outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:min-h-[24rem] lg:min-h-[32rem]"
           ></textarea>
         {/if}
       </div>

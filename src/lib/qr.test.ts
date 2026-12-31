@@ -8,7 +8,10 @@ import {
   buildWifiPayload,
   crc16,
   escapeWifi,
+  fixPixCrc,
+  normalizePixRaw,
   normalizeUrl,
+  validatePixPayload,
 } from './qr'
 
 describe('wifi payload', () => {
@@ -127,5 +130,52 @@ describe('Pix BR Code payload', () => {
     const payload = buildPixPayload({ key: 'chave', name: 'Dev', city: 'Rio' })
     expect(payload).toContain('62070503***')
     expect(payload.slice(-4)).toBe(crc16(payload.slice(0, -4)))
+  })
+
+  it('matches the standard Brazilian Central Bank example without amount', () => {
+    const payload = buildPixPayload({
+      key: '123e4567-e12b-12d1-a456-426655440000',
+      name: 'Fulano de Tal',
+      city: 'BRASILIA',
+    })
+
+    expect(payload).toBe(
+      '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D',
+    )
+    expect(validatePixPayload(payload).valid).toBe(true)
+  })
+
+  it('computes a fresh CRC when an amount is present', () => {
+    const payload = buildPixPayload({
+      key: '123e4567-e12b-12d1-a456-426655440000',
+      name: 'Fulano de Tal',
+      city: 'BRASILIA',
+      amount: '10,00',
+    })
+
+    expect(payload).toContain('540510.00')
+    expect(payload.endsWith('6304288F')).toBe(true)
+    expect(validatePixPayload(payload).valid).toBe(true)
+  })
+
+  it('normalizes pasted Pix codes without removing significant spaces', () => {
+    const raw =
+      '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000\r\n' +
+      '5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D\n'
+
+    expect(normalizePixRaw(raw)).toBe(
+      '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D',
+    )
+    expect(validatePixPayload(normalizePixRaw(raw)).valid).toBe(true)
+  })
+
+  it('detects and repairs an invalid CRC', () => {
+    const broken =
+      '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540510.005802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D'
+    const validation = validatePixPayload(broken)
+
+    expect(validation.valid).toBe(false)
+    expect(validation.reason).toContain('CRC inválido')
+    expect(fixPixCrc(broken).endsWith('6304288F')).toBe(true)
   })
 })

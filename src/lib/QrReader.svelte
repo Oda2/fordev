@@ -180,7 +180,7 @@
   })
 </script>
 
-<div class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
+<div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <h3 class="text-lg font-bold tracking-tight text-ink">Leitor de QR Code</h3>
@@ -269,7 +269,7 @@
         ondragover={handleDragOver}
         ondragleave={handleDragLeave}
         ondrop={handleDrop}
-        class={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center outline-none transition focus-visible:ring-2 focus-visible:ring-indigo-400/60 ${
+        class={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center sm:px-6 sm:py-12 outline-none transition focus-visible:ring-2 focus-visible:ring-indigo-400/60 ${
           isDragging
             ? 'border-indigo-400 bg-indigo-500/10'
             : 'border-line bg-surface-2/40 hover:border-indigo-400/50 hover:bg-surface-2/70'
