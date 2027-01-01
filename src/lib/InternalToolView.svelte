@@ -4,6 +4,7 @@
   import QrReader from './QrReader.svelte'
   import QrGenerator from './QrGenerator.svelte'
   import type { InternalToolId } from './tools'
+  import { t } from './i18n.svelte'
 
   let pdfToolModule: Promise<{ default: typeof import('./PdfTool.svelte').default }> | null =
     null
@@ -43,7 +44,7 @@
       <div
         class="flex min-h-[16rem] items-center justify-center rounded-2xl border border-line bg-surface p-6 text-sm text-muted"
       >
-        Carregando ferramenta de PDF...
+        {t('tools.loadingPdf')}
       </div>
     {:then { default: PdfTool }}
       <PdfTool
@@ -56,8 +57,7 @@
         class="rounded-2xl border border-rose-400/30 bg-rose-500/5 p-5 text-sm text-muted"
         role="alert"
       >
-        Não foi possível carregar a ferramenta de PDF. Verifique sua conexão e
-        recarregue a página.
+        {t('tools.loadPdfError')}
       </div>
     {/await}
   {:else}

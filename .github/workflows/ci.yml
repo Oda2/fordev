@@ -37,7 +37,14 @@ jobs:
         run: npm run check
 
       - name: Tests
-        run: npm run test
+        run: npm run test:coverage
+
+      - name: Upload coverage to Coveralls
+        if: github.event_name != 'workflow_dispatch'
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ./coverage/lcov.info
 
       - name: Build
         run: npm run build

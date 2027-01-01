@@ -3,6 +3,7 @@
   import { categoryMap } from './categories'
   import Icon from './Icon.svelte'
   import Highlight from './Highlight.svelte'
+  import { categoryLabel, t } from './i18n.svelte'
 
   let { tool, tokens = [] }: { tool: Tool; tokens?: string[] } = $props()
 
@@ -16,7 +17,7 @@
   rel="noopener noreferrer"
   class="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-4 transition sm:p-5 duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--cat)_55%,transparent)] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cat)] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
   style={`--cat: ${color}`}
-  aria-label={`${tool.name} — abrir em nova aba`}
+  aria-label={t('toolCard.openAria', { name: tool.name })}
 >
   <div class="flex items-start justify-between gap-3">
     <div class="flex min-w-0 items-center gap-3">
@@ -47,12 +48,12 @@
       class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.7rem] font-medium text-muted"
     >
       <span class="size-1.5 shrink-0 rounded-full" style={`background: ${color}`}></span>
-      {tool.category}
+      {categoryLabel(tool.category)}
     </span>
     <span
       class="inline-flex items-center gap-1 text-xs font-medium text-muted/80 transition-colors group-hover:text-[var(--cat)]"
     >
-      Acessar
+      {t('common.access')}
       <Icon name="arrow-up-right" size={13} />
     </span>
   </div>

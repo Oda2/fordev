@@ -19,6 +19,7 @@ export const categoryOrder = [
   "Produtividade",
   "Fontes",
   "Jogos",
+  "Linguagens",
   "Awesome",
   "Websec"
 ] as const
@@ -80,9 +81,39 @@ export const subcategoryOrder: Record<string, string[]> = {
     "Desafios de Código",
     "MMORPG / Multiplayer"
   ],
+  "Linguagens": [
+    "Python",
+    "Go",
+    "C / C++",
+    "Rust",
+    "JavaScript",
+    "Swift",
+    "Ruby",
+    "PHP",
+    "Java",
+    "Clojure",
+    "Elixir",
+    "Erlang",
+    "Haskell",
+    "Scala",
+    "Julia",
+    "Lua",
+    "D",
+    "Common Lisp",
+    "Perl",
+    "Groovy",
+    "Dart",
+    "OCaml",
+    "Fortran",
+    ".NET",
+    "V",
+    "Ada",
+    "MicroPython",
+    "CircuitPython",
+    "VBA"
+  ],
   "Awesome": [
-    "Índices e Coletâneas",
-    "Por Linguagem"
+    "Índices e Coletâneas"
   ],
   "Websec": [
     "Scanner de Vulnerabilidades (DAST)",
@@ -106,7 +137,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Gerador.dev.br",
     "url": "https://gerador.dev.br",
-    "description": "Gerador de CPF CNPJ e RG válidos para testes de desenvolvimento sem anúncios [citation:7][citation:13]"
+    "description": "Gerador de CPF CNPJ e RG válidos para testes de desenvolvimento sem anúncios"
   },
   {
     "id": "gerador-de-documentos-geradev",
@@ -124,7 +155,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "pybrdocs",
     "url": "https://pypi.org/project/pybrdocs/",
-    "description": "Biblioteca Python para validar formatar e gerar CPF CNPJ (numérico e alfanumérico) RG CEP CNH PIS e título de eleitor [citation:1]"
+    "description": "Biblioteca Python para validar formatar e gerar CPF CNPJ (numérico e alfanumérico) RG CEP CNH PIS e título de eleitor"
   },
   {
     "id": "gerador-de-documentos-nini-datagen",
@@ -133,7 +164,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "nini-datagen",
     "url": "https://pypi.org/project/nini-datagen/",
-    "description": "Gerador de dados sintéticos brasileiros em escala com CPF CNPJ alfanumérico nomes IBGE endereços CNEFE e telefones [citation:5]"
+    "description": "Gerador de dados sintéticos brasileiros em escala com CPF CNPJ alfanumérico nomes IBGE endereços CNEFE e telefones"
   },
   {
     "id": "gerador-de-documentos-faker-go",
@@ -142,7 +173,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "faker (Go)",
     "url": "https://pkg.go.dev/github.com/evertonmsantos/faker",
-    "description": "Pacote Go para gerar CPF e CNPJ válidos com dígitos verificadores corretos [citation:11]"
+    "description": "Pacote Go para gerar CPF e CNPJ válidos com dígitos verificadores corretos"
   },
   {
     "id": "gerador-de-documentos-gerador-doc-br-extensao",
@@ -151,7 +182,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Gerador Doc BR (Extensão)",
     "url": "https://chromewebstore.google.com/detail/gerador-doc-br",
-    "description": "Extensão Chrome que gera CPF CNPJ CNH PIS RENAVAM RG e título de eleitor via menu de contexto [citation:10]"
+    "description": "Extensão Chrome que gera CPF CNPJ CNH PIS RENAVAM RG e título de eleitor via menu de contexto"
   },
   {
     "id": "gerador-de-documentos-gerador-doc-br-firefox",
@@ -160,7 +191,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Gerador Doc BR (Firefox)",
     "url": "https://addons.mozilla.org/firefox/addon/gerador-doc-br/",
-    "description": "Extensão Firefox com as mesmas funções de geração de documentos brasileiros de teste [citation:2]"
+    "description": "Extensão Firefox com as mesmas funções de geração de documentos brasileiros de teste"
   },
   {
     "id": "gerador-de-documentos-faker-br-extensao-chrome",
@@ -178,7 +209,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "datafake",
     "url": "https://pypi.org/project/datafake/",
-    "description": "Biblioteca Python para gerar datasets sintéticos realistas em 10 domínios com distribuições estatísticas e reprodutibilidade [citation:3]"
+    "description": "Biblioteca Python para gerar datasets sintéticos realistas em 10 domínios com distribuições estatísticas e reprodutibilidade"
   },
   {
     "id": "gerador-de-documentos-faker-python",
@@ -187,7 +218,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Faker (Python)",
     "url": "https://github.com/joke2k/faker",
-    "description": "Pacote Python amplamente usado para gerar dados falsos de diversos tipos [citation:6]"
+    "description": "Pacote Python amplamente usado para gerar dados falsos de diversos tipos"
   },
   {
     "id": "gerador-de-documentos-faker-js",
@@ -196,7 +227,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Faker.js",
     "url": "https://github.com/faker-js/faker",
-    "description": "Gerador de dados falsos para browser e Node.js [citation:6]"
+    "description": "Gerador de dados falsos para browser e Node.js"
   },
   {
     "id": "gerador-de-documentos-bogus",
@@ -205,7 +236,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Bogus",
     "url": "https://github.com/bchavez/Bogus",
-    "description": "Gerador de dados falsos para C# F# e VB.NET baseado no Faker.js [citation:6]"
+    "description": "Gerador de dados falsos para C# F# e VB.NET baseado no Faker.js"
   },
   {
     "id": "gerador-de-documentos-vccgenerator",
@@ -214,7 +245,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "VCCGenerator",
     "url": "https://vccgenerator.org",
-    "description": "Gerador de cartões de crédito de teste com validação Luhn para QA e sandbox [citation:15]"
+    "description": "Gerador de cartões de crédito de teste com validação Luhn para QA e sandbox"
   },
   {
     "id": "gerador-de-documentos-test-card-generator-api",
@@ -223,7 +254,7 @@ export const tools: Tool[] = [
     "type": "",
     "name": "Test Card Generator API",
     "url": "https://pypi.org/project/apiverve-testcardgenerator/",
-    "description": "API Python para gerar números de cartão de teste que passam no checksum Luhn [citation:4]"
+    "description": "API Python para gerar números de cartão de teste que passam no checksum Luhn"
   },
   {
     "id": "ia-github-copilot",
@@ -2203,7 +2234,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "Google Fonts",
     "url": "https://fonts.google.com/",
-    "description": "Serviço de webfonts open-source com 1.700+ famílias; suporta 135+ idiomas; gratuito sem limites de pageview ou assentos; inclui fontes para CJK e emoji [citation:1][citation:10][citation:15]"
+    "description": "Serviço de webfonts open-source com 1.700+ famílias; suporta 135+ idiomas; gratuito sem limites de pageview ou assentos; inclui fontes para CJK e emoji"
   },
   {
     "id": "fontes-fontshare",
@@ -2212,7 +2243,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "Fontshare",
     "url": "https://www.fontshare.com/",
-    "description": "Serviço de fontes gratuitas do Indian Type Foundry; famílias completas com pesos itálicos e versões variáveis; uso pessoal e comercial gratuito [citation:2][citation:10][citation:15]"
+    "description": "Serviço de fontes gratuitas do Indian Type Foundry; famílias completas com pesos itálicos e versões variáveis; uso pessoal e comercial gratuito"
   },
   {
     "id": "fontes-adobe-fonts",
@@ -2221,7 +2252,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "Adobe Fonts",
     "url": "https://fonts.adobe.com/",
-    "description": "Serviço de webfonts por assinatura Creative Cloud; seção especial de fontes abertas; milhares de fontes profissionais sem taxas extras de licenciamento [citation:4][citation:5][citation:15]"
+    "description": "Serviço de webfonts por assinatura Creative Cloud; seção especial de fontes abertas; milhares de fontes profissionais sem taxas extras de licenciamento"
   },
   {
     "id": "fontes-fontsource",
@@ -2230,7 +2261,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "Fontsource",
     "url": "https://github.com/fontsource/fontsource",
-    "description": "Ecossistema que empacota fontes open-source e do Google Fonts como pacotes NPM individuais para self-hosting com privacidade [citation:1]"
+    "description": "Ecossistema que empacota fontes open-source e do Google Fonts como pacotes NPM individuais para self-hosting com privacidade"
   },
   {
     "id": "fontes-brick",
@@ -2239,7 +2270,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "Brick",
     "url": "https://github.com/alfredxing/brick",
-    "description": "Serviço de webfont open-source que entrega fontes em TTF/WOFF/WOFF2 originais sem distorção [citation:1]"
+    "description": "Serviço de webfont open-source que entrega fontes em TTF/WOFF/WOFF2 originais sem distorção"
   },
   {
     "id": "fontes-uncut-wtf",
@@ -2248,7 +2279,7 @@ export const tools: Tool[] = [
     "type": "Serviço",
     "name": "UNCUT.wtf",
     "url": "https://uncut.wtf/",
-    "description": "Catálogo de 160+ fontes open-source contemporâneas (sans serif monospace display) gratuitas para uso comercial sob SIL OFL [citation:10][citation:15]"
+    "description": "Catálogo de 160+ fontes open-source contemporâneas (sans serif monospace display) gratuitas para uso comercial sob SIL OFL"
   },
   {
     "id": "fontes-1-click-webfont-css-cdn-generator",
@@ -2257,7 +2288,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "1-Click WebFont CSS CDN Generator",
     "url": "https://mohammadgolamrabbii.github.io/typography/",
-    "description": "Gerador instantâneo de snippets @font-face e @import para CDN de webfonts [citation:11]"
+    "description": "Gerador instantâneo de snippets @font-face e @import para CDN de webfonts"
   },
   {
     "id": "fontes-font-squirrel",
@@ -2266,7 +2297,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Font Squirrel",
     "url": "https://www.fontsquirrel.com/",
-    "description": "Coleção curada de fontes gratuitas de diversas fundições; cada fonte acompanha informação detalhada de licença para uso comercial [citation:2][citation:10][citation:15]"
+    "description": "Coleção curada de fontes gratuitas de diversas fundições; cada fonte acompanha informação detalhada de licença para uso comercial"
   },
   {
     "id": "fontes-dafont",
@@ -2275,7 +2306,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "DaFont",
     "url": "https://www.dafont.com/",
-    "description": "Uma das maiores e mais antigas bibliotecas de fontes gratuitas; dezenas de milhares de fontes em categorias como Basic Script Techno Display [citation:10][citation:15]"
+    "description": "Uma das maiores e mais antigas bibliotecas de fontes gratuitas; dezenas de milhares de fontes em categorias como Basic Script Techno Display"
   },
   {
     "id": "fontes-fontspring",
@@ -2284,7 +2315,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Fontspring",
     "url": "https://www.fontspring.com/",
-    "description": "Distribuidora com licenças perpétuas livres de assinatura; oferece fontes demo gratuitas para testes (conjuntos restritos de glifos) [citation:1]"
+    "description": "Distribuidora com licenças perpétuas livres de assinatura; oferece fontes demo gratuitas para testes (conjuntos restritos de glifos)"
   },
   {
     "id": "fontes-fontskey",
@@ -2293,7 +2324,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "FontsKey",
     "url": "https://www.fontskey.com/",
-    "description": "Fornece fontes gratuitas para uso pessoal e fontes comerciais pagas; permite filtrar por texto digitado [citation:6]"
+    "description": "Fornece fontes gratuitas para uso pessoal e fontes comerciais pagas; permite filtrar por texto digitado"
   },
   {
     "id": "fontes-apple-fonts",
@@ -2302,7 +2333,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Apple Fonts",
     "url": "https://developer.apple.com/fonts/",
-    "description": "Fontes para plataformas Apple; gratuitas para uso em plataformas Apple [citation:2][citation:6]"
+    "description": "Fontes para plataformas Apple; gratuitas para uso em plataformas Apple"
   },
   {
     "id": "fontes-gidole",
@@ -2311,7 +2342,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Gidole",
     "url": "http://gidole.github.io/",
-    "description": "Fonte open-source moderna inspirada em DIN [citation:2][citation:6]"
+    "description": "Fonte open-source moderna inspirada em DIN"
   },
   {
     "id": "fontes-indestructible-type",
@@ -2320,7 +2351,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Indestructible Type",
     "url": "https://github.com/indestructible-type",
-    "description": "Fundição de fontes open-source [citation:2][citation:6]"
+    "description": "Fundição de fontes open-source"
   },
   {
     "id": "fontes-the-league-of-moveable-type",
@@ -2329,7 +2360,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "The League of Moveable Type",
     "url": "https://www.theleagueofmoveabletype.com/",
-    "description": "Movimento de tipografia open-source; inclui Chunk Junction League Gothic [citation:2][citation:6]"
+    "description": "Movimento de tipografia open-source; inclui Chunk Junction League Gothic"
   },
   {
     "id": "fontes-overpass",
@@ -2338,7 +2369,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Overpass",
     "url": "http://overpassfont.org/",
-    "description": "Família open-source inspirada na Highway Gothic [citation:2][citation:6]"
+    "description": "Família open-source inspirada na Highway Gothic"
   },
   {
     "id": "fontes-zilla-slab",
@@ -2347,7 +2378,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Zilla Slab",
     "url": "https://github.com/mozilla/zilla-slab",
-    "description": "Fonte da Mozilla [citation:2][citation:6]"
+    "description": "Fonte da Mozilla"
   },
   {
     "id": "fontes-plex",
@@ -2356,7 +2387,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Plex",
     "url": "https://github.com/IBM/plex",
-    "description": "Família de fontes open-source da IBM [citation:2][citation:6]"
+    "description": "Família de fontes open-source da IBM"
   },
   {
     "id": "fontes-the-ultimate-oldschool-pc-font-pack",
@@ -2365,7 +2396,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "The Ultimate Oldschool PC Font Pack",
     "url": "http://int10h.org/oldschool-pc-fonts/",
-    "description": "Coleção de fontes de modo texto fontes de sistema e fontes de BIOS de PCs da era DOS [citation:6]"
+    "description": "Coleção de fontes de modo texto fontes de sistema e fontes de BIOS de PCs da era DOS"
   },
   {
     "id": "fontes-uswds",
@@ -2374,7 +2405,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "USWDS",
     "url": "https://github.com/uswds",
-    "description": "Fontes do U.S. Web Design System [citation:6]"
+    "description": "Fontes do U.S. Web Design System"
   },
   {
     "id": "fontes-public-sans",
@@ -2383,7 +2414,7 @@ export const tools: Tool[] = [
     "type": "Coleção",
     "name": "Public Sans",
     "url": "https://public-sans.digital.gov/",
-    "description": "Fonte open-source do governo dos EUA [citation:6]"
+    "description": "Fonte open-source do governo dos EUA"
   },
   {
     "id": "fontes-fontalternatives",
@@ -2392,7 +2423,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "FontAlternatives",
     "url": "https://fontalternatives.com/",
-    "description": "Alternativas gratuitas para fontes premium com comparações visuais [citation:6]"
+    "description": "Alternativas gratuitas para fontes premium com comparações visuais"
   },
   {
     "id": "fontes-font-of-web",
@@ -2401,7 +2432,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "Font Of Web",
     "url": "https://fontofweb.com",
-    "description": "Fontes dos sites mais inspiradores da web [citation:6]"
+    "description": "Fontes dos sites mais inspiradores da web"
   },
   {
     "id": "fontes-fontswiki",
@@ -2410,7 +2441,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "FontsWiki",
     "url": "https://fontswiki.com/",
-    "description": "Downloads de fontes gratuitas guias de pareamento e referências de fontes em uso [citation:6]"
+    "description": "Downloads de fontes gratuitas guias de pareamento e referências de fontes em uso"
   },
   {
     "id": "fontes-nerd-fonts",
@@ -2419,7 +2450,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Nerd Fonts",
     "url": "https://github.com/ryanoasis/nerd-fonts",
-    "description": "Coleção de 20+ fontes patcheadas para Powerline Font Awesome Octicons Devicons e Vim Devicons; 3.600+ glifos [citation:1][citation:2][citation:9]"
+    "description": "Coleção de 20+ fontes patcheadas para Powerline Font Awesome Octicons Devicons e Vim Devicons; 3.600+ glifos"
   },
   {
     "id": "fontes-codeface",
@@ -2428,7 +2459,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Codeface",
     "url": "https://github.com/chrissimpkins/codeface",
-    "description": "Galeria de fontes monoespaçadas para desenvolvedores [citation:2][citation:9]"
+    "description": "Galeria de fontes monoespaçadas para desenvolvedores"
   },
   {
     "id": "fontes-fantasque-sans-mono",
@@ -2437,7 +2468,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Fantasque Sans Mono",
     "url": "https://github.com/belluzj/fantasque-sans",
-    "description": "Fonte monoespaçada para programação [citation:2][citation:6]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-go-fonts",
@@ -2446,7 +2477,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Go Fonts",
     "url": "https://blog.golang.org/go-fonts",
-    "description": "Fontes open-source do projeto Go [citation:2][citation:6]"
+    "description": "Fontes open-source do projeto Go"
   },
   {
     "id": "fontes-jgs-font",
@@ -2455,7 +2486,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "JGS Font",
     "url": "https://adelfaure.net/tools/jgs/",
-    "description": "Fonte monoespaçada para programação [citation:2][citation:6]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-lab-mono",
@@ -2464,7 +2495,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Lab Mono",
     "url": "https://github.com/hatsumatsu/Lab-Mono",
-    "description": "Fonte monoespaçada geométrica [citation:2][citation:9]"
+    "description": "Fonte monoespaçada geométrica"
   },
   {
     "id": "fontes-maple-mono",
@@ -2473,7 +2504,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Maple Mono",
     "url": "https://font.subf.dev/en/",
-    "description": "Fonte monoespaçada para programação [citation:2][citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-recursive-sans-e-mono",
@@ -2482,7 +2513,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Recursive Sans & Mono",
     "url": "https://github.com/arrowtype/recursive/",
-    "description": "Família de fontes variáveis para código e UI [citation:2][citation:9]"
+    "description": "Família de fontes variáveis para código e UI"
   },
   {
     "id": "fontes-source-code-pro",
@@ -2491,7 +2522,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Source Code Pro",
     "url": "http://adobe-fonts.github.io/source-code-pro/",
-    "description": "Fonte monoespaçada open-source da Adobe [citation:9]"
+    "description": "Fonte monoespaçada open-source da Adobe"
   },
   {
     "id": "fontes-anonymous-pro",
@@ -2500,7 +2531,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Anonymous Pro",
     "url": "https://www.marksimonson.com/fonts/view/anonymous-pro",
-    "description": "Fonte monoespaçada para programação [citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-berkeley-mono",
@@ -2509,7 +2540,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Berkeley Mono",
     "url": "https://usgraphics.com/products/berkeley-mono",
-    "description": "Fonte monoespaçada inspirada na era de ouro da computação [citation:9]"
+    "description": "Fonte monoespaçada inspirada na era de ouro da computação"
   },
   {
     "id": "fontes-classic-console",
@@ -2518,7 +2549,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Classic Console",
     "url": "https://webdraft.hu/fonts/classic-console/",
-    "description": "Fonte monoespaçada para programação [citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-inconsolata",
@@ -2527,7 +2558,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Inconsolata",
     "url": "http://levien.com/type/myfonts/inconsolata.html",
-    "description": "Fonte monoespaçada para programação [citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-meslo-font",
@@ -2536,7 +2567,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Meslo-Font",
     "url": "https://github.com/andreberg/Meslo-Font",
-    "description": "Versão customizada da fonte Menlo da Apple [citation:9]"
+    "description": "Versão customizada da fonte Menlo da Apple"
   },
   {
     "id": "fontes-miracode",
@@ -2545,7 +2576,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Miracode",
     "url": "https://github.com/IdreesInc/Miracode",
-    "description": "Fonte monoespaçada para programação [citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-mononoki",
@@ -2554,7 +2585,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Mononoki",
     "url": "http://madmalik.github.io/mononoki/",
-    "description": "Fonte monoespaçada para programação [citation:9]"
+    "description": "Fonte monoespaçada para programação"
   },
   {
     "id": "fontes-operator-mono",
@@ -2563,7 +2594,7 @@ export const tools: Tool[] = [
     "type": "Monospace",
     "name": "Operator Mono",
     "url": "https://www.typography.com/fonts/operator/styles/",
-    "description": "Fonte premium de programação ($200) inspirada em tradições de datilografia [citation:9]"
+    "description": "Fonte premium de programação ($200) inspirada em tradições de datilografia"
   },
   {
     "id": "fontes-cascadia-code",
@@ -2572,7 +2603,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Cascadia Code",
     "url": "https://github.com/microsoft/cascadia-code",
-    "description": "Fonte monoespaçada da Microsoft para Windows Terminal e VS Code; ligaturas de programação [citation:7][citation:9]"
+    "description": "Fonte monoespaçada da Microsoft para Windows Terminal e VS Code; ligaturas de programação"
   },
   {
     "id": "fontes-firacode",
@@ -2581,7 +2612,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "FiraCode",
     "url": "https://github.com/tonsky/FiraCode",
-    "description": "Fonte monoespaçada com ligaturas de programação [citation:7][citation:9]"
+    "description": "Fonte monoespaçada com ligaturas de programação"
   },
   {
     "id": "fontes-fixedsys-excelsior",
@@ -2590,7 +2621,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Fixedsys Excelsior",
     "url": "https://github.com/kika/fixedsys",
-    "description": "Fonte monoespaçada com ligaturas [citation:9]"
+    "description": "Fonte monoespaçada com ligaturas"
   },
   {
     "id": "fontes-hasklig",
@@ -2599,7 +2630,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Hasklig",
     "url": "https://github.com/i-tu/Hasklig",
-    "description": "Fonte monoespaçada com ligaturas [citation:9]"
+    "description": "Fonte monoespaçada com ligaturas"
   },
   {
     "id": "fontes-iosevka",
@@ -2608,7 +2639,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Iosevka",
     "url": "https://github.com/be5invis/Iosevka",
-    "description": "Família monoespaçada espacialmente eficiente para programação construída a partir de código [citation:9]"
+    "description": "Família monoespaçada espacialmente eficiente para programação construída a partir de código"
   },
   {
     "id": "fontes-jetbrains-maple-mono",
@@ -2617,7 +2648,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "JetBrains Maple Mono",
     "url": "https://github.com/SpaceTimee/Fusion-JetBrainsMapleMono",
-    "description": "Fonte open-source que funde JetBrains Mono e Maple Mono [citation:9]"
+    "description": "Fonte open-source que funde JetBrains Mono e Maple Mono"
   },
   {
     "id": "fontes-lilex",
@@ -2626,7 +2657,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Lilex",
     "url": "https://github.com/mishamyrt/Lilex",
-    "description": "Fonte moderna de programação com ligaturas para combinações multi-caractere [citation:9]"
+    "description": "Fonte moderna de programação com ligaturas para combinações multi-caractere"
   },
   {
     "id": "fontes-jetbrains-mono",
@@ -2635,7 +2666,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "JetBrains Mono",
     "url": "https://www.jetbrains.com/lp/mono/",
-    "description": "Fonte open-source projetada para leitura de código; excelente desambiguação de caracteres; ligaturas [citation:7]"
+    "description": "Fonte open-source projetada para leitura de código; excelente desambiguação de caracteres; ligaturas"
   },
   {
     "id": "fontes-monaspace",
@@ -2644,7 +2675,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Monaspace",
     "url": "https://github.com/githubnext/monaspace",
-    "description": "Superfamília inovadora de fontes para código [citation:6][citation:14]"
+    "description": "Superfamília inovadora de fontes para código"
   },
   {
     "id": "fontes-martian-mono",
@@ -2653,7 +2684,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Martian Mono",
     "url": "https://github.com/evilmartians/mono",
-    "description": "Fonte monoespaçada open-source da Evil Martians [citation:6][citation:14]"
+    "description": "Fonte monoespaçada open-source da Evil Martians"
   },
   {
     "id": "fontes-geist-mono",
@@ -2662,7 +2693,7 @@ export const tools: Tool[] = [
     "type": "Monospace com ligaturas",
     "name": "Geist Mono",
     "url": "https://vercel.com/font",
-    "description": "Fonte monoespaçada da Vercel para código e sites de desenvolvedor [citation:3][citation:14]"
+    "description": "Fonte monoespaçada da Vercel para código e sites de desenvolvedor"
   },
   {
     "id": "fontes-google-fonts-repository",
@@ -2671,7 +2702,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Google Fonts Repository",
     "url": "https://github.com/google/fonts",
-    "description": "Repositório oficial com arquivos mestre de todas as fontes open-source distribuídas via fonts.google.com sob SIL OFL [citation:1]"
+    "description": "Repositório oficial com arquivos mestre de todas as fontes open-source distribuídas via fonts.google.com sob SIL OFL"
   },
   {
     "id": "fontes-noto-fonts",
@@ -2680,7 +2711,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Noto Fonts",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Fonte internacionalizada para todos os idiomas com suporte rico a CJK e emoji [citation:2][citation:6][citation:14]"
+    "description": "Fonte internacionalizada para todos os idiomas com suporte rico a CJK e emoji"
   },
   {
     "id": "fontes-roboto",
@@ -2689,7 +2720,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Roboto",
     "url": "https://github.com/google/roboto",
-    "description": "Fonte padrão do Android e ChromeOS; recomendada para Material Design [citation:2][citation:6]"
+    "description": "Fonte padrão do Android e ChromeOS; recomendada para Material Design"
   },
   {
     "id": "fontes-source-han-sans",
@@ -2698,7 +2729,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Source Han Sans",
     "url": "https://github.com/adobe-fonts/source-han-sans",
-    "description": "Família pan-CJK open-source cobrindo chinês simplificado tradicional japonês e coreano [citation:1]"
+    "description": "Família pan-CJK open-source cobrindo chinês simplificado tradicional japonês e coreano"
   },
   {
     "id": "fontes-source-sans-pro",
@@ -2707,7 +2738,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Source Sans Pro",
     "url": "https://github.com/adobe-fonts/source-sans-pro",
-    "description": "Fonte open-source da Adobe para interfaces de usuário [citation:9]"
+    "description": "Fonte open-source da Adobe para interfaces de usuário"
   },
   {
     "id": "fontes-source-serif-pro",
@@ -2716,7 +2747,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Source Serif Pro",
     "url": "https://github.com/adobe-fonts/source-serif-pro",
-    "description": "Fonte serifada open-source da Adobe [citation:6][citation:9]"
+    "description": "Fonte serifada open-source da Adobe"
   },
   {
     "id": "fontes-source-han-serif",
@@ -2725,7 +2756,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Source Han Serif",
     "url": "https://github.com/adobe-fonts/source-han-serif",
-    "description": "Família serifada pan-CJK open-source [citation:9]"
+    "description": "Família serifada pan-CJK open-source"
   },
   {
     "id": "fontes-adobe-fonts-github",
@@ -2734,7 +2765,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Adobe Fonts (GitHub)",
     "url": "https://github.com/adobe-fonts",
-    "description": "Organização Adobe no GitHub com todas as fontes open-source [citation:2][citation:9]"
+    "description": "Organização Adobe no GitHub com todas as fontes open-source"
   },
   {
     "id": "fontes-amstelvar",
@@ -2743,7 +2774,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Amstelvar",
     "url": "https://github.com/TypeNetwork/Amstelvar",
-    "description": "Fonte variável paramétrica [citation:14]"
+    "description": "Fonte variável paramétrica"
   },
   {
     "id": "fontes-barlow",
@@ -2752,7 +2783,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Barlow",
     "url": "https://github.com/jpt/barlow",
-    "description": "Superfamília de fontes grotesk variáveis [citation:14]"
+    "description": "Superfamília de fontes grotesk variáveis"
   },
   {
     "id": "fontes-geist",
@@ -2761,7 +2792,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Geist",
     "url": "https://vercel.com/font",
-    "description": "Família Sans Serif Mono e Pixel do Geist Design System da Vercel [citation:14]"
+    "description": "Família Sans Serif Mono e Pixel do Geist Design System da Vercel"
   },
   {
     "id": "fontes-libre-franklin",
@@ -2770,7 +2801,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Libre Franklin",
     "url": "https://github.com/impallari/Libre-Franklin",
-    "description": "Interpretação e expansão do clássico de Morris Fuller Benton de 1912 [citation:14]"
+    "description": "Interpretação e expansão do clássico de Morris Fuller Benton de 1912"
   },
   {
     "id": "fontes-open-baskerville",
@@ -2779,7 +2810,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Open Baskerville",
     "url": "https://github.com/klepas/open-baskerville",
-    "description": "Fonte serifada open-source [citation:14]"
+    "description": "Fonte serifada open-source"
   },
   {
     "id": "fontes-urbanist",
@@ -2788,7 +2819,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Urbanist",
     "url": "https://github.com/coreyhu/Urbanist",
-    "description": "Fonte sans-serif geométrica variável [citation:14]"
+    "description": "Fonte sans-serif geométrica variável"
   },
   {
     "id": "fontes-worksans",
@@ -2797,7 +2828,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "WorkSans",
     "url": "https://github.com/weiweihuanghuang/Work-Sans",
-    "description": "Fonte sans-serif open-source [citation:14]"
+    "description": "Fonte sans-serif open-source"
   },
   {
     "id": "fontes-xkcd-font",
@@ -2806,7 +2837,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "xkcd-font",
     "url": "https://github.com/ipython/xkcd-font",
-    "description": "Fontes derivadas da caligrafia do autor do xkcd Randall Munroe (CC BY-NC 3.0) [citation:14]"
+    "description": "Fontes derivadas da caligrafia do autor do xkcd Randall Munroe (CC BY-NC 3.0)"
   },
   {
     "id": "fontes-gentium",
@@ -2815,7 +2846,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Gentium",
     "url": "https://github.com/SILInternational/gentium",
-    "description": "Primeira fonte OFL; scripts latino cirílico e grego [citation:4]"
+    "description": "Primeira fonte OFL; scripts latino cirílico e grego"
   },
   {
     "id": "fontes-literata",
@@ -2824,7 +2855,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Literata",
     "url": "https://github.com/googlefonts/literata",
-    "description": "Família de fontes variáveis para texto digital; originalmente criada para Google Play Books [citation:4]"
+    "description": "Família de fontes variáveis para texto digital; originalmente criada para Google Play Books"
   },
   {
     "id": "fontes-ibm-plex",
@@ -2833,7 +2864,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "IBM Plex",
     "url": "https://github.com/IBM/plex",
-    "description": "Superfamília rica com quatro subfamílias oito pesos e suporte a sete scripts [citation:4]"
+    "description": "Superfamília rica com quatro subfamílias oito pesos e suporte a sete scripts"
   },
   {
     "id": "fontes-cascadia-code-ofl",
@@ -2842,7 +2873,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "Cascadia Code (OFL)",
     "url": "https://github.com/microsoft/cascadia-code",
-    "description": "Fonte monoespaçada padrão do Windows Terminal e VS Code [citation:4]"
+    "description": "Fonte monoespaçada padrão do Windows Terminal e VS Code"
   },
   {
     "id": "fontes-stix",
@@ -2851,7 +2882,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "STIX",
     "url": "https://github.com/stipub/stixfonts",
-    "description": "Conjunto abrangente de fontes para comunidade matemática científica e técnica [citation:4]"
+    "description": "Conjunto abrangente de fontes para comunidade matemática científica e técnica"
   },
   {
     "id": "fontes-bc-sans",
@@ -2860,7 +2891,7 @@ export const tools: Tool[] = [
     "type": "Repositório",
     "name": "BC Sans",
     "url": "https://github.com/bcgov/bc-sans",
-    "description": "Derivada do Noto com cobertura para caracteres especiais e silábicos de línguas indígenas da Colúmbia Britânica [citation:4]"
+    "description": "Derivada do Noto com cobertura para caracteres especiais e silábicos de línguas indígenas da Colúmbia Britânica"
   },
   {
     "id": "fontes-fontmake",
@@ -2869,7 +2900,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "Fontmake",
     "url": "https://github.com/googlefonts/fontmake",
-    "description": "Cadeia de ferramentas de compilação do Google Fonts que compila fontes (UFO Glyphs) em TTF e OTF [citation:1]"
+    "description": "Cadeia de ferramentas de compilação do Google Fonts que compila fontes (UFO Glyphs) em TTF e OTF"
   },
   {
     "id": "fontes-gftools",
@@ -2878,7 +2909,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "gftools",
     "url": "https://github.com/googlefonts/gftools",
-    "description": "Utilitários de linha de comando e ferramentas de QA para manipular e testar fontes do ecossistema Google Fonts [citation:1]"
+    "description": "Utilitários de linha de comando e ferramentas de QA para manipular e testar fontes do ecossistema Google Fonts"
   },
   {
     "id": "fontes-500k-font-browser",
@@ -2887,7 +2918,7 @@ export const tools: Tool[] = [
     "type": "Ferramenta",
     "name": "500k Font Browser",
     "url": "https://mohammadgolamrabbii.github.io/typography/font_browser.html",
-    "description": "Catálogo pesquisável em tempo real de 500.337 fontes com espécimes editáveis e download direto de TTF [citation:11][citation:13]"
+    "description": "Catálogo pesquisável em tempo real de 500.337 fontes com espécimes editáveis e download direto de TTF"
   },
   {
     "id": "fontes-noto-fonts-2",
@@ -2896,7 +2927,7 @@ export const tools: Tool[] = [
     "type": "CJK",
     "name": "Noto Fonts",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte rico a CJK (chinês japonês coreano) e emoji [citation:2][citation:6]"
+    "description": "Suporte rico a CJK (chinês japonês coreano) e emoji"
   },
   {
     "id": "fontes-source-han-sans-2",
@@ -2905,7 +2936,7 @@ export const tools: Tool[] = [
     "type": "CJK",
     "name": "Source Han Sans",
     "url": "https://github.com/adobe-fonts/source-han-sans",
-    "description": "Família pan-CJK cobrindo chinês simplificado tradicional japonês e coreano [citation:1]"
+    "description": "Família pan-CJK cobrindo chinês simplificado tradicional japonês e coreano"
   },
   {
     "id": "fontes-source-han-serif-2",
@@ -2914,7 +2945,7 @@ export const tools: Tool[] = [
     "type": "CJK",
     "name": "Source Han Serif",
     "url": "https://github.com/adobe-fonts/source-han-serif",
-    "description": "Família serifada pan-CJK [citation:9]"
+    "description": "Família serifada pan-CJK"
   },
   {
     "id": "fontes-harmattan",
@@ -2923,7 +2954,7 @@ export const tools: Tool[] = [
     "type": "Árabe",
     "name": "Harmattan",
     "url": "https://github.com/agoragames/harmattan",
-    "description": "Família warsh projetada para línguas que usam escrita árabe na África Ocidental [citation:4]"
+    "description": "Família warsh projetada para línguas que usam escrita árabe na África Ocidental"
   },
   {
     "id": "fontes-amiri",
@@ -2932,7 +2963,7 @@ export const tools: Tool[] = [
     "type": "Árabe",
     "name": "Amiri",
     "url": "https://github.com/aliftype/amiri",
-    "description": "Fonte árabe [citation:4]"
+    "description": "Fonte árabe"
   },
   {
     "id": "fontes-david-libre",
@@ -2941,7 +2972,7 @@ export const tools: Tool[] = [
     "type": "Hebraico",
     "name": "David Libre",
     "url": "https://github.com/meirsadan/david-libre",
-    "description": "Versão open-source da fonte hebraica David [citation:4]"
+    "description": "Versão open-source da fonte hebraica David"
   },
   {
     "id": "fontes-indigo",
@@ -2950,7 +2981,7 @@ export const tools: Tool[] = [
     "type": "Indiano",
     "name": "Indigo",
     "url": "https://github.com/googlefonts/indigo",
-    "description": "Designs de alta qualidade para oito sistemas de escrita indianos [citation:4]"
+    "description": "Designs de alta qualidade para oito sistemas de escrita indianos"
   },
   {
     "id": "fontes-padauk",
@@ -2959,7 +2990,7 @@ export const tools: Tool[] = [
     "type": "Myanmar",
     "name": "Padauk",
     "url": "https://github.com/googlefonts/padauk",
-    "description": "Família multi-peso que suporta diversas línguas que usam escrita Myanmar [citation:4]"
+    "description": "Família multi-peso que suporta diversas línguas que usam escrita Myanmar"
   },
   {
     "id": "fontes-noto-fonts-3",
@@ -2968,7 +2999,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Fonts",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Coleção harmonizada com fontes para quase todos os sistemas de escrita do mundo [citation:4]"
+    "description": "Coleção harmonizada com fontes para quase todos os sistemas de escrita do mundo"
   },
   {
     "id": "fontes-gentium-2",
@@ -2977,7 +3008,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Gentium",
     "url": "https://github.com/SILInternational/gentium",
-    "description": "Projetada para grupos étnicos diversos que usam scripts latino cirílico e grego [citation:4]"
+    "description": "Projetada para grupos étnicos diversos que usam scripts latino cirílico e grego"
   },
   {
     "id": "fontes-bc-sans-2",
@@ -2986,7 +3017,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "BC Sans",
     "url": "https://github.com/bcgov/bc-sans",
-    "description": "Cobertura para caracteres especiais e silábicos de línguas indígenas da Colúmbia Britânica [citation:4]"
+    "description": "Cobertura para caracteres especiais e silábicos de línguas indígenas da Colúmbia Britânica"
   },
   {
     "id": "fontes-stix-2",
@@ -2995,7 +3026,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "STIX",
     "url": "https://github.com/stipub/stixfonts",
-    "description": "Fontes para comunidade matemática científica e técnica [citation:4]"
+    "description": "Fontes para comunidade matemática científica e técnica"
   },
   {
     "id": "fontes-noto-sans-cjk",
@@ -3004,7 +3035,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans CJK",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte CJK completo [citation:2]"
+    "description": "Suporte CJK completo"
   },
   {
     "id": "fontes-noto-sans-arabic",
@@ -3013,7 +3044,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Arabic",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte árabe [citation:2]"
+    "description": "Suporte árabe"
   },
   {
     "id": "fontes-noto-sans-hebrew",
@@ -3022,7 +3053,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Hebrew",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte hebraico [citation:2]"
+    "description": "Suporte hebraico"
   },
   {
     "id": "fontes-noto-sans-devanagari",
@@ -3031,7 +3062,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Devanagari",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte devanagari [citation:2]"
+    "description": "Suporte devanagari"
   },
   {
     "id": "fontes-noto-sans-thai",
@@ -3040,7 +3071,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Thai",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte tailandês [citation:2]"
+    "description": "Suporte tailandês"
   },
   {
     "id": "fontes-noto-sans-bengali",
@@ -3049,7 +3080,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Bengali",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte bengali [citation:2]"
+    "description": "Suporte bengali"
   },
   {
     "id": "fontes-noto-sans-tamil",
@@ -3058,7 +3089,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Tamil",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte tâmil [citation:2]"
+    "description": "Suporte tâmil"
   },
   {
     "id": "fontes-noto-sans-telugu",
@@ -3067,7 +3098,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Telugu",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte telugu [citation:2]"
+    "description": "Suporte telugu"
   },
   {
     "id": "fontes-noto-sans-malayalam",
@@ -3076,7 +3107,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Malayalam",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte malayalam [citation:2]"
+    "description": "Suporte malayalam"
   },
   {
     "id": "fontes-noto-sans-kannada",
@@ -3085,7 +3116,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Kannada",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte kannada [citation:2]"
+    "description": "Suporte kannada"
   },
   {
     "id": "fontes-noto-sans-gujarati",
@@ -3094,7 +3125,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Gujarati",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte guzerate [citation:2]"
+    "description": "Suporte guzerate"
   },
   {
     "id": "fontes-noto-sans-gurmukhi",
@@ -3103,7 +3134,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Gurmukhi",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte gurmukhi [citation:2]"
+    "description": "Suporte gurmukhi"
   },
   {
     "id": "fontes-noto-sans-oriya",
@@ -3112,7 +3143,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Oriya",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte oriá [citation:2]"
+    "description": "Suporte oriá"
   },
   {
     "id": "fontes-noto-sans-sinhala",
@@ -3121,7 +3152,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Sinhala",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte cingalês [citation:2]"
+    "description": "Suporte cingalês"
   },
   {
     "id": "fontes-noto-sans-ethiopic",
@@ -3130,7 +3161,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Ethiopic",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte etíope [citation:2]"
+    "description": "Suporte etíope"
   },
   {
     "id": "fontes-noto-sans-armenian",
@@ -3139,7 +3170,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Armenian",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte armênio [citation:2]"
+    "description": "Suporte armênio"
   },
   {
     "id": "fontes-noto-sans-georgian",
@@ -3148,7 +3179,7 @@ export const tools: Tool[] = [
     "type": "Multilíngue",
     "name": "Noto Sans Georgian",
     "url": "https://github.com/googlei18n/noto-fonts",
-    "description": "Suporte georgiano [citation:2]"
+    "description": "Suporte georgiano"
   },
   {
     "id": "jogos-flexbox-froggy",
@@ -3157,7 +3188,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Flexbox Froggy",
     "url": "https://flexboxfroggy.com/",
-    "description": "24 desafios para aprender CSS Flexbox ajudando sapos a chegar às vitórias-régias [citation:1][citation:7]"
+    "description": "24 desafios para aprender CSS Flexbox ajudando sapos a chegar às vitórias-régias"
   },
   {
     "id": "jogos-flexbox-zombies",
@@ -3166,7 +3197,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Flexbox Zombies",
     "url": "https://flexboxzombies.com/",
-    "description": "Curso-jogo em 12 capítulos para aprender Flexbox matando zumbis com besta controlada por CSS [citation:1][citation:7]"
+    "description": "Curso-jogo em 12 capítulos para aprender Flexbox matando zumbis com besta controlada por CSS"
   },
   {
     "id": "jogos-flexbox-defense",
@@ -3175,7 +3206,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Flexbox Defense",
     "url": "http://www.flexboxdefense.com/",
-    "description": "Tower defense onde você posiciona torres usando propriedades CSS Flexbox [citation:1][citation:13]"
+    "description": "Tower defense onde você posiciona torres usando propriedades CSS Flexbox"
   },
   {
     "id": "jogos-flex-box-adventure",
@@ -3184,7 +3215,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Flex Box Adventure",
     "url": "https://flexboxadventure.com/",
-    "description": "Aventura com heróis e inimigos para praticar CSS Flexbox; três níveis de dificuldade [citation:1]"
+    "description": "Aventura com heróis e inimigos para praticar CSS Flexbox; três níveis de dificuldade"
   },
   {
     "id": "jogos-grid-garden",
@@ -3193,7 +3224,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Grid Garden",
     "url": "https://cssgridgarden.com/",
-    "description": "80 níveis para aprender CSS Grid regando cenouras e envenenando ervas daninhas [citation:1][citation:7]"
+    "description": "80 níveis para aprender CSS Grid regando cenouras e envenenando ervas daninhas"
   },
   {
     "id": "jogos-grid-attack",
@@ -3202,7 +3233,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Grid Attack",
     "url": "https://codingfantasy.com/games/css-grid-attack/play",
-    "description": "Aprenda e pratique CSS Grid em um jogo de fantasia [citation:7]"
+    "description": "Aprenda e pratique CSS Grid em um jogo de fantasia"
   },
   {
     "id": "jogos-css-diner",
@@ -3211,7 +3242,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "CSS Diner",
     "url": "https://flukeout.github.io/",
-    "description": "Aprenda seletores CSS arrumando pratos e ingredientes [citation:7][citation:13]"
+    "description": "Aprenda seletores CSS arrumando pratos e ingredientes"
   },
   {
     "id": "jogos-guess-css",
@@ -3220,7 +3251,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Guess CSS",
     "url": "https://www.guess-css.app/",
-    "description": "Jogo interativo para aprender CSS [citation:7]"
+    "description": "Jogo interativo para aprender CSS"
   },
   {
     "id": "jogos-css-speedrun",
@@ -3229,7 +3260,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "CSS Speedrun",
     "url": "https://css-speedrun.netlify.app/",
-    "description": "Desafio de velocidade para completar tarefas usando apenas CSS [citation:7][citation:13]"
+    "description": "Desafio de velocidade para completar tarefas usando apenas CSS"
   },
   {
     "id": "jogos-anchoreum",
@@ -3238,7 +3269,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Anchoreum",
     "url": "https://anchoreum.com/",
-    "description": "Jogo para aprender CSS anchor positioning com 40 desafios [citation:1][citation:7]"
+    "description": "Jogo para aprender CSS anchor positioning com 40 desafios"
   },
   {
     "id": "jogos-css-battle",
@@ -3247,7 +3278,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "CSS Battle",
     "url": "https://cssbattle.dev/",
-    "description": "Desafios para recriar imagens usando apenas CSS puro [citation:4][citation:13]"
+    "description": "Desafios para recriar imagens usando apenas CSS puro"
   },
   {
     "id": "jogos-knights-of-the-flexbox-table",
@@ -3256,7 +3287,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Knights of the Flexbox Table",
     "url": "https://knightsoftheflexboxtable.com/",
-    "description": "Desafios medievais para posicionar elementos com Flexbox [citation:7]"
+    "description": "Desafios medievais para posicionar elementos com Flexbox"
   },
   {
     "id": "jogos-grid-critters",
@@ -3265,7 +3296,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Grid Critters",
     "url": "https://gridcritters.com/",
-    "description": "Jogo pago para salvar alienígenas usando CSS Grid [citation:13]"
+    "description": "Jogo pago para salvar alienígenas usando CSS Grid"
   },
   {
     "id": "jogos-hex-invaders",
@@ -3274,7 +3305,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Hex Invaders",
     "url": "http://www.hexinvaders.com/",
-    "description": "Aprenda cores HEX atirando em alienígenas [citation:13]"
+    "description": "Aprenda cores HEX atirando em alienígenas"
   },
   {
     "id": "jogos-perfect-paragraph",
@@ -3283,7 +3314,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Perfect Paragraph",
     "url": "https://betterwebtype.com/triangle/",
-    "description": "Jogo de tipografia web [citation:13]"
+    "description": "Jogo de tipografia web"
   },
   {
     "id": "jogos-kerntype",
@@ -3292,7 +3323,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Kerntype",
     "url": "http://type.method.ac/",
-    "description": "Jogo para treinar kerning [citation:13]"
+    "description": "Jogo para treinar kerning"
   },
   {
     "id": "jogos-jsrobot",
@@ -3301,7 +3332,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "JSRobot",
     "url": "https://tantemalkah.at/jsrobot/",
-    "description": "Controle um robô com comandos JavaScript para coletar moedas e sobreviver [citation:2][citation:8]"
+    "description": "Controle um robô com comandos JavaScript para coletar moedas e sobreviver"
   },
   {
     "id": "jogos-untrusted",
@@ -3310,7 +3341,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Untrusted",
     "url": "https://alexnisnevich.github.io/untrusted/",
-    "description": "Roguelike onde você modifica o código JavaScript para escapar de labirintos [citation:2][citation:8][citation:11]"
+    "description": "Roguelike onde você modifica o código JavaScript para escapar de labirintos"
   },
   {
     "id": "jogos-elevator-saga",
@@ -3319,7 +3350,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Elevator Saga",
     "url": "http://play.elevatorsaga.com/",
-    "description": "Programe elevadores com JavaScript para transportar pessoas com eficiência [citation:5][citation:8]"
+    "description": "Programe elevadores com JavaScript para transportar pessoas com eficiência"
   },
   {
     "id": "jogos-warriorjs",
@@ -3328,7 +3359,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "WarriorJS",
     "url": "https://warriorjs.com/",
-    "description": "Code seu caminho por masmorras e prove suas habilidades [citation:8]"
+    "description": "Code seu caminho por masmorras e prove suas habilidades"
   },
   {
     "id": "jogos-code-monster",
@@ -3337,7 +3368,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Code Monster",
     "url": "http://www.crunchzilla.com/code-monster",
-    "description": "Aprenda JavaScript básico ajudando um monstrinho [citation:8]"
+    "description": "Aprenda JavaScript básico ajudando um monstrinho"
   },
   {
     "id": "jogos-javascript-fight-club",
@@ -3346,7 +3377,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "JavaScript Fight Club",
     "url": "https://jsfight.club/",
-    "description": "Programe seu exército de cavaleiros para batalhas épicas [citation:8][citation:11]"
+    "description": "Programe seu exército de cavaleiros para batalhas épicas"
   },
   {
     "id": "jogos-yare-io",
@@ -3355,7 +3386,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "yare.io",
     "url": "https://yare.io/",
-    "description": "Jogo de estratégia em tempo real controlado por código JavaScript [citation:8]"
+    "description": "Jogo de estratégia em tempo real controlado por código JavaScript"
   },
   {
     "id": "jogos-programming-game",
@@ -3364,7 +3395,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Programming Game",
     "url": "https://programming-game.com",
-    "description": "MMORPG de sobrevivência em tempo real via websockets [citation:5][citation:11]"
+    "description": "MMORPG de sobrevivência em tempo real via websockets"
   },
   {
     "id": "jogos-adventureland",
@@ -3373,7 +3404,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "AdventureLand",
     "url": "https://adventure.land/",
-    "description": "MMORPG experimental onde você programa até 4 personagens com JavaScript [citation:5][citation:11]"
+    "description": "MMORPG experimental onde você programa até 4 personagens com JavaScript"
   },
   {
     "id": "jogos-screeps",
@@ -3382,7 +3413,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Screeps",
     "url": "https://screeps.com",
-    "description": "Jogo onde você escreve JavaScript real para controlar unidades autonomamente [citation:4][citation:5][citation:11]"
+    "description": "Jogo onde você escreve JavaScript real para controlar unidades autonomamente"
   },
   {
     "id": "jogos-deepestworld",
@@ -3391,7 +3422,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "DeepestWorld",
     "url": "https://deepestworld.com/",
-    "description": "MMORPG no browser onde você programa seu personagem com JavaScript [citation:5][citation:11]"
+    "description": "MMORPG no browser onde você programa seu personagem com JavaScript"
   },
   {
     "id": "jogos-blockly-games",
@@ -3400,7 +3431,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Blockly Games",
     "url": "https://blockly.games/",
-    "description": "Jogos do Google com blocos visuais para ensinar lógica e programação [citation:2][citation:3]"
+    "description": "Jogos do Google com blocos visuais para ensinar lógica e programação"
   },
   {
     "id": "jogos-scratch",
@@ -3409,7 +3440,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Scratch",
     "url": "https://scratch.mit.edu/",
-    "description": "Crie animações jogos e histórias com programação visual em blocos [citation:2][citation:3]"
+    "description": "Crie animações jogos e histórias com programação visual em blocos"
   },
   {
     "id": "jogos-tynker",
@@ -3418,7 +3449,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "Tynker",
     "url": "https://www.tynker.com/",
-    "description": "Integra programação em blocos e baseada em texto para projetos criativos [citation:3]"
+    "description": "Integra programação em blocos e baseada em texto para projetos criativos"
   },
   {
     "id": "jogos-loopbot",
@@ -3427,7 +3458,7 @@ export const tools: Tool[] = [
     "type": "Jogo",
     "name": "LoopBot",
     "url": "https://play.google.com/store/apps/details?id=com.buclebot",
-    "description": "App educacional com blocos para aprender sequências loops e condicionais [citation:9]"
+    "description": "App educacional com blocos para aprender sequências loops e condicionais"
   },
   {
     "id": "jogos-codecombat",
@@ -3436,7 +3467,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "CodeCombat",
     "url": "https://codecombat.com",
-    "description": "Escolha JavaScript ou Python e jogue em formato RPG com feedback em tempo real [citation:2][citation:3][citation:5]"
+    "description": "Escolha JavaScript ou Python e jogue em formato RPG com feedback em tempo real"
   },
   {
     "id": "jogos-codingame",
@@ -3445,7 +3476,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Codingame",
     "url": "https://www.codingame.com/",
-    "description": "Plataforma de aprendizado e competição com puzzles desafios e multiplayer [citation:3][citation:4][citation:5]"
+    "description": "Plataforma de aprendizado e competição com puzzles desafios e multiplayer"
   },
   {
     "id": "jogos-codewars",
@@ -3454,7 +3485,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Codewars",
     "url": "https://www.codewars.com/",
-    "description": "Desafios práticos em JavaScript Python TypeScript e outras linguagens [citation:2][citation:4]"
+    "description": "Desafios práticos em JavaScript Python TypeScript e outras linguagens"
   },
   {
     "id": "jogos-leetcode",
@@ -3463,7 +3494,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "LeetCode",
     "url": "https://leetcode.com/",
-    "description": "Plataforma de desafios de algoritmos e preparação para entrevistas [citation:4]"
+    "description": "Plataforma de desafios de algoritmos e preparação para entrevistas"
   },
   {
     "id": "jogos-hackerrank",
@@ -3472,7 +3503,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "HackerRank",
     "url": "https://hackerrank.com/",
-    "description": "Desafios de programação e avaliações técnicas [citation:4]"
+    "description": "Desafios de programação e avaliações técnicas"
   },
   {
     "id": "jogos-exercism",
@@ -3481,7 +3512,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Exercism",
     "url": "https://exercism.org/",
-    "description": "Plataforma gratuita com exercícios e mentoria em diversas linguagens [citation:4]"
+    "description": "Plataforma gratuita com exercícios e mentoria em diversas linguagens"
   },
   {
     "id": "jogos-codeforces",
@@ -3490,7 +3521,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Codeforces",
     "url": "https://codeforces.com/",
-    "description": "Programação competitiva com contests regulares e comunidade ativa [citation:4][citation:10]"
+    "description": "Programação competitiva com contests regulares e comunidade ativa"
   },
   {
     "id": "jogos-beecrowd",
@@ -3499,7 +3530,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Beecrowd",
     "url": "https://www.beecrowd.com.br/",
-    "description": "Plataforma brasileira com exercícios em diversas linguagens [citation:4][citation:10]"
+    "description": "Plataforma brasileira com exercícios em diversas linguagens"
   },
   {
     "id": "jogos-kattis",
@@ -3508,7 +3539,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Kattis",
     "url": "https://open.kattis.com/",
-    "description": "Plataforma de problemas de programação [citation:4]"
+    "description": "Plataforma de problemas de programação"
   },
   {
     "id": "jogos-frontend-mentor",
@@ -3517,7 +3548,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "Frontend Mentor",
     "url": "https://frontendmentor.io/",
-    "description": "Desafios de frontend com designs reais [citation:4]"
+    "description": "Desafios de frontend com designs reais"
   },
   {
     "id": "jogos-devchallenges",
@@ -3526,7 +3557,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "DevChallenges",
     "url": "https://devchallenges.io/",
-    "description": "Desafios práticos de desenvolvimento web [citation:4]"
+    "description": "Desafios práticos de desenvolvimento web"
   },
   {
     "id": "jogos-js-challenger",
@@ -3535,7 +3566,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "JS Challenger",
     "url": "https://www.jschallenger.com/",
-    "description": "Desafios de JavaScript [citation:4]"
+    "description": "Desafios de JavaScript"
   },
   {
     "id": "jogos-typehero",
@@ -3544,7 +3575,7 @@ export const tools: Tool[] = [
     "type": "Plataforma",
     "name": "TypeHero",
     "url": "https://typehero.dev/",
-    "description": "Desafios de TypeScript [citation:4]"
+    "description": "Desafios de TypeScript"
   },
   {
     "id": "jogos-artifacts-mmo",
@@ -3553,7 +3584,7 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "Artifacts MMO",
     "url": "https://artifactsmmo.com/",
-    "description": "Sandbox MMORPG onde você controla personagens via API em qualquer linguagem [citation:5][citation:11]"
+    "description": "Sandbox MMORPG onde você controla personagens via API em qualquer linguagem"
   },
   {
     "id": "jogos-vindinium",
@@ -3562,7 +3593,7 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "Vindinium",
     "url": "https://www.codingame.com/multiplayer/bot-programming/vindinium",
-    "description": "Controle um herói via HTTP requests com scripts na linguagem que escolher [citation:5][citation:11]"
+    "description": "Controle um herói via HTTP requests com scripts na linguagem que escolher"
   },
   {
     "id": "jogos-battlesnake",
@@ -3571,7 +3602,7 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "Battlesnake",
     "url": "https://play.battlesnake.com/",
-    "description": "Competição multiplayer baseada no jogo da cobrinha; implemente a API em qualquer linguagem [citation:5][citation:11]"
+    "description": "Competição multiplayer baseada no jogo da cobrinha; implemente a API em qualquer linguagem"
   },
   {
     "id": "jogos-coder-one",
@@ -3580,7 +3611,7 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "Coder One",
     "url": "https://www.gocoder.one",
-    "description": "Torneio anual de IA com jogo estilo Bomberman; submeta Docker image [citation:5]"
+    "description": "Torneio anual de IA com jogo estilo Bomberman; submeta Docker image"
   },
   {
     "id": "jogos-realtimebattle",
@@ -3589,7 +3620,7 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "RealTimeBattle",
     "url": "http://realtimebattle.sourceforge.net",
-    "description": "Jogo de robôs que lutam entre si controlados por programas [citation:5][citation:11]"
+    "description": "Jogo de robôs que lutam entre si controlados por programas"
   },
   {
     "id": "jogos-snake-ai",
@@ -3598,7 +3629,304 @@ export const tools: Tool[] = [
     "type": "MMO",
     "name": "Snake AI",
     "url": "https://pkg.go.dev/snakeai",
-    "description": "Jogo competitivo de cobrinha com IA para aprender programação [citation:6]"
+    "description": "Jogo competitivo de cobrinha com IA para aprender programação"
+  },
+  {
+    "id": "linguagens-awesome-python",
+    "category": "Linguagens",
+    "subcategory": "Python",
+    "type": "Lista",
+    "name": "awesome-python",
+    "url": "https://github.com/vinta/awesome-python",
+    "description": "Lista definitiva de frameworks bibliotecas e ferramentas Python; 339.7k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-typing",
+    "category": "Linguagens",
+    "subcategory": "Python",
+    "type": "Lista",
+    "name": "awesome-typing",
+    "url": "https://github.com/typeshed-internal/awesome-typing",
+    "description": "Lista de tipos stubs e ferramentas Python; 2.0k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-go",
+    "category": "Linguagens",
+    "subcategory": "Go",
+    "type": "Lista",
+    "name": "awesome-go",
+    "url": "https://github.com/avelino/awesome-go",
+    "description": "Lista curada de frameworks bibliotecas e software Go; 199.3k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-cpp",
+    "category": "Linguagens",
+    "subcategory": "C / C++",
+    "type": "Lista",
+    "name": "awesome-cpp",
+    "url": "https://github.com/fffaraz/awesome-cpp",
+    "description": "Lista curada de frameworks bibliotecas e recursos C/C++; 74.9k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-c",
+    "category": "Linguagens",
+    "subcategory": "C / C++",
+    "type": "Lista",
+    "name": "awesome-c",
+    "url": "https://github.com/kozross/awesome-c",
+    "description": "Lista de recursos da linguagem C"
+  },
+  {
+    "id": "linguagens-awesome-rust",
+    "category": "Linguagens",
+    "subcategory": "Rust",
+    "type": "Lista",
+    "name": "awesome-rust",
+    "url": "https://github.com/kud1ing/awesome-rust",
+    "description": "Lista curada de código e recursos Rust; 61.3k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-javascript",
+    "category": "Linguagens",
+    "subcategory": "JavaScript",
+    "type": "Lista",
+    "name": "awesome-javascript",
+    "url": "https://github.com/sorrycc/awesome-javascript",
+    "description": "Lista de bibliotecas e recursos JavaScript para browser; 35.0k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-eslint",
+    "category": "Linguagens",
+    "subcategory": "JavaScript",
+    "type": "Lista",
+    "name": "awesome-eslint",
+    "url": "https://github.com/dustinspecker/awesome-eslint",
+    "description": "Lista de plugins e configurações ESLint; 4.8k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-fp-js",
+    "category": "Linguagens",
+    "subcategory": "JavaScript",
+    "type": "Lista",
+    "name": "awesome-fp-js",
+    "url": "https://github.com/stoeffel/awesome-fp-js",
+    "description": "Programação funcional em JavaScript; 6.0k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-swift",
+    "category": "Linguagens",
+    "subcategory": "Swift",
+    "type": "Lista",
+    "name": "awesome-swift",
+    "url": "https://github.com/matteocrippa/awesome-swift",
+    "description": "Lista colaborativa de bibliotecas e recursos Swift; 26.4k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-ruby",
+    "category": "Linguagens",
+    "subcategory": "Ruby",
+    "type": "Lista",
+    "name": "awesome-ruby",
+    "url": "https://github.com/markets/awesome-ruby",
+    "description": "Lista de bibliotecas ferramentas e frameworks Ruby; 14.2k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-php",
+    "category": "Linguagens",
+    "subcategory": "PHP",
+    "type": "Lista",
+    "name": "awesome-php",
+    "url": "https://github.com/ziadoz/awesome-php",
+    "description": "Lista de recursos PHP"
+  },
+  {
+    "id": "linguagens-awesome-java",
+    "category": "Linguagens",
+    "subcategory": "Java",
+    "type": "Lista",
+    "name": "awesome-java",
+    "url": "https://github.com/akullpp/awesome-java",
+    "description": "Lista de recursos Java"
+  },
+  {
+    "id": "linguagens-awesome-clojure",
+    "category": "Linguagens",
+    "subcategory": "Clojure",
+    "type": "Lista",
+    "name": "awesome-clojure",
+    "url": "https://github.com/razum2um/awesome-clojure",
+    "description": "Lista de bibliotecas e recursos Clojure"
+  },
+  {
+    "id": "linguagens-awesome-elixir",
+    "category": "Linguagens",
+    "subcategory": "Elixir",
+    "type": "Lista",
+    "name": "awesome-elixir",
+    "url": "https://github.com/h4cc/awesome-elixir",
+    "description": "Lista de recursos Elixir"
+  },
+  {
+    "id": "linguagens-awesome-erlang",
+    "category": "Linguagens",
+    "subcategory": "Erlang",
+    "type": "Lista",
+    "name": "awesome-erlang",
+    "url": "https://github.com/drobakowski/awesome-erlang",
+    "description": "Lista de recursos Erlang"
+  },
+  {
+    "id": "linguagens-awesome-haskell",
+    "category": "Linguagens",
+    "subcategory": "Haskell",
+    "type": "Lista",
+    "name": "awesome-haskell",
+    "url": "https://github.com/krispo/awesome-haskell",
+    "description": "Lista de links frameworks e bibliotecas Haskell"
+  },
+  {
+    "id": "linguagens-awesome-scala",
+    "category": "Linguagens",
+    "subcategory": "Scala",
+    "type": "Lista",
+    "name": "awesome-scala",
+    "url": "https://github.com/lauris/awesome-scala",
+    "description": "Lista de recursos Scala"
+  },
+  {
+    "id": "linguagens-awesome-julia",
+    "category": "Linguagens",
+    "subcategory": "Julia",
+    "type": "Lista",
+    "name": "awesome-julia",
+    "url": "https://github.com/svaksha/Julia.jl",
+    "description": "Lista de recursos Julia"
+  },
+  {
+    "id": "linguagens-awesome-lua",
+    "category": "Linguagens",
+    "subcategory": "Lua",
+    "type": "Lista",
+    "name": "awesome-lua",
+    "url": "https://github.com/LewisJEllis/awesome-lua",
+    "description": "Lista de recursos Lua"
+  },
+  {
+    "id": "linguagens-awesome-d",
+    "category": "Linguagens",
+    "subcategory": "D",
+    "type": "Lista",
+    "name": "awesome-d",
+    "url": "https://github.com/zhaopuming/awesome-d",
+    "description": "Lista de documentos frameworks e bibliotecas D"
+  },
+  {
+    "id": "linguagens-awesome-common-lisp",
+    "category": "Linguagens",
+    "subcategory": "Common Lisp",
+    "type": "Lista",
+    "name": "awesome-common-lisp",
+    "url": "https://github.com/CodyReichert/awesome-cl",
+    "description": "Lista de recursos Common Lisp"
+  },
+  {
+    "id": "linguagens-awesome-perl",
+    "category": "Linguagens",
+    "subcategory": "Perl",
+    "type": "Lista",
+    "name": "awesome-perl",
+    "url": "https://github.com/hachiojipm/awesome-perl",
+    "description": "Lista de recursos Perl"
+  },
+  {
+    "id": "linguagens-awesome-groovy",
+    "category": "Linguagens",
+    "subcategory": "Groovy",
+    "type": "Lista",
+    "name": "awesome-groovy",
+    "url": "https://github.com/kdabir/awesome-groovy",
+    "description": "Lista de recursos Groovy"
+  },
+  {
+    "id": "linguagens-awesome-dart",
+    "category": "Linguagens",
+    "subcategory": "Dart",
+    "type": "Lista",
+    "name": "awesome-dart",
+    "url": "https://github.com/yissachar/awesome-dart",
+    "description": "Lista de frameworks e bibliotecas Dart"
+  },
+  {
+    "id": "linguagens-awesome-ocaml",
+    "category": "Linguagens",
+    "subcategory": "OCaml",
+    "type": "Lista",
+    "name": "awesome-ocaml",
+    "url": "https://github.com/rizo/awesome-ocaml",
+    "description": "Lista de recursos OCaml"
+  },
+  {
+    "id": "linguagens-awesome-fortran",
+    "category": "Linguagens",
+    "subcategory": "Fortran",
+    "type": "Lista",
+    "name": "awesome-fortran",
+    "url": "https://github.com/rabbiabram/awesome-fortran",
+    "description": "Lista de recursos Fortran"
+  },
+  {
+    "id": "linguagens-awesome-dotnet",
+    "category": "Linguagens",
+    "subcategory": ".NET",
+    "type": "Lista",
+    "name": "awesome-dotnet",
+    "url": "https://github.com/quozd/awesome-dotnet",
+    "description": "Lista de recursos .NET"
+  },
+  {
+    "id": "linguagens-awesome-v",
+    "category": "Linguagens",
+    "subcategory": "V",
+    "type": "Lista",
+    "name": "awesome-v",
+    "url": "https://github.com/vlang/awesome-v",
+    "description": "Lista de frameworks e bibliotecas V; 2.1k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-ada",
+    "category": "Linguagens",
+    "subcategory": "Ada",
+    "type": "Lista",
+    "name": "awesome-ada",
+    "url": "https://github.com/ohenley/awesome-ada",
+    "description": "Lista de recursos Ada e SPARK; 884 estrelas"
+  },
+  {
+    "id": "linguagens-awesome-micropython",
+    "category": "Linguagens",
+    "subcategory": "MicroPython",
+    "type": "Lista",
+    "name": "awesome-micropython",
+    "url": "https://github.com/micropython/awesome-micropython",
+    "description": "Lista de bibliotecas e recursos MicroPython; 1.8k estrelas"
+  },
+  {
+    "id": "linguagens-awesome-circuitpython",
+    "category": "Linguagens",
+    "subcategory": "CircuitPython",
+    "type": "Lista",
+    "name": "awesome-circuitpython",
+    "url": "https://github.com/CircuitPython/awesome-circuitpython",
+    "description": "Lista de guias e bibliotecas CircuitPython; 752 estrelas"
+  },
+  {
+    "id": "linguagens-awesome-vba",
+    "category": "Linguagens",
+    "subcategory": "VBA",
+    "type": "Lista",
+    "name": "awesome-vba",
+    "url": "https://github.com/uhub/awesome-vba",
+    "description": "Lista de frameworks e bibliotecas VBA/VB6; 651 estrelas"
   },
   {
     "id": "awesome-the-ultimate-awesome-list",
@@ -3607,7 +3935,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "The Ultimate Awesome List",
     "url": "https://github.com/andrew/ultimate-awesome",
-    "description": "Lista gerada automaticamente com 10.249 listas awesome (dez/2026) indexadas via awesome.ecosyste.ms; agrupadas por estrelas e tópico [citation:1]"
+    "description": "Lista gerada automaticamente com 10.249 listas awesome (dez/2026) indexadas via awesome.ecosyste.ms; agrupadas por estrelas e tópico"
   },
   {
     "id": "awesome-awesome-index-tamnd",
@@ -3616,7 +3944,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "Awesome Index (tamnd)",
     "url": "https://github.com/tamnd/awesome-index",
-    "description": "Índice enriquecido de sindresorhus/awesome com estrelas última atualização e contagem de commits [citation:2]"
+    "description": "Índice enriquecido de sindresorhus/awesome com estrelas última atualização e contagem de commits"
   },
   {
     "id": "awesome-amrithasuresh-awesome-index",
@@ -3625,7 +3953,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "Amrithasuresh/awesome-index",
     "url": "https://github.com/Amrithasuresh/awesome-index",
-    "description": "Índice pesquisável de 1.780 listas awesome com 500+ estrelas; atualizado semanalmente [citation:8]"
+    "description": "Índice pesquisável de 1.780 listas awesome com 500+ estrelas; atualizado semanalmente"
   },
   {
     "id": "awesome-patrickjs-awesome",
@@ -3634,7 +3962,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "PatrickJS/awesome",
     "url": "https://github.com/PatrickJS/awesome",
-    "description": "Lista curada de listas awesome por linguagem de programação [citation:3]"
+    "description": "Lista curada de listas awesome por linguagem de programação"
   },
   {
     "id": "awesome-szabgab-awesome-lists",
@@ -3643,7 +3971,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "szabgab/awesome-lists",
     "url": "https://github.com/szabgab/awesome-lists",
-    "description": "Lista de listas awesome cobrindo ferramentas freelance segurança Linux sysadmin e mais [citation:7]"
+    "description": "Lista de listas awesome cobrindo ferramentas freelance segurança Linux sysadmin e mais"
   },
   {
     "id": "awesome-jnv-lists",
@@ -3652,7 +3980,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "jnv/lists",
     "url": "https://github.com/jnv/lists",
-    "description": "Lista definitiva de listas (de listas) curadas no GitHub e em outros lugares; 10.296 estrelas [citation:13]"
+    "description": "Lista definitiva de listas (de listas) curadas no GitHub e em outros lugares; 10.296 estrelas"
   },
   {
     "id": "awesome-sindresorhus-awesome",
@@ -3661,7 +3989,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "sindresorhus/awesome",
     "url": "https://github.com/sindresorhus/awesome",
-    "description": "Lista original e mais famosa de listas awesome; 356.381 estrelas [citation:13]"
+    "description": "Lista original e mais famosa de listas awesome; 356.381 estrelas"
   },
   {
     "id": "awesome-awesome-ecosyste-ms",
@@ -3670,304 +3998,7 @@ export const tools: Tool[] = [
     "type": "Agregador",
     "name": "awesome.ecosyste.ms",
     "url": "https://awesome.ecosyste.ms/",
-    "description": "API aberta que indexa listas awesome de software open-source; fonte do Ultimate Awesome List [citation:1]"
-  },
-  {
-    "id": "awesome-awesome-python",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-python",
-    "url": "https://github.com/vinta/awesome-python",
-    "description": "Lista definitiva de frameworks bibliotecas e ferramentas Python; 339.7k estrelas [citation:2][citation:9]"
-  },
-  {
-    "id": "awesome-awesome-go",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-go",
-    "url": "https://github.com/avelino/awesome-go",
-    "description": "Lista curada de frameworks bibliotecas e software Go; 199.3k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-cpp",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-cpp",
-    "url": "https://github.com/fffaraz/awesome-cpp",
-    "description": "Lista curada de frameworks bibliotecas e recursos C/C++; 74.9k estrelas [citation:2][citation:13]"
-  },
-  {
-    "id": "awesome-awesome-rust",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-rust",
-    "url": "https://github.com/kud1ing/awesome-rust",
-    "description": "Lista curada de código e recursos Rust; 61.3k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-javascript",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-javascript",
-    "url": "https://github.com/sorrycc/awesome-javascript",
-    "description": "Lista de bibliotecas e recursos JavaScript para browser; 35.0k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-swift",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-swift",
-    "url": "https://github.com/matteocrippa/awesome-swift",
-    "description": "Lista colaborativa de bibliotecas e recursos Swift; 26.4k estrelas [citation:2][citation:13]"
-  },
-  {
-    "id": "awesome-awesome-ruby",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-ruby",
-    "url": "https://github.com/markets/awesome-ruby",
-    "description": "Lista de bibliotecas ferramentas e frameworks Ruby; 14.2k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-php",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-php",
-    "url": "https://github.com/ziadoz/awesome-php",
-    "description": "Lista de recursos PHP [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-java",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-java",
-    "url": "https://github.com/akullpp/awesome-java",
-    "description": "Lista de recursos Java [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-clojure",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-clojure",
-    "url": "https://github.com/razum2um/awesome-clojure",
-    "description": "Lista de bibliotecas e recursos Clojure [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-elixir",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-elixir",
-    "url": "https://github.com/h4cc/awesome-elixir",
-    "description": "Lista de recursos Elixir [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-erlang",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-erlang",
-    "url": "https://github.com/drobakowski/awesome-erlang",
-    "description": "Lista de recursos Erlang [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-haskell",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-haskell",
-    "url": "https://github.com/krispo/awesome-haskell",
-    "description": "Lista de links frameworks e bibliotecas Haskell [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-scala",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-scala",
-    "url": "https://github.com/lauris/awesome-scala",
-    "description": "Lista de recursos Scala [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-julia",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-julia",
-    "url": "https://github.com/svaksha/Julia.jl",
-    "description": "Lista de recursos Julia [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-lua",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-lua",
-    "url": "https://github.com/LewisJEllis/awesome-lua",
-    "description": "Lista de recursos Lua [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-c",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-c",
-    "url": "https://github.com/kozross/awesome-c",
-    "description": "Lista de recursos da linguagem C [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-d",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-d",
-    "url": "https://github.com/zhaopuming/awesome-d",
-    "description": "Lista de documentos frameworks e bibliotecas D [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-common-lisp",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-common-lisp",
-    "url": "https://github.com/CodyReichert/awesome-cl",
-    "description": "Lista de recursos Common Lisp [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-perl",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-perl",
-    "url": "https://github.com/hachiojipm/awesome-perl",
-    "description": "Lista de recursos Perl [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-groovy",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-groovy",
-    "url": "https://github.com/kdabir/awesome-groovy",
-    "description": "Lista de recursos Groovy [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-dart",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-dart",
-    "url": "https://github.com/yissachar/awesome-dart",
-    "description": "Lista de frameworks e bibliotecas Dart [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-ocaml",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-ocaml",
-    "url": "https://github.com/rizo/awesome-ocaml",
-    "description": "Lista de recursos OCaml [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-fortran",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-fortran",
-    "url": "https://github.com/rabbiabram/awesome-fortran",
-    "description": "Lista de recursos Fortran [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-dotnet",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-dotnet",
-    "url": "https://github.com/quozd/awesome-dotnet",
-    "description": "Lista de recursos .NET [citation:3]"
-  },
-  {
-    "id": "awesome-awesome-v",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-v",
-    "url": "https://github.com/vlang/awesome-v",
-    "description": "Lista de frameworks e bibliotecas V; 2.1k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-ada",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-ada",
-    "url": "https://github.com/ohenley/awesome-ada",
-    "description": "Lista de recursos Ada e SPARK; 884 estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-micropython",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-micropython",
-    "url": "https://github.com/micropython/awesome-micropython",
-    "description": "Lista de bibliotecas e recursos MicroPython; 1.8k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-circuitpython",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-circuitpython",
-    "url": "https://github.com/CircuitPython/awesome-circuitpython",
-    "description": "Lista de guias e bibliotecas CircuitPython; 752 estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-eslint",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-eslint",
-    "url": "https://github.com/dustinspecker/awesome-eslint",
-    "description": "Lista de plugins e configurações ESLint; 4.8k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-vba",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-vba",
-    "url": "https://github.com/uhub/awesome-vba",
-    "description": "Lista de frameworks e bibliotecas VBA/VB6; 651 estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-typing",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-typing",
-    "url": "https://github.com/typeshed-internal/awesome-typing",
-    "description": "Lista de tipos stubs e ferramentas Python; 2.0k estrelas [citation:2]"
-  },
-  {
-    "id": "awesome-awesome-fp-js",
-    "category": "Awesome",
-    "subcategory": "Por Linguagem",
-    "type": "Lista",
-    "name": "awesome-fp-js",
-    "url": "https://github.com/stoeffel/awesome-fp-js",
-    "description": "Programação funcional em JavaScript; 6.0k estrelas [citation:2]"
+    "description": "API aberta que indexa listas awesome de software open-source; fonte do Ultimate Awesome List"
   },
   {
     "id": "websec-webvigil",

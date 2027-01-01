@@ -10,6 +10,7 @@
   } from 'simple-icons'
   import Icon from './Icon.svelte'
   import type { IconName } from './icons'
+  import { t } from './i18n.svelte'
   import {
     buildEmailPayload,
     buildPhonePayload,
@@ -38,7 +39,7 @@
 
   interface QrTypeOption {
     id: QrType
-    label: string
+    labelKey: string
     icon: IconName
   }
 
@@ -57,14 +58,14 @@
   }
 
   const qrTypes: QrTypeOption[] = [
-    { id: 'text', label: 'Texto', icon: 'type' },
-    { id: 'url', label: 'URL', icon: 'link' },
-    { id: 'whatsapp', label: 'WhatsApp', icon: 'message-circle' },
-    { id: 'telegram', label: 'Telegram', icon: 'send' },
-    { id: 'wifi', label: 'Wi-Fi', icon: 'wifi' },
-    { id: 'pix', label: 'Pix', icon: 'banknote' },
-    { id: 'email', label: 'E-mail', icon: 'mail' },
-    { id: 'phone', label: 'Telefone', icon: 'phone' },
+    { id: 'text', labelKey: 'qrGenerator.typeText', icon: 'type' },
+    { id: 'url', labelKey: 'qrGenerator.typeUrl', icon: 'link' },
+    { id: 'whatsapp', labelKey: 'qrGenerator.typeWhatsapp', icon: 'message-circle' },
+    { id: 'telegram', labelKey: 'qrGenerator.typeTelegram', icon: 'send' },
+    { id: 'wifi', labelKey: 'qrGenerator.typeWifi', icon: 'wifi' },
+    { id: 'pix', labelKey: 'qrGenerator.typePix', icon: 'banknote' },
+    { id: 'email', labelKey: 'qrGenerator.typeEmail', icon: 'mail' },
+    { id: 'phone', labelKey: 'qrGenerator.typePhone', icon: 'phone' },
   ]
 
   const brandLogos: BrandLogo[] = [
@@ -77,7 +78,7 @@
   ]
 
   const templates: QrTemplate[] = [
-    { id: 'default', name: 'Padrão', foreground: '#000000', background: '#ffffff', logo: 'none' },
+    { id: 'default', name: '', foreground: '#000000', background: '#ffffff', logo: 'none' },
     { id: 'whatsapp', name: 'WhatsApp', foreground: '#128c7e', background: '#ffffff', logo: 'whatsapp' },
     { id: 'youtube', name: 'YouTube', foreground: '#ff0000', background: '#ffffff', logo: 'youtube' },
     { id: 'instagram', name: 'Instagram', foreground: '#c13584', background: '#ffffff', logo: 'instagram' },
@@ -234,7 +235,7 @@
     if (!file) return
 
     if (!file.type.startsWith('image/')) {
-      frameError = 'Envie um arquivo de imagem (PNG, JPG, SVG, WEBP...).'
+      frameError = t('qrGenerator.frameErrorNotImage')
       return
     }
 
@@ -247,7 +248,7 @@
       }
     }
     reader.onerror = () => {
-      frameError = 'Não foi possível carregar a imagem enviada.'
+      frameError = t('qrGenerator.frameErrorLoad')
     }
     reader.readAsDataURL(file)
   }
@@ -365,8 +366,8 @@
         generated = false
         renderError =
           error instanceof Error && /too long/i.test(error.message)
-            ? 'Conteúdo muito longo para um QR Code. Reduza o texto ou use uma correção de erro menor.'
-            : 'Não foi possível gerar o QR Code com esses dados.'
+            ? t('qrGenerator.errorTooLong')
+            : t('qrGenerator.errorGeneric')
       }
     }
 
@@ -402,15 +403,13 @@
 
 <div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div>
-    <h3 class="text-lg font-bold tracking-tight text-ink">QR Code · Gerar</h3>
+    <h3 class="text-lg font-bold tracking-tight text-ink">{t('qrGenerator.heading')}</h3>
     <p class="mt-1 max-w-2xl text-sm text-muted">
-      Gere QR Codes de texto, URL, WhatsApp, Telegram, Wi-Fi, Pix, e-mail ou telefone,
-      com templates prontos, logo central e moldura personalizada. Tudo criado
-      localmente no seu navegador.
+      {t('qrGenerator.description')}
     </p>
   </div>
 
-  <div class="mt-5 flex flex-wrap gap-1.5" role="group" aria-label="Tipo de conteúdo">
+  <div class="mt-5 flex flex-wrap gap-1.5" role="group" aria-label={t('qrGenerator.typeAria')}>
     {#each qrTypes as type (type.id)}
       <button
         type="button"
@@ -423,7 +422,7 @@
         }`}
       >
         <Icon name={type.icon} size={14} />
-        {type.label}
+        {t(type.labelKey)}
       </button>
     {/each}
   </div>
@@ -433,12 +432,12 @@
       <div class="space-y-4">
         {#if qrType === 'text'}
           <div>
-            <label for="qr-text" class={labelClass}>Texto</label>
+            <label for="qr-text" class={labelClass}>{t('qrGenerator.textLabel')}</label>
             <textarea
               id="qr-text"
               bind:value={text}
               rows="5"
-              placeholder="Digite qualquer texto para virar um QR Code..."
+              placeholder={t('qrGenerator.textPlaceholder')}
               class={`${inputClass} resize-y`}
             ></textarea>
           </div>
@@ -450,18 +449,18 @@
               bind:value={url}
               type="url"
               inputmode="url"
-              placeholder="https://exemplo.com"
+              placeholder={t('qrGenerator.urlPlaceholder')}
               class={inputClass}
               autocomplete="off"
             />
             <p class="mt-1.5 text-[0.7rem] text-muted">
-              Se você não informar o protocolo, usamos <span class="font-mono">https://</span>.
+              {t('qrGenerator.urlHintBefore')} <span class="font-mono">https://</span>{t('qrGenerator.urlHintAfter')}
             </p>
           </div>
         {:else if qrType === 'whatsapp'}
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="sm:col-span-2">
-              <label for="qr-whatsapp-phone" class={labelClass}>Número do WhatsApp</label>
+              <label for="qr-whatsapp-phone" class={labelClass}>{t('qrGenerator.whatsappPhoneLabel')}</label>
               <input
                 id="qr-whatsapp-phone"
                 bind:value={whatsappPhone}
@@ -471,17 +470,17 @@
                 autocomplete="off"
               />
               <p class="mt-1.5 text-[0.7rem] text-muted">
-                Informe o DDI + DDD. O link gerado abre a conversa em
-                <span class="font-mono">wa.me</span>.
+                {t('qrGenerator.whatsappPhoneHintBefore')}
+                <span class="font-mono">wa.me</span>{t('qrGenerator.whatsappPhoneHintAfter')}
               </p>
             </div>
             <div class="sm:col-span-2">
-              <label for="qr-whatsapp-message" class={labelClass}>Mensagem (opcional)</label>
+              <label for="qr-whatsapp-message" class={labelClass}>{t('qrGenerator.whatsappMessageLabel')}</label>
               <textarea
                 id="qr-whatsapp-message"
                 bind:value={whatsappMessage}
                 rows="3"
-                placeholder="Olá! Vi seu QR Code e gostaria de falar com você..."
+                placeholder={t('qrGenerator.whatsappMessagePlaceholder')}
                 class={`${inputClass} resize-y`}
               ></textarea>
             </div>
@@ -489,51 +488,50 @@
         {:else if qrType === 'telegram'}
           <div>
             <label for="qr-telegram" class={labelClass}>
-              Usuário, canal, link ou telefone
+              {t('qrGenerator.telegramLabel')}
             </label>
             <input
               id="qr-telegram"
               bind:value={telegramTarget}
               type="text"
-              placeholder="@meucanal ou https://t.me/meucanal"
+              placeholder={t('qrGenerator.telegramPlaceholder')}
               class={inputClass}
               autocomplete="off"
               spellcheck="false"
             />
             <p class="mt-1.5 text-[0.7rem] text-muted">
-              Aceita <span class="font-mono">@usuario</span>, nome do canal, link completo
-              ou número de telefone.
+              {t('qrGenerator.telegramHintBefore')} <span class="font-mono">@usuario</span>{t('qrGenerator.telegramHintAfter')}
             </p>
           </div>
         {:else if qrType === 'wifi'}
           <div class="grid gap-4 sm:grid-cols-2">
             <div>
-              <label for="wifi-ssid" class={labelClass}>Nome da rede (SSID)</label>
+              <label for="wifi-ssid" class={labelClass}>{t('qrGenerator.wifiSsidLabel')}</label>
               <input
                 id="wifi-ssid"
                 bind:value={wifiSsid}
                 type="text"
-                placeholder="MinhaRede"
+                placeholder={t('qrGenerator.wifiSsidPlaceholder')}
                 class={inputClass}
                 autocomplete="off"
               />
             </div>
             <div>
-              <label for="wifi-security" class={labelClass}>Segurança</label>
+              <label for="wifi-security" class={labelClass}>{t('qrGenerator.wifiSecurityLabel')}</label>
               <select id="wifi-security" bind:value={wifiSecurity} class={inputClass}>
-                <option value="WPA">WPA / WPA2 / WPA3</option>
-                <option value="WEP">WEP</option>
-                <option value="nopass">Rede aberta (sem senha)</option>
+                <option value="WPA">{t('qrGenerator.wifiSecurityWpa')}</option>
+                <option value="WEP">{t('qrGenerator.wifiSecurityWep')}</option>
+                <option value="nopass">{t('qrGenerator.wifiSecurityOpen')}</option>
               </select>
             </div>
             {#if wifiSecurity !== 'nopass'}
               <div class="sm:col-span-2">
-                <label for="wifi-password" class={labelClass}>Senha</label>
+                <label for="wifi-password" class={labelClass}>{t('qrGenerator.wifiPasswordLabel')}</label>
                 <input
                   id="wifi-password"
                   bind:value={wifiPassword}
                   type="text"
-                  placeholder="Senha da rede"
+                  placeholder={t('qrGenerator.wifiPasswordPlaceholder')}
                   class={inputClass}
                   autocomplete="off"
                   spellcheck="false"
@@ -546,7 +544,7 @@
                 bind:checked={wifiHidden}
                 class="size-4 rounded border-line accent-indigo-500"
               />
-              Rede oculta
+              {t('qrGenerator.wifiHidden')}
             </label>
           </div>
         {:else if qrType === 'pix'}
@@ -554,7 +552,7 @@
             <div
               class="mb-4 inline-flex rounded-full border border-line bg-surface-2 p-1"
               role="group"
-              aria-label="Modo de entrada do Pix"
+              aria-label={t('qrGenerator.pixModeAria')}
             >
               <button
                 type="button"
@@ -566,7 +564,7 @@
                     : 'text-muted hover:text-ink'
                 }`}
               >
-                Preencher dados
+                {t('qrGenerator.pixModeFields')}
               </button>
               <button
                 type="button"
@@ -578,25 +576,23 @@
                     : 'text-muted hover:text-ink'
                 }`}
               >
-                Pix copia e cola
+                {t('qrGenerator.pixModeRaw')}
               </button>
             </div>
 
             {#if pixInputMode === 'raw'}
               <div>
-                <label for="pix-raw" class={labelClass}>Código Pix (BR Code)</label>
+                <label for="pix-raw" class={labelClass}>{t('qrGenerator.pixRawLabel')}</label>
                 <textarea
                   id="pix-raw"
                   bind:value={pixRaw}
                   rows="5"
                   spellcheck="false"
-                  placeholder="Cole aqui o texto do Pix copia e cola, começando com 000201..."
+                  placeholder={t('qrGenerator.pixRawPlaceholder')}
                   class="w-full resize-y rounded-xl border border-line bg-canvas/60 px-3.5 py-2.5 font-mono text-base leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:text-xs"
                 ></textarea>
                 <p class="mt-1.5 text-[0.7rem] leading-relaxed text-muted">
-                  O texto colado é preservado (inclusive espaços no nome e na cidade); apenas
-                  quebras de linha são removidas. Ideal para transformar um Pix copia e cola em
-                  imagem.
+                  {t('qrGenerator.pixRawHint')}
                 </p>
                 {#if pixRaw.trim() && pixValidation}
                   {#if pixValidation.valid}
@@ -604,14 +600,14 @@
                       class="mt-2 flex items-start gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/5 px-3 py-2 text-[0.7rem] font-medium text-emerald-700 dark:text-emerald-300"
                     >
                       <Icon name="check" size={13} className="mt-px shrink-0" />
-                      Código Pix válido — estrutura EMV e CRC16 conferidos.
+                      {t('qrGenerator.pixValid')}
                     </p>
                   {:else}
                     <div
                       class="mt-2 rounded-xl border border-amber-400/40 bg-amber-500/5 px-3 py-2.5 text-[0.7rem] leading-relaxed text-amber-800 dark:text-amber-200"
                       role="alert"
                     >
-                      <p class="font-semibold">Código Pix inválido para leitura</p>
+                      <p class="font-semibold">{t('qrGenerator.pixInvalid')}</p>
                       <p class="mt-0.5">{pixValidation.reason}</p>
                       {#if canFixPixCrc}
                         <button
@@ -620,7 +616,7 @@
                           class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.7rem] font-semibold text-canvas transition hover:opacity-90"
                         >
                           <Icon name="rotate-ccw" size={12} />
-                          Recalcular CRC16
+                          {t('qrGenerator.pixRecalcCrc')}
                         </button>
                       {/if}
                     </div>
@@ -630,30 +626,30 @@
             {:else}
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                  <label for="pix-key" class={labelClass}>Chave Pix</label>
+                  <label for="pix-key" class={labelClass}>{t('qrGenerator.pixKeyLabel')}</label>
                   <input
                     id="pix-key"
                     bind:value={pixKey}
                     type="text"
-                    placeholder="CPF/CNPJ, e-mail, telefone ou chave aleatória"
+                    placeholder={t('qrGenerator.pixKeyPlaceholder')}
                     class={inputClass}
                     autocomplete="off"
                     spellcheck="false"
                   />
                 </div>
                 <div>
-                  <label for="pix-name" class={labelClass}>Nome do recebedor</label>
+                  <label for="pix-name" class={labelClass}>{t('qrGenerator.pixNameLabel')}</label>
                   <input
                     id="pix-name"
                     bind:value={pixName}
                     type="text"
-                    placeholder="Fulano de Tal"
+                    placeholder={t('qrGenerator.pixNamePlaceholder')}
                     class={inputClass}
                     autocomplete="off"
                   />
                 </div>
                 <div>
-                  <label for="pix-city" class={labelClass}>Cidade</label>
+                  <label for="pix-city" class={labelClass}>{t('qrGenerator.pixCityLabel')}</label>
                   <input
                     id="pix-city"
                     bind:value={pixCity}
@@ -664,34 +660,32 @@
                   />
                 </div>
                 <div>
-                  <label for="pix-amount" class={labelClass}>Valor (opcional)</label>
+                  <label for="pix-amount" class={labelClass}>{t('qrGenerator.pixAmountLabel')}</label>
                   <input
                     id="pix-amount"
                     bind:value={pixAmount}
                     type="text"
                     inputmode="decimal"
-                    placeholder="0,00"
+                    placeholder={t('qrGenerator.pixAmountPlaceholder')}
                     class={inputClass}
                     autocomplete="off"
                   />
                 </div>
                 <div>
-                  <label for="pix-txid" class={labelClass}>Identificador / TXID (opcional)</label>
+                  <label for="pix-txid" class={labelClass}>{t('qrGenerator.pixTxidLabel')}</label>
                   <input
                     id="pix-txid"
                     bind:value={pixTxid}
                     type="text"
-                    placeholder="Ex.: pedido123"
+                    placeholder={t('qrGenerator.pixTxidPlaceholder')}
                     class={inputClass}
                     autocomplete="off"
                     spellcheck="false"
                   />
                 </div>
                 <p class="text-[0.7rem] leading-relaxed text-muted sm:col-span-2">
-                  O BR Code é gerado no padrão EMV do Banco Central, com campo
-                  <span class="font-mono">br.gov.bcb.pix</span>, moeda BRL, país BR e
-                  CRC16. Nome e cidade têm limite de 25 e 15 caracteres e acentos são
-                  removidos.
+                  {t('qrGenerator.pixFieldsHintBefore')}
+                  <span class="font-mono">br.gov.bcb.pix</span>{t('qrGenerator.pixFieldsHintAfter')}
                 </p>
               </div>
             {/if}
@@ -699,52 +693,52 @@
         {:else if qrType === 'email'}
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="sm:col-span-2">
-              <label for="email-to" class={labelClass}>Destinatário</label>
+              <label for="email-to" class={labelClass}>{t('qrGenerator.emailToLabel')}</label>
               <input
                 id="email-to"
                 bind:value={emailTo}
                 type="email"
-                placeholder="contato@exemplo.com"
+                placeholder={t('qrGenerator.emailToPlaceholder')}
                 class={inputClass}
                 autocomplete="off"
                 spellcheck="false"
               />
             </div>
             <div class="sm:col-span-2">
-              <label for="email-subject" class={labelClass}>Assunto (opcional)</label>
+              <label for="email-subject" class={labelClass}>{t('qrGenerator.emailSubjectLabel')}</label>
               <input
                 id="email-subject"
                 bind:value={emailSubject}
                 type="text"
-                placeholder="Assunto do e-mail"
+                placeholder={t('qrGenerator.emailSubjectPlaceholder')}
                 class={inputClass}
                 autocomplete="off"
               />
             </div>
             <div class="sm:col-span-2">
-              <label for="email-body" class={labelClass}>Mensagem (opcional)</label>
+              <label for="email-body" class={labelClass}>{t('qrGenerator.emailBodyLabel')}</label>
               <textarea
                 id="email-body"
                 bind:value={emailBody}
                 rows="3"
-                placeholder="Corpo do e-mail..."
+                placeholder={t('qrGenerator.emailBodyPlaceholder')}
                 class={`${inputClass} resize-y`}
               ></textarea>
             </div>
           </div>
         {:else}
           <div>
-            <label for="qr-phone" class={labelClass}>Telefone</label>
+            <label for="qr-phone" class={labelClass}>{t('qrGenerator.phoneLabel')}</label>
             <input
               id="qr-phone"
               bind:value={phone}
               type="tel"
-              placeholder="+55 (11) 99999-9999"
+              placeholder={t('qrGenerator.phonePlaceholder')}
               class={inputClass}
               autocomplete="off"
             />
             <p class="mt-1.5 text-[0.7rem] text-muted">
-              Ao escanear, o aparelho abre o discador com o número preenchido.
+              {t('qrGenerator.phoneHint')}
             </p>
           </div>
         {/if}
@@ -752,10 +746,9 @@
 
       <!-- Personalização -->
       <div class="mt-6 border-t border-line pt-5">
-        <p class="text-sm font-semibold text-ink">Personalização</p>
+        <p class="text-sm font-semibold text-ink">{t('qrGenerator.customizeTitle')}</p>
         <p class="mt-1 text-xs leading-relaxed text-muted">
-          Escolha um template pronto, coloque um logo no centro ou envie uma moldura
-          para aparecer ao lado do QR Code.
+          {t('qrGenerator.customizeDesc')}
         </p>
 
         <div class="mt-3 flex flex-wrap gap-1.5">
@@ -785,14 +778,14 @@
                   ></span>
                 {/if}
               </span>
-              {template.name}
+              {template.id === 'default' ? t('qrGenerator.templateDefault') : template.name}
             </button>
           {/each}
         </div>
 
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="qr-logo" class={labelClass}>Logo no centro</label>
+            <label for="qr-logo" class={labelClass}>{t('qrGenerator.logoLabel')}</label>
             <select
               id="qr-logo"
               value={logo}
@@ -800,18 +793,18 @@
                 setLogo((event.currentTarget as HTMLSelectElement).value as LogoId)}
               class={inputClass}
             >
-              <option value="none">Sem logo</option>
+              <option value="none">{t('qrGenerator.logoNone')}</option>
               {#each brandLogos as brand (brand.id)}
                 <option value={brand.id}>{brand.label}</option>
               {/each}
             </select>
             <p class="mt-1.5 text-[0.7rem] text-muted">
-              Com logo, ativamos automaticamente a correção de erro máxima (H).
+              {t('qrGenerator.logoHint')}
             </p>
           </div>
 
           <div>
-            <span class={labelClass}>Moldura / imagem ao lado</span>
+            <span class={labelClass}>{t('qrGenerator.frameLabel')}</span>
             <input
               bind:this={frameInput}
               type="file"
@@ -823,7 +816,7 @@
               <div class="flex items-center gap-2 rounded-xl border border-line bg-canvas/60 px-3 py-2">
                 <img
                   src={frameUrl}
-                  alt="Prévia da moldura enviada"
+                  alt={t('qrGenerator.framePreviewAlt')}
                   class="size-9 rounded-lg border border-line object-cover"
                 />
                 <span class="min-w-0 flex-1 truncate text-xs text-ink">{frameName}</span>
@@ -831,7 +824,7 @@
                   type="button"
                   onclick={removeFrame}
                   class="flex size-7 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink"
-                  aria-label="Remover moldura"
+                  aria-label={t('qrGenerator.removeFrame')}
                 >
                   <Icon name="x" size={13} />
                 </button>
@@ -843,14 +836,14 @@
                 class="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-canvas/60 px-3 py-2.5 text-xs font-medium text-muted transition hover:border-indigo-400/50 hover:text-ink"
               >
                 <Icon name="upload" size={14} />
-                Enviar imagem
+                {t('qrGenerator.uploadImage')}
               </button>
             {/if}
             {#if frameError}
               <p class="mt-1.5 text-[0.7rem] text-rose-500 dark:text-rose-400">{frameError}</p>
             {/if}
             <p class="mt-1.5 text-[0.7rem] leading-relaxed text-muted">
-              A imagem aparece ao lado direito do QR Code na prévia e no PNG.
+              {t('qrGenerator.frameHint')}
             </p>
           </div>
         </div>
@@ -858,16 +851,16 @@
 
       <div class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label for="qr-level" class={labelClass}>Correção de erro</label>
+          <label for="qr-level" class={labelClass}>{t('qrGenerator.errorLevelLabel')}</label>
           <select id="qr-level" bind:value={errorLevel} class={inputClass}>
-            <option value="L">Baixa (L)</option>
-            <option value="M">Média (M)</option>
-            <option value="Q">Alta (Q)</option>
-            <option value="H">Máxima (H)</option>
+            <option value="L">{t('qrGenerator.errorLevelLow')}</option>
+            <option value="M">{t('qrGenerator.errorLevelMedium')}</option>
+            <option value="Q">{t('qrGenerator.errorLevelHigh')}</option>
+            <option value="H">{t('qrGenerator.errorLevelMax')}</option>
           </select>
         </div>
         <div>
-          <label for="qr-size" class={labelClass}>Tamanho (px)</label>
+          <label for="qr-size" class={labelClass}>{t('qrGenerator.sizeLabel')}</label>
           <select id="qr-size" bind:value={size} class={inputClass}>
             <option value={256}>256 × 256</option>
             <option value={320}>320 × 320</option>
@@ -875,7 +868,7 @@
           </select>
         </div>
         <div>
-          <label for="qr-fg" class={labelClass}>Cor do código</label>
+          <label for="qr-fg" class={labelClass}>{t('qrGenerator.foregroundLabel')}</label>
           <input
             id="qr-fg"
             type="color"
@@ -884,7 +877,7 @@
           />
         </div>
         <div>
-          <label for="qr-bg" class={labelClass}>Cor de fundo</label>
+          <label for="qr-bg" class={labelClass}>{t('qrGenerator.backgroundLabel')}</label>
           <input
             id="qr-bg"
             type="color"
@@ -907,7 +900,7 @@
             class={payload && generated
               ? 'block h-auto w-full max-w-full rounded-lg'
               : 'hidden'}
-            aria-label="QR Code gerado"
+            aria-label={t('qrGenerator.canvasAria')}
           ></canvas>
 
           {#if !payload}
@@ -919,9 +912,9 @@
               >
                 <Icon name="qr-code" size={26} />
               </span>
-              <p class="mt-3 text-sm font-medium text-ink">Preencha os dados</p>
+              <p class="mt-3 text-sm font-medium text-ink">{t('qrGenerator.emptyTitle')}</p>
               <p class="mt-1 text-xs leading-relaxed">
-                O QR Code aparece aqui conforme você digita.
+                {t('qrGenerator.emptyDesc')}
               </p>
             </div>
           {:else if renderError}
@@ -938,7 +931,7 @@
             </div>
           {:else if !generated}
             <div class="flex aspect-square w-full items-center justify-center">
-              <p class="text-xs text-muted">Gerando QR Code...</p>
+              <p class="text-xs text-muted">{t('qrGenerator.generating')}</p>
             </div>
           {/if}
         </div>
@@ -951,7 +944,7 @@
             class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3.5 py-2.5 text-xs font-semibold text-canvas transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Icon name="download" size={14} />
-            Baixar PNG
+            {t('qrGenerator.downloadPng')}
           </button>
           <button
             type="button"
@@ -961,17 +954,17 @@
           >
             <Icon name={copied ? 'check' : 'copy'} size={14} />
             {copied
-              ? 'Copiado!'
+              ? t('common.copied')
               : qrType === 'pix'
-                ? 'Copiar Pix copia e cola'
-                : 'Copiar conteúdo'}
+                ? t('qrGenerator.copyPix')
+                : t('common.copyContent')}
           </button>
         </div>
 
         {#if payload}
           <div class="mt-4">
             <p class="mb-1.5 text-[0.68rem] font-semibold uppercase tracking-wider text-muted">
-              {qrType === 'pix' ? 'Pix copia e cola' : 'Conteúdo codificado'}
+              {qrType === 'pix' ? t('qrGenerator.pixModeRaw') : t('qrGenerator.encodedContent')}
             </p>
             <pre
               class="max-h-28 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-surface p-3 font-mono text-[0.68rem] leading-relaxed text-muted">{payload}</pre>

@@ -1,14 +1,23 @@
 # ForDev
 
+[![CI](https://github.com/Oda2/fordev/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Oda2/fordev/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/Oda2/fordev/badge.svg?branch=main)](https://coveralls.io/github/Oda2/fordev?branch=main)
+[![Netlify](https://img.shields.io/badge/Netlify-fordev.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://fordev.netlify.app/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-oda2.github.io%2Ffordev-222?logo=githubpages&logoColor=white)](https://oda2.github.io/fordev/)
+
+**Live:** [Netlify](https://fordev.netlify.app/) · [GitHub Pages](https://oda2.github.io/fordev/) · **Source:** [GitHub](https://github.com/Oda2/fordev)
+
 A curated collection of developer tools and resources, organized by category
 and subcategory with fast search. The catalog is generated from the CSV files in
 `docs/`.
 
 ## ✨ Features
 
-- **Category catalog** — 458 tools across 9 categories and their subcategories
+- **Category catalog** — 458 tools across 10 categories and their subcategories
   (Gerador de Documentos, IA, Hospedagem, Banco de Dados e APIs, Produtividade,
-  Fontes, Jogos, Awesome and Websec), with per-category counts.
+  Fontes, Jogos, Linguagens, Awesome and Websec), with per-category counts.
+- **Internationalization** — interface available in Portuguese (pt-BR), English
+  and Spanish, with a language switcher in the header and persisted preference.
 - **Spotlight-style search** — `Ctrl/Cmd + K` (or `/`) opens a macOS Spotlight-like
   command palette with live search by name, description or category, ignoring
   accents and casing, with matched terms highlighted and keyboard navigation.
@@ -27,7 +36,8 @@ and subcategory with fast search. The catalog is generated from the CSV files in
 - **Modern UI with Tailwind CSS 4** — dark/light theme persisted in the browser,
   responsive layout, category-colored cards and smooth transitions.
 - **Friendly navigation** — sticky category sidebar on desktop, chip filters on
-  mobile and expandable catalog sections.
+  mobile and expandable catalog sections, plus a footer link to the project on
+  GitHub.
 
 ## 🧱 Stack
 
@@ -44,26 +54,39 @@ npm run dev       # development server
 npm run build     # production build (dist/)
 npm run preview   # preview the production build
 npm run check     # Svelte/TypeScript type checking
-npm run lint      # lint with oxlint
-npm run test      # unit tests with Vitest
+npm run lint          # lint with oxlint
+npm run test          # unit tests with Vitest
+npm run test:coverage # unit tests with V8 coverage (coverage/lcov.info)
 ```
 
-## ⚙️ CI/CD and GitHub Pages
+## 🚀 Deploy
+
+- **Netlify:** [https://fordev.netlify.app/](https://fordev.netlify.app/)
+  (configured by `netlify.toml`, build command `npm run build`, publish `dist/`).
+- **GitHub Pages:** [https://oda2.github.io/fordev/](https://oda2.github.io/fordev/)
+  (deployed by the workflow described below).
+- **Source code:** [https://github.com/Oda2/fordev](https://github.com/Oda2/fordev)
+
+## ⚙️ CI/CD, coverage and GitHub Pages
 
 The workflow at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on
 `push`/`pull_request` to `main` and can also be triggered manually
 (`workflow_dispatch`):
 
 1. **CI** — installs dependencies with `npm ci`, then runs `lint`, `check`,
-   `test` and `build`.
-2. **Deploy** — after CI passes on `main` (or on a manual run), builds with
+   `test:coverage` and `build`.
+2. **Coverage** — uploads `coverage/lcov.info` to
+   [Coveralls](https://coveralls.io/github/Oda2/fordev) using
+   `coverallsapp/github-action`.
+3. **Deploy** — after CI passes on `main` (or on a manual run), builds with
    `BASE_PATH` provided by `actions/configure-pages`, uploads the artifact and
    publishes it to GitHub Pages.
 
 To enable deployment, go to **Settings → Pages** in the repository and select
 **Source: GitHub Actions**. The workflow handles the rest and publishes to
-`https://<user>.github.io/fordev/` (the base path is adjusted automatically to
-the repository name).
+`https://oda2.github.io/fordev/` (the base path is adjusted automatically to
+the repository name). For Coveralls, sign in with GitHub and enable the
+`Oda2/fordev` repository at [coveralls.io](https://coveralls.io/).
 
 ## 🗂️ Data
 
@@ -103,6 +126,8 @@ src/
     data/tools.ts           generated catalog
     categories.ts           categories, icons, colors and counts
     needs.ts                goals for the need-based guide
+    i18n.svelte.ts          reactive locale state and translation helpers
+    icons.ts                inline SVG icon paths
     search.ts               normalization, relevance scoring and highlighting
     tools.ts                internal tools metadata
     base64.ts               UTF-8 safe Base64 encode/decode helpers
@@ -121,5 +146,6 @@ src/
     Highlight.svelte        highlights search terms
     ToolCard.svelte         tool card
     *.test.ts               Vitest unit tests
+src/translations/           pt-BR, en and es translation dictionaries
 index.html                  app entry point and initial theme
 ```
