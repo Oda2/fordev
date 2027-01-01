@@ -10,6 +10,7 @@ export default defineConfig({
       reportsDirectory: 'coverage',
       include: ['src/**/*.ts'],
       exclude: ['src/**/*.test.ts', 'src/lib/data/**', 'src/lib/i18n.svelte.ts'],
+      thresholds: { statements: 95, lines: 95, functions: 95, branches: 90 },
     },
   },
 })

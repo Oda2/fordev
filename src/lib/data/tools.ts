@@ -581,24 +581,6 @@ export const tools: Tool[] = [
     "description": "Tencent; 8.3B; 14GB VRAM; T2V/I2V"
   },
   {
-    "id": "ia-kandinsky-6-0-video-lite-pro",
-    "category": "IA",
-    "subcategory": "Vídeo",
-    "type": "Geração (Open-Source)",
-    "name": "Kandinsky 6.0 Video Lite/Pro",
-    "url": "https://github.com/ai-forever/Kandinsky-6.0",
-    "description": "3B/29B; 5s com áudio 44kHz; licença MIT"
-  },
-  {
-    "id": "ia-kandinsky-5-0-video-lite-pro",
-    "category": "IA",
-    "subcategory": "Vídeo",
-    "type": "Geração (Open-Source)",
-    "name": "Kandinsky 5.0 Video Lite/Pro",
-    "url": "https://github.com/ai-forever/Kandinsky-5.0",
-    "description": "2B/19B; vídeo de 10s; código aberto"
-  },
-  {
     "id": "ia-hidream-o1-video",
     "category": "IA",
     "subcategory": "Vídeo",
@@ -775,7 +757,7 @@ export const tools: Tool[] = [
     "subcategory": "Áudio / Música / Voz",
     "type": "Geração (Open-Source)",
     "name": "ACE-Step XL",
-    "url": "https://github.com/ace-step/ACE-Step",
+    "url": "https://github.com/ACE-Music/ACE-Step",
     "description": "Modelo open-source (Apache-2.0) para músicas completas com vocais; até 2+ min"
   },
   {
@@ -1477,7 +1459,7 @@ export const tools: Tool[] = [
     "subcategory": "Clientes de Banco de Dados",
     "type": "CLI",
     "name": "sqlite-tui",
-    "url": "https://github.com/mathaou/sqlite-tui",
+    "url": "https://github.com/mathaou/termdbms",
     "description": "TUI em Go para visualizar bancos SQLite"
   },
   {
@@ -1576,7 +1558,7 @@ export const tools: Tool[] = [
     "subcategory": "Clientes de API",
     "type": "Cliente",
     "name": "HTTPie",
-    "url": "https://github.com/httpie/httpie",
+    "url": "https://github.com/httpie/cli",
     "description": "Cliente HTTP CLI intuitivo para montar requisições e inspecionar respostas; 38k stars"
   },
   {
@@ -1792,7 +1774,7 @@ export const tools: Tool[] = [
     "subcategory": "ORM / Migração",
     "type": "Migração",
     "name": "sqldef",
-    "url": "https://github.com/k0kubun/sqldef",
+    "url": "https://github.com/sqldef/sqldef",
     "description": "Gerenciamento idempotente de schema para MySQL PostgreSQL e outros"
   },
   {
@@ -1864,7 +1846,7 @@ export const tools: Tool[] = [
     "subcategory": "Documentação de API",
     "type": "Doc",
     "name": "OpenAPI Explorer",
-    "url": "https://github.com/Rhosys/openapi-explorer",
+    "url": "https://github.com/Authress-Engineering/openapi-explorer",
     "description": "Cria interfaces interativas a partir de specs OpenAPI simplificando exploração e teste; 350 stars"
   },
   {
@@ -2710,7 +2692,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Noto Fonts",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Fonte internacionalizada para todos os idiomas com suporte rico a CJK e emoji"
   },
   {
@@ -2719,7 +2701,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Roboto",
-    "url": "https://github.com/google/roboto",
+    "url": "https://github.com/googlefonts/roboto-2",
     "description": "Fonte padrão do Android e ChromeOS; recomendada para Material Design"
   },
   {
@@ -2737,7 +2719,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Source Sans Pro",
-    "url": "https://github.com/adobe-fonts/source-sans-pro",
+    "url": "https://github.com/adobe-fonts/source-sans",
     "description": "Fonte open-source da Adobe para interfaces de usuário"
   },
   {
@@ -2746,7 +2728,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Source Serif Pro",
-    "url": "https://github.com/adobe-fonts/source-serif-pro",
+    "url": "https://github.com/adobe-fonts/source-serif",
     "description": "Fonte serifada open-source da Adobe"
   },
   {
@@ -2773,7 +2755,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Amstelvar",
-    "url": "https://github.com/TypeNetwork/Amstelvar",
+    "url": "https://github.com/googlefonts/amstelvar-beta",
     "description": "Fonte variável paramétrica"
   },
   {
@@ -2845,7 +2827,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Open-Source",
     "type": "Repositório",
     "name": "Gentium",
-    "url": "https://github.com/SILInternational/gentium",
+    "url": "https://github.com/silnrsi/font-gentium",
     "description": "Primeira fonte OFL; scripts latino cirílico e grego"
   },
   {
@@ -2926,7 +2908,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "CJK",
     "name": "Noto Fonts",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte rico a CJK (chinês japonês coreano) e emoji"
   },
   {
@@ -2953,7 +2935,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Árabe",
     "name": "Harmattan",
-    "url": "https://github.com/agoragames/harmattan",
+    "url": "https://github.com/silnrsi/font-harmattan",
     "description": "Família warsh projetada para línguas que usam escrita árabe na África Ocidental"
   },
   {
@@ -2989,7 +2971,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Myanmar",
     "name": "Padauk",
-    "url": "https://github.com/googlefonts/padauk",
+    "url": "https://github.com/silnrsi/font-padauk",
     "description": "Família multi-peso que suporta diversas línguas que usam escrita Myanmar"
   },
   {
@@ -2998,7 +2980,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Fonts",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Coleção harmonizada com fontes para quase todos os sistemas de escrita do mundo"
   },
   {
@@ -3007,7 +2989,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Gentium",
-    "url": "https://github.com/SILInternational/gentium",
+    "url": "https://github.com/silnrsi/font-gentium",
     "description": "Projetada para grupos étnicos diversos que usam scripts latino cirílico e grego"
   },
   {
@@ -3034,7 +3016,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans CJK",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte CJK completo"
   },
   {
@@ -3043,7 +3025,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Arabic",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte árabe"
   },
   {
@@ -3052,7 +3034,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Hebrew",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte hebraico"
   },
   {
@@ -3061,7 +3043,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Devanagari",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte devanagari"
   },
   {
@@ -3070,7 +3052,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Thai",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte tailandês"
   },
   {
@@ -3079,7 +3061,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Bengali",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte bengali"
   },
   {
@@ -3088,7 +3070,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Tamil",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte tâmil"
   },
   {
@@ -3097,7 +3079,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Telugu",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte telugu"
   },
   {
@@ -3106,7 +3088,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Malayalam",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte malayalam"
   },
   {
@@ -3115,7 +3097,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Kannada",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte kannada"
   },
   {
@@ -3124,7 +3106,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Gujarati",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte guzerate"
   },
   {
@@ -3133,7 +3115,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Gurmukhi",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte gurmukhi"
   },
   {
@@ -3142,7 +3124,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Oriya",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte oriá"
   },
   {
@@ -3151,7 +3133,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Sinhala",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte cingalês"
   },
   {
@@ -3160,7 +3142,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Ethiopic",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte etíope"
   },
   {
@@ -3169,7 +3151,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Armenian",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte armênio"
   },
   {
@@ -3178,7 +3160,7 @@ export const tools: Tool[] = [
     "subcategory": "Fontes Não-Latinas",
     "type": "Multilíngue",
     "name": "Noto Sans Georgian",
-    "url": "https://github.com/googlei18n/noto-fonts",
+    "url": "https://github.com/notofonts/noto-fonts",
     "description": "Suporte georgiano"
   },
   {
@@ -3646,7 +3628,7 @@ export const tools: Tool[] = [
     "subcategory": "Python",
     "type": "Lista",
     "name": "awesome-typing",
-    "url": "https://github.com/typeshed-internal/awesome-typing",
+    "url": "https://github.com/typeddjango/awesome-python-typing",
     "description": "Lista de tipos stubs e ferramentas Python; 2.0k estrelas"
   },
   {
@@ -3673,7 +3655,7 @@ export const tools: Tool[] = [
     "subcategory": "C / C++",
     "type": "Lista",
     "name": "awesome-c",
-    "url": "https://github.com/kozross/awesome-c",
+    "url": "https://github.com/oz123/awesome-c",
     "description": "Lista de recursos da linguagem C"
   },
   {
@@ -3682,7 +3664,7 @@ export const tools: Tool[] = [
     "subcategory": "Rust",
     "type": "Lista",
     "name": "awesome-rust",
-    "url": "https://github.com/kud1ing/awesome-rust",
+    "url": "https://github.com/rust-unofficial/awesome-rust",
     "description": "Lista curada de código e recursos Rust; 61.3k estrelas"
   },
   {
@@ -3817,7 +3799,7 @@ export const tools: Tool[] = [
     "subcategory": "D",
     "type": "Lista",
     "name": "awesome-d",
-    "url": "https://github.com/zhaopuming/awesome-d",
+    "url": "https://github.com/dlang-community/awesome-d",
     "description": "Lista de documentos frameworks e bibliotecas D"
   },
   {
@@ -3862,7 +3844,7 @@ export const tools: Tool[] = [
     "subcategory": "OCaml",
     "type": "Lista",
     "name": "awesome-ocaml",
-    "url": "https://github.com/rizo/awesome-ocaml",
+    "url": "https://github.com/ocaml-community/awesome-ocaml",
     "description": "Lista de recursos OCaml"
   },
   {
@@ -3907,7 +3889,7 @@ export const tools: Tool[] = [
     "subcategory": "MicroPython",
     "type": "Lista",
     "name": "awesome-micropython",
-    "url": "https://github.com/micropython/awesome-micropython",
+    "url": "https://github.com/mcauser/awesome-micropython",
     "description": "Lista de bibliotecas e recursos MicroPython; 1.8k estrelas"
   },
   {
@@ -3916,7 +3898,7 @@ export const tools: Tool[] = [
     "subcategory": "CircuitPython",
     "type": "Lista",
     "name": "awesome-circuitpython",
-    "url": "https://github.com/CircuitPython/awesome-circuitpython",
+    "url": "https://github.com/adafruit/awesome-circuitpython",
     "description": "Lista de guias e bibliotecas CircuitPython; 752 estrelas"
   },
   {
@@ -3925,7 +3907,7 @@ export const tools: Tool[] = [
     "subcategory": "VBA",
     "type": "Lista",
     "name": "awesome-vba",
-    "url": "https://github.com/uhub/awesome-vba",
+    "url": "https://github.com/sancarn/awesome-vba",
     "description": "Lista de frameworks e bibliotecas VBA/VB6; 651 estrelas"
   },
   {
@@ -4096,7 +4078,7 @@ export const tools: Tool[] = [
     "subcategory": "Análise de Dependências (SCA)",
     "type": "Plataforma",
     "name": "GitHub Dependabot",
-    "url": "https://github.com/features/security",
+    "url": "https://github.com/security/advanced-security",
     "description": "SCA nativo do GitHub; alertas de vulnerabilidade em dependências; pull requests automáticos de segurança; atualizações de versão agendadas; integração com CI/CD"
   },
   {

@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "data:generate": "node scripts/generate-tools.mjs"
+    "data:generate": "node scripts/generate-tools.mjs",
+    "links:check": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "@sveltejs/ts-content-mapper": "^0.2.2",

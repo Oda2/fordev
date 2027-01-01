@@ -35,8 +35,6 @@ IA,Vídeo,Geração (Comercial),Pika,https://pika.art,Geração de vídeos curto
 IA,Vídeo,Geração (Comercial),OmniHuman (ByteDance),https://www.bytedance.com,Geração de avatares e lipsync multi-personagem
 IA,Vídeo,Geração (Comercial),Fabric 1.0,https://fal.ai,Image-to-video com lipsync realista
 IA,Vídeo,Geração (Open-Source),HunyuanVideo-1.5,https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5,Tencent; 8.3B; 14GB VRAM; T2V/I2V
-IA,Vídeo,Geração (Open-Source),Kandinsky 6.0 Video Lite/Pro,https://github.com/ai-forever/Kandinsky-6.0,3B/29B; 5s com áudio 44kHz; licença MIT
-IA,Vídeo,Geração (Open-Source),Kandinsky 5.0 Video Lite/Pro,https://github.com/ai-forever/Kandinsky-5.0,2B/19B; vídeo de 10s; código aberto
 IA,Vídeo,Geração (Open-Source),HiDream-O1-Video,https://hidream.ai,5-20s 1080p; VBench Total 89.74 (1º lugar)
 IA,Vídeo,Geração (Open-Source),OmniWeaving,https://omniweaving.github.io,Modelo unificado open-source; composição multimodal
 IA,Vídeo,Edição,Phedra X,https://chromewebstore.google.com/detail/phedra-x,Extensão Chrome; edição de vídeo/imagem por linguagem natural; 70k usuários
@@ -56,7 +54,7 @@ IA,Áudio / Música / Voz,Geração (Comercial),Udio v4,https://www.udio.com,Ger
 IA,Áudio / Música / Voz,Geração (Comercial),Google Lyria 4,https://deepmind.google/models/lyria/,Geração de música do Google; até 5 min em 48 kHz com edição por seção e tradução de letras
 IA,Áudio / Música / Voz,Geração (Open-Source),MusicGen (Meta),https://github.com/facebookresearch/audiocraft,Geração de música open-source (MIT); até 30s
 IA,Áudio / Música / Voz,Geração (Open-Source),Stable Audio Open,https://stability.ai,Geração de áudio open-source para loops e sound design
-IA,Áudio / Música / Voz,Geração (Open-Source),ACE-Step XL,https://github.com/ace-step/ACE-Step,Modelo open-source (Apache-2.0) para músicas completas com vocais; até 2+ min
+IA,Áudio / Música / Voz,Geração (Open-Source),ACE-Step XL,https://github.com/ACE-Music/ACE-Step,Modelo open-source (Apache-2.0) para músicas completas com vocais; até 2+ min
 IA,Áudio / Música / Voz,Geração (Open-Source),YuE,https://github.com/multimodal-art-projection/YuE,Modelo open-source (Apache-2.0) para música com vocais multilíngues
 IA,Texto / Tradução,Geração (Comercial),ChatGPT (GPT-6.3 Astra),https://chatgpt.com,Modelo da OpenAI; 1º em instruction following (89,6) e creative writing
 IA,Texto / Tradução,Geração (Comercial),Claude (Fable 5.2),https://claude.ai,Modelo da Anthropic; 1º em tradução multilíngue (87,7)

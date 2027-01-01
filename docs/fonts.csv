@@ -52,14 +52,14 @@ Fontes,Fontes para Desenvolvedores,Monospace com ligaturas,Monaspace,https://git
 Fontes,Fontes para Desenvolvedores,Monospace com ligaturas,Martian Mono,https://github.com/evilmartians/mono,Fonte monoespaçada open-source da Evil Martians
 Fontes,Fontes para Desenvolvedores,Monospace com ligaturas,Geist Mono,https://vercel.com/font,Fonte monoespaçada da Vercel para código e sites de desenvolvedor
 Fontes,Fontes Open-Source,Repositório,Google Fonts Repository,https://github.com/google/fonts,Repositório oficial com arquivos mestre de todas as fontes open-source distribuídas via fonts.google.com sob SIL OFL
-Fontes,Fontes Open-Source,Repositório,Noto Fonts,https://github.com/googlei18n/noto-fonts,Fonte internacionalizada para todos os idiomas com suporte rico a CJK e emoji
-Fontes,Fontes Open-Source,Repositório,Roboto,https://github.com/google/roboto,Fonte padrão do Android e ChromeOS; recomendada para Material Design
+Fontes,Fontes Open-Source,Repositório,Noto Fonts,https://github.com/notofonts/noto-fonts,Fonte internacionalizada para todos os idiomas com suporte rico a CJK e emoji
+Fontes,Fontes Open-Source,Repositório,Roboto,https://github.com/googlefonts/roboto-2,Fonte padrão do Android e ChromeOS; recomendada para Material Design
 Fontes,Fontes Open-Source,Repositório,Source Han Sans,https://github.com/adobe-fonts/source-han-sans,Família pan-CJK open-source cobrindo chinês simplificado tradicional japonês e coreano
-Fontes,Fontes Open-Source,Repositório,Source Sans Pro,https://github.com/adobe-fonts/source-sans-pro,Fonte open-source da Adobe para interfaces de usuário
-Fontes,Fontes Open-Source,Repositório,Source Serif Pro,https://github.com/adobe-fonts/source-serif-pro,Fonte serifada open-source da Adobe
+Fontes,Fontes Open-Source,Repositório,Source Sans Pro,https://github.com/adobe-fonts/source-sans,Fonte open-source da Adobe para interfaces de usuário
+Fontes,Fontes Open-Source,Repositório,Source Serif Pro,https://github.com/adobe-fonts/source-serif,Fonte serifada open-source da Adobe
 Fontes,Fontes Open-Source,Repositório,Source Han Serif,https://github.com/adobe-fonts/source-han-serif,Família serifada pan-CJK open-source
 Fontes,Fontes Open-Source,Repositório,Adobe Fonts (GitHub),https://github.com/adobe-fonts,Organização Adobe no GitHub com todas as fontes open-source
-Fontes,Fontes Open-Source,Repositório,Amstelvar,https://github.com/TypeNetwork/Amstelvar,Fonte variável paramétrica
+Fontes,Fontes Open-Source,Repositório,Amstelvar,https://github.com/googlefonts/amstelvar-beta,Fonte variável paramétrica
 Fontes,Fontes Open-Source,Repositório,Barlow,https://github.com/jpt/barlow,Superfamília de fontes grotesk variáveis
 Fontes,Fontes Open-Source,Repositório,Geist,https://vercel.com/font,Família Sans Serif Mono e Pixel do Geist Design System da Vercel
 Fontes,Fontes Open-Source,Repositório,Libre Franklin,https://github.com/impallari/Libre-Franklin,Interpretação e expansão do clássico de Morris Fuller Benton de 1912
@@ -67,7 +67,7 @@ Fontes,Fontes Open-Source,Repositório,Open Baskerville,https://github.com/klepa
 Fontes,Fontes Open-Source,Repositório,Urbanist,https://github.com/coreyhu/Urbanist,Fonte sans-serif geométrica variável
 Fontes,Fontes Open-Source,Repositório,WorkSans,https://github.com/weiweihuanghuang/Work-Sans,Fonte sans-serif open-source
 Fontes,Fontes Open-Source,Repositório,xkcd-font,https://github.com/ipython/xkcd-font,Fontes derivadas da caligrafia do autor do xkcd Randall Munroe (CC BY-NC 3.0)
-Fontes,Fontes Open-Source,Repositório,Gentium,https://github.com/SILInternational/gentium,Primeira fonte OFL; scripts latino cirílico e grego
+Fontes,Fontes Open-Source,Repositório,Gentium,https://github.com/silnrsi/font-gentium,Primeira fonte OFL; scripts latino cirílico e grego
 Fontes,Fontes Open-Source,Repositório,Literata,https://github.com/googlefonts/literata,Família de fontes variáveis para texto digital; originalmente criada para Google Play Books
 Fontes,Fontes Open-Source,Repositório,IBM Plex,https://github.com/IBM/plex,Superfamília rica com quatro subfamílias oito pesos e suporte a sete scripts
 Fontes,Fontes Open-Source,Repositório,Cascadia Code (OFL),https://github.com/microsoft/cascadia-code,Fonte monoespaçada padrão do Windows Terminal e VS Code
@@ -76,32 +76,32 @@ Fontes,Fontes Open-Source,Repositório,BC Sans,https://github.com/bcgov/bc-sans,
 Fontes,Fontes Open-Source,Ferramenta,Fontmake,https://github.com/googlefonts/fontmake,Cadeia de ferramentas de compilação do Google Fonts que compila fontes (UFO Glyphs) em TTF e OTF
 Fontes,Fontes Open-Source,Ferramenta,gftools,https://github.com/googlefonts/gftools,Utilitários de linha de comando e ferramentas de QA para manipular e testar fontes do ecossistema Google Fonts
 Fontes,Fontes Open-Source,Ferramenta,500k Font Browser,https://mohammadgolamrabbii.github.io/typography/font_browser.html,Catálogo pesquisável em tempo real de 500.337 fontes com espécimes editáveis e download direto de TTF
-Fontes,Fontes Não-Latinas,CJK,Noto Fonts,https://github.com/googlei18n/noto-fonts,Suporte rico a CJK (chinês japonês coreano) e emoji
+Fontes,Fontes Não-Latinas,CJK,Noto Fonts,https://github.com/notofonts/noto-fonts,Suporte rico a CJK (chinês japonês coreano) e emoji
 Fontes,Fontes Não-Latinas,CJK,Source Han Sans,https://github.com/adobe-fonts/source-han-sans,Família pan-CJK cobrindo chinês simplificado tradicional japonês e coreano
 Fontes,Fontes Não-Latinas,CJK,Source Han Serif,https://github.com/adobe-fonts/source-han-serif,Família serifada pan-CJK
-Fontes,Fontes Não-Latinas,Árabe,Harmattan,https://github.com/agoragames/harmattan,Família warsh projetada para línguas que usam escrita árabe na África Ocidental
+Fontes,Fontes Não-Latinas,Árabe,Harmattan,https://github.com/silnrsi/font-harmattan,Família warsh projetada para línguas que usam escrita árabe na África Ocidental
 Fontes,Fontes Não-Latinas,Árabe,Amiri,https://github.com/aliftype/amiri,Fonte árabe
 Fontes,Fontes Não-Latinas,Hebraico,David Libre,https://github.com/meirsadan/david-libre,Versão open-source da fonte hebraica David
 Fontes,Fontes Não-Latinas,Indiano,Indigo,https://github.com/googlefonts/indigo,Designs de alta qualidade para oito sistemas de escrita indianos
-Fontes,Fontes Não-Latinas,Myanmar,Padauk,https://github.com/googlefonts/padauk,Família multi-peso que suporta diversas línguas que usam escrita Myanmar
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Fonts,https://github.com/googlei18n/noto-fonts,Coleção harmonizada com fontes para quase todos os sistemas de escrita do mundo
-Fontes,Fontes Não-Latinas,Multilíngue,Gentium,https://github.com/SILInternational/gentium,Projetada para grupos étnicos diversos que usam scripts latino cirílico e grego
+Fontes,Fontes Não-Latinas,Myanmar,Padauk,https://github.com/silnrsi/font-padauk,Família multi-peso que suporta diversas línguas que usam escrita Myanmar
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Fonts,https://github.com/notofonts/noto-fonts,Coleção harmonizada com fontes para quase todos os sistemas de escrita do mundo
+Fontes,Fontes Não-Latinas,Multilíngue,Gentium,https://github.com/silnrsi/font-gentium,Projetada para grupos étnicos diversos que usam scripts latino cirílico e grego
 Fontes,Fontes Não-Latinas,Multilíngue,BC Sans,https://github.com/bcgov/bc-sans,Cobertura para caracteres especiais e silábicos de línguas indígenas da Colúmbia Britânica
 Fontes,Fontes Não-Latinas,Multilíngue,STIX,https://github.com/stipub/stixfonts,Fontes para comunidade matemática científica e técnica
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans CJK,https://github.com/googlei18n/noto-fonts,Suporte CJK completo
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Arabic,https://github.com/googlei18n/noto-fonts,Suporte árabe
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Hebrew,https://github.com/googlei18n/noto-fonts,Suporte hebraico
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Devanagari,https://github.com/googlei18n/noto-fonts,Suporte devanagari
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Thai,https://github.com/googlei18n/noto-fonts,Suporte tailandês
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Bengali,https://github.com/googlei18n/noto-fonts,Suporte bengali
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Tamil,https://github.com/googlei18n/noto-fonts,Suporte tâmil
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Telugu,https://github.com/googlei18n/noto-fonts,Suporte telugu
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Malayalam,https://github.com/googlei18n/noto-fonts,Suporte malayalam
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Kannada,https://github.com/googlei18n/noto-fonts,Suporte kannada
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Gujarati,https://github.com/googlei18n/noto-fonts,Suporte guzerate
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Gurmukhi,https://github.com/googlei18n/noto-fonts,Suporte gurmukhi
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Oriya,https://github.com/googlei18n/noto-fonts,Suporte oriá
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Sinhala,https://github.com/googlei18n/noto-fonts,Suporte cingalês
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Ethiopic,https://github.com/googlei18n/noto-fonts,Suporte etíope
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Armenian,https://github.com/googlei18n/noto-fonts,Suporte armênio
-Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Georgian,https://github.com/googlei18n/noto-fonts,Suporte georgiano
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans CJK,https://github.com/notofonts/noto-fonts,Suporte CJK completo
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Arabic,https://github.com/notofonts/noto-fonts,Suporte árabe
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Hebrew,https://github.com/notofonts/noto-fonts,Suporte hebraico
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Devanagari,https://github.com/notofonts/noto-fonts,Suporte devanagari
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Thai,https://github.com/notofonts/noto-fonts,Suporte tailandês
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Bengali,https://github.com/notofonts/noto-fonts,Suporte bengali
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Tamil,https://github.com/notofonts/noto-fonts,Suporte tâmil
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Telugu,https://github.com/notofonts/noto-fonts,Suporte telugu
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Malayalam,https://github.com/notofonts/noto-fonts,Suporte malayalam
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Kannada,https://github.com/notofonts/noto-fonts,Suporte kannada
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Gujarati,https://github.com/notofonts/noto-fonts,Suporte guzerate
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Gurmukhi,https://github.com/notofonts/noto-fonts,Suporte gurmukhi
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Oriya,https://github.com/notofonts/noto-fonts,Suporte oriá
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Sinhala,https://github.com/notofonts/noto-fonts,Suporte cingalês
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Ethiopic,https://github.com/notofonts/noto-fonts,Suporte etíope
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Armenian,https://github.com/notofonts/noto-fonts,Suporte armênio
+Fontes,Fontes Não-Latinas,Multilíngue,Noto Sans Georgian,https://github.com/notofonts/noto-fonts,Suporte georgiano
