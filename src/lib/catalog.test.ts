@@ -11,8 +11,8 @@ import {
 } from './categories'
 
 describe('tool catalog', () => {
-  it('loads all 458 tools across 10 categories', () => {
-    expect(TOTAL_TOOLS).toBe(458)
+  it('loads all 456 tools across 10 categories', () => {
+    expect(TOTAL_TOOLS).toBe(456)
     expect(TOTAL_CATEGORIES).toBe(10)
     expect(tools).toHaveLength(TOTAL_TOOLS)
     expect(categories.map((category) => category.name)).toEqual([...categoryOrder])

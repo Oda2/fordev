@@ -13,7 +13,7 @@ Banco de Dados e APIs,Clientes de Banco de Dados,GUI,DataStation,https://github.
 Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Clidey WhoDB,https://github.com/clidey/whodb,Explorador leve com UX next-gen para SQL NoSQL caches e filas 
 Banco de Dados e APIs,Clientes de Banco de Dados,GUI,Valentina Studio,https://www.valentina-db.com/en/valentina-studio-overview,Admin e query para Valentina DB MySQL MariaDB PostgreSQL SQLite (free) 
 Banco de Dados e APIs,Clientes de Banco de Dados,CLI,sqlite-utils,https://github.com/simonw/sqlite-utils,Ferramentas CLI para manipular arquivos SQLite: inserir dados queries índices full-text search 
-Banco de Dados e APIs,Clientes de Banco de Dados,CLI,sqlite-tui,https://github.com/mathaou/sqlite-tui,TUI em Go para visualizar bancos SQLite 
+Banco de Dados e APIs,Clientes de Banco de Dados,CLI,sqlite-tui,https://github.com/mathaou/termdbms,TUI em Go para visualizar bancos SQLite 
 Banco de Dados e APIs,Clientes de Banco de Dados,CLI,usql,https://github.com/xo/usql,Interface CLI universal para PostgreSQL MySQL Oracle SQLite3 SQL Server 
 Banco de Dados e APIs,Clientes de Banco de Dados,CLI,SQLcl,https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/,CLI free da Oracle para Oracle Database 
 Banco de Dados e APIs,Clientes de Banco de Dados,CLI,ipython-sql,https://github.com/catherinedevlin/ipython-sql,Conecta a bancos para executar SQL dentro do IPython ou Jupyter Notebook 
@@ -24,13 +24,13 @@ Banco de Dados e APIs,Clientes de Banco de Dados,Web,phpLiteAdmin,https://www.ph
 Banco de Dados e APIs,ORM / Migração,ORM,Prisma,https://www.prisma.io,ORM type-safe para TypeScript e Node.js (já listado em Hospedagem; mantido aqui como referência de ORM)
 Banco de Dados e APIs,ORM / Migração,Migração,SchemaHero,https://github.com/schemahero/schemahero,Operador Kubernetes para gerenciamento declarativo de schema (gitops para bancos) 
 Banco de Dados e APIs,ORM / Migração,Migração,Sqitch,https://github.com/sqitchers/sqitch,Gerenciamento de mudanças nativo de banco para desenvolvimento e deploy confiável 
-Banco de Dados e APIs,ORM / Migração,Migração,sqldef,https://github.com/k0kubun/sqldef,Gerenciamento idempotente de schema para MySQL PostgreSQL e outros 
+Banco de Dados e APIs,ORM / Migração,Migração,sqldef,https://github.com/sqldef/sqldef,Gerenciamento idempotente de schema para MySQL PostgreSQL e outros 
 Banco de Dados e APIs,ORM / Migração,Migração,pg-osc,https://github.com/shayonj/pg-osc,CLI para mudanças de schema e backfills sem downtime no PostgreSQL 
 Banco de Dados e APIs,ORM / Migração,Migração,scheme2ddl,https://github.com/qwazer/scheme2ddl,Utilitário CLI para exportar schema Oracle para scripts DDL 
 Banco de Dados e APIs,Clientes de API,Cliente,Bruno,https://github.com/usebruno/bruno,Cliente de API offline-first e git-friendly; 45k stars 
 Banco de Dados e APIs,Clientes de API,Cliente,Hoppscotch,https://github.com/hoppscotch/hoppscotch,Cliente de API web leve com testes em tempo real; 79k stars 
 Banco de Dados e APIs,Clientes de API,Cliente,Postman,https://www.postman.com/product/api-client/,Cliente de API padrão da indústria com automação mock servers e documentação colaborativa 
-Banco de Dados e APIs,Clientes de API,Cliente,HTTPie,https://github.com/httpie/httpie,Cliente HTTP CLI intuitivo para montar requisições e inspecionar respostas; 38k stars 
+Banco de Dados e APIs,Clientes de API,Cliente,HTTPie,https://github.com/httpie/cli,Cliente HTTP CLI intuitivo para montar requisições e inspecionar respostas; 38k stars 
 Banco de Dados e APIs,Clientes de API,Cliente,curlie,https://github.com/rs/curlie,Frontend moderno para curl que combina simplicidade com performance; 3.6k stars 
 Banco de Dados e APIs,Clientes de API,Cliente,grpcurl,https://github.com/fullstorydev/grpcurl,CLI para interagir com servidores gRPC com server reflection e arquivos proto; 12k stars 
 Banco de Dados e APIs,Clientes de API,Cliente,posting,https://github.com/darrenburns/posting,Cliente de API moderno baseado em terminal; 12k stars 
@@ -56,7 +56,7 @@ Banco de Dados e APIs,Qualidade de Código,API Design,Zally,https://github.com/z
 Banco de Dados e APIs,Qualidade de Código,API Design,OpenAPI Style Validator,https://github.com/OpenAPITools/openapi-style-validator,Validador de estilo OpenAPI flexível e customizável 
 Banco de Dados e APIs,Documentação de API,Doc,Scalar,https://github.com/scalar/scalar,Renderiza referências de API modernas e interativas a partir de OpenAPI/Swagger com cliente integrado; 15k stars 
 Banco de Dados e APIs,Documentação de API,Doc,Fern,https://github.com/fern-api/fern,Gera SDKs e documentação interativa a partir de OpenAPI ou formato próprio; 3.6k stars 
-Banco de Dados e APIs,Documentação de API,Doc,OpenAPI Explorer,https://github.com/Rhosys/openapi-explorer,Cria interfaces interativas a partir de specs OpenAPI simplificando exploração e teste; 350 stars 
+Banco de Dados e APIs,Documentação de API,Doc,OpenAPI Explorer,https://github.com/Authress-Engineering/openapi-explorer,Cria interfaces interativas a partir de specs OpenAPI simplificando exploração e teste; 350 stars 
 Banco de Dados e APIs,Documentação de API,Doc,Zudoku,https://github.com/zuplo/zudoku,Framework customizável baseado em OpenAPI focado em documentação de qualidade; 549 stars 
 Banco de Dados e APIs,Documentação de API,Doc,Bump.sh,https://bump.sh/,Gera documentação hospedada e changelogs a partir de OpenAPI e AsyncAPI com detecção de breaking changes 
 Banco de Dados e APIs,Documentação de API,Doc,ReadMe,https://readme.com/,Hubs de desenvolvedor hospedados que transformam definições OpenAPI em documentação interativa com métricas de uso 
