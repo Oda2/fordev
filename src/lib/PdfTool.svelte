@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import Icon from './Icon.svelte'
   import { getPdfEngine } from './pdfEngine'
+  import { i18nState, t } from './i18n.svelte'
   import {
     buildPdfOutputName,
     describePdfError,
@@ -80,7 +81,7 @@
     if (!isPdfFile(next)) {
       file = null
       result = null
-      error = 'Envie um arquivo PDF (.pdf).'
+      error = t('pdf.errorInvalidFile')
       return
     }
 
@@ -130,7 +131,7 @@
   async function processPdf() {
     if (!file || processing) return
     if (!isUnlock && !password) {
-      error = 'Informe uma senha para proteger o PDF.'
+      error = t('pdf.errorPasswordRequired')
       return
     }
 
@@ -146,7 +147,7 @@
       engineStatus = 'ready'
     } catch (loadError: unknown) {
       engineStatus = 'error'
-      error = describePdfError(loadError, mode, Boolean(password))
+      error = describePdfError(loadError, mode, Boolean(password), t)
       processing = false
       return
     }
@@ -178,7 +179,7 @@
         warnings: response.warnings,
       }
     } catch (operationError: unknown) {
-      error = describePdfError(operationError, mode, Boolean(password))
+      error = describePdfError(operationError, mode, Boolean(password), t)
     } finally {
       processing = false
       progress = null
@@ -204,12 +205,10 @@
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <h3 class="text-lg font-bold tracking-tight text-ink">
-        PDF · {isUnlock ? 'Remover senha' : 'Adicionar senha'}
+        PDF · {t(isUnlock ? 'pdf.unlockTitle' : 'pdf.protectTitle')}
       </h3>
       <p class="mt-1 max-w-2xl text-sm text-muted">
-        {isUnlock
-          ? 'Informe a senha do PDF para gerar uma nova cópia sem proteção. O arquivo e a senha não saem do seu navegador.'
-          : 'Proteja o PDF com senha de abertura e permissões opcionais usando AES-256. O arquivo e a senha não saem do seu navegador.'}
+        {t(isUnlock ? 'pdf.unlockDesc' : 'pdf.protectDesc')}
       </p>
     </div>
 
@@ -219,14 +218,14 @@
       class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 py-2 text-xs font-semibold text-muted transition hover:border-indigo-400/40 hover:text-ink"
     >
       <Icon name="arrow-left-right" size={13} />
-      {isUnlock ? 'Ir para Adicionar senha' : 'Ir para Remover senha'}
+      {t(isUnlock ? 'pdf.switchToProtect' : 'pdf.switchToUnlock')}
     </button>
   </div>
 
   <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
     <div class="min-w-0 space-y-4">
       <div>
-        <p class="mb-1.5 text-xs font-semibold text-ink">Arquivo PDF</p>
+        <p class="mb-1.5 text-xs font-semibold text-ink">{t('pdf.fileLabel')}</p>
         <input
           bind:this={fileInput}
           type="file"
@@ -237,7 +236,7 @@
 
         <div
           role="group"
-          aria-label="Selecionar arquivo PDF"
+          aria-label={t('pdf.fileSelectAria')}
           ondragover={handleDragOver}
           ondragleave={handleDragLeave}
           ondrop={handleDrop}
@@ -259,7 +258,7 @@
               <div class="min-w-0 flex-1">
                 <p class="truncate text-sm font-semibold text-ink">{file.name}</p>
                 <p class="mt-0.5 text-xs text-muted">
-                  PDF · {formatFileSize(file.size)}
+                  PDF · {formatFileSize(file.size, i18nState.locale)}
                 </p>
               </div>
               <button
@@ -268,14 +267,14 @@
                 disabled={processing}
                 class="shrink-0 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Trocar
+                {t('pdf.replaceFile')}
               </button>
               <button
                 type="button"
                 onclick={removeFile}
                 disabled={processing}
                 class="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-                aria-label="Remover arquivo"
+                aria-label={t('pdf.removeFile')}
               >
                 <Icon name="x" size={15} />
               </button>
@@ -292,16 +291,16 @@
                 <Icon name="file-text" size={22} />
               </span>
               <span class="mt-3 text-sm font-semibold text-ink">
-                Arraste um PDF aqui ou clique para selecionar
+                {t('pdf.dropTitle')}
               </span>
               <span class="mt-1 text-xs text-muted">
-                Arquivos .pdf são processados localmente, sem upload.
+                {t('pdf.dropDesc')}
               </span>
               <span
                 class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-canvas"
               >
                 <Icon name="upload" size={13} />
-                Escolher PDF
+                {t('pdf.choosePdf')}
               </span>
             </button>
           {/if}
@@ -311,14 +310,14 @@
       <div class="grid gap-4 sm:grid-cols-2">
         <div class={isUnlock ? 'sm:col-span-2' : ''}>
           <label for="pdf-password" class="mb-1.5 block text-xs font-semibold text-ink">
-            {isUnlock ? 'Senha do PDF' : 'Senha de abertura'}
+            {t(isUnlock ? 'pdf.unlockPasswordLabel' : 'pdf.protectPasswordLabel')}
           </label>
           <div class="relative">
             <input
               id="pdf-password"
               type={showPassword ? 'text' : 'password'}
               bind:value={password}
-              placeholder={isUnlock ? 'Digite a senha do PDF' : 'Crie uma senha para abrir o PDF'}
+              placeholder={t(isUnlock ? 'pdf.unlockPasswordPlaceholder' : 'pdf.protectPasswordPlaceholder')}
               class={`${inputClass} pr-11`}
               autocomplete={isUnlock ? 'current-password' : 'new-password'}
               spellcheck="false"
@@ -327,16 +326,14 @@
               type="button"
               onclick={() => (showPassword = !showPassword)}
               class="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink"
-              aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-              title={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+              aria-label={t(showPassword ? 'pdf.hidePassword' : 'pdf.showPassword')}
+              title={t(showPassword ? 'pdf.hidePassword' : 'pdf.showPassword')}
             >
               <Icon name={showPassword ? 'eye-off' : 'eye'} size={16} />
             </button>
           </div>
           <p class="mt-1.5 text-[0.7rem] leading-relaxed text-muted">
-            {isUnlock
-              ? 'Informe a senha de abertura ou de proprietário. Se o PDF abre sem pedir senha, deixe em branco.'
-              : 'Use uma senha forte. Ela é usada apenas neste dispositivo e não é armazenada.'}
+            {t(isUnlock ? 'pdf.unlockPasswordHint' : 'pdf.protectPasswordHint')}
           </p>
         </div>
 
@@ -346,14 +343,14 @@
               for="pdf-owner-password"
               class="mb-1.5 block text-xs font-semibold text-ink"
             >
-              Senha de proprietário (opcional)
+              {t('pdf.ownerPasswordLabel')}
             </label>
             <div class="relative">
               <input
                 id="pdf-owner-password"
                 type={showOwnerPassword ? 'text' : 'password'}
                 bind:value={ownerPassword}
-                placeholder="Se vazio, usa a mesma senha de abertura"
+                placeholder={t('pdf.ownerPasswordPlaceholder')}
                 class={`${inputClass} pr-11`}
                 autocomplete="new-password"
                 spellcheck="false"
@@ -362,19 +359,19 @@
                 type="button"
                 onclick={() => (showOwnerPassword = !showOwnerPassword)}
                 class="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink"
-                aria-label={showOwnerPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                title={showOwnerPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-label={t(showOwnerPassword ? 'pdf.hidePassword' : 'pdf.showPassword')}
+                title={t(showOwnerPassword ? 'pdf.hidePassword' : 'pdf.showPassword')}
               >
                 <Icon name={showOwnerPassword ? 'eye-off' : 'eye'} size={16} />
               </button>
             </div>
             <p class="mt-1.5 text-[0.7rem] leading-relaxed text-muted">
-              Controla permissões e alterações no PDF. Guarde-a em local seguro.
+              {t('pdf.ownerPasswordHint')}
             </p>
           </div>
 
           <fieldset class="sm:col-span-2">
-            <legend class="mb-1.5 text-xs font-semibold text-ink">Permissões</legend>
+            <legend class="mb-1.5 text-xs font-semibold text-ink">{t('pdf.permissions')}</legend>
             <div class="grid gap-2 rounded-2xl border border-line bg-surface-2/40 p-3 sm:grid-cols-2">
               <label class="flex items-center gap-2 text-xs font-medium text-muted">
                 <input
@@ -382,7 +379,7 @@
                   bind:checked={allowPrint}
                   class="size-4 rounded border-line accent-indigo-500"
                 />
-                Permitir impressão
+                {t('pdf.allowPrint')}
               </label>
               <label class="flex items-center gap-2 text-xs font-medium text-muted">
                 <input
@@ -390,7 +387,7 @@
                   bind:checked={allowExtract}
                   class="size-4 rounded border-line accent-indigo-500"
                 />
-                Permitir cópia de texto/imagens
+                {t('pdf.allowExtract')}
               </label>
               <label class="flex items-center gap-2 text-xs font-medium text-muted">
                 <input
@@ -398,7 +395,7 @@
                   bind:checked={allowModify}
                   class="size-4 rounded border-line accent-indigo-500"
                 />
-                Permitir edição do conteúdo
+                {t('pdf.allowModify')}
               </label>
               <label class="flex items-center gap-2 text-xs font-medium text-muted">
                 <input
@@ -406,7 +403,7 @@
                   bind:checked={allowAnnotate}
                   class="size-4 rounded border-line accent-indigo-500"
                 />
-                Permitir anotações e comentários
+                {t('pdf.allowAnnotate')}
               </label>
             </div>
           </fieldset>
@@ -423,10 +420,10 @@
           <span
             class="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
           ></span>
-          Processando...
+          {t('pdf.processingButton')}
         {:else}
           <Icon name={isUnlock ? 'unlock' : 'lock'} size={16} />
-          {isUnlock ? 'Remover senha' : 'Proteger PDF'}
+          {t(isUnlock ? 'pdf.unlockButton' : 'pdf.protectButton')}
         {/if}
       </button>
 
@@ -452,7 +449,7 @@
             <span
               class="size-9 animate-spin rounded-full border-2 border-muted border-t-transparent"
             ></span>
-            <p class="mt-3 text-sm font-semibold text-ink">Processando PDF...</p>
+            <p class="mt-3 text-sm font-semibold text-ink">{t('pdf.processingTitle')}</p>
             {#if progress !== null}
               <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface">
                 <div
@@ -463,7 +460,7 @@
               <p class="mt-1.5 text-xs text-muted">{progress}%</p>
             {:else}
               <p class="mt-1 text-xs leading-relaxed text-muted">
-                O processamento acontece em um Web Worker.
+                {t('pdf.webWorkerHint')}
               </p>
             {/if}
           </div>
@@ -475,14 +472,14 @@
               <Icon name="check" size={20} strokeWidth={2.5} />
             </span>
             <p class="mt-3 text-sm font-semibold text-ink">
-              {isUnlock ? 'PDF sem senha gerado' : 'PDF protegido gerado'}
+              {t(isUnlock ? 'pdf.resultUnlockTitle' : 'pdf.resultProtectTitle')}
             </p>
             <p class="mt-1 break-all text-xs text-muted">{result.filename}</p>
-            <p class="mt-0.5 text-xs text-muted">{formatFileSize(result.size)}</p>
+            <p class="mt-0.5 text-xs text-muted">{formatFileSize(result.size, i18nState.locale)}</p>
 
             {#if result.warnings.length > 0}
               <p class="mt-2 text-[0.7rem] leading-relaxed text-amber-700 dark:text-amber-300">
-                O PDF tinha avisos de estrutura e foi reparado durante o processamento.
+                {t('pdf.warnings')}
               </p>
             {/if}
 
@@ -493,7 +490,7 @@
                 class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3.5 py-2.5 text-xs font-semibold text-canvas transition hover:opacity-90"
               >
                 <Icon name="download" size={14} />
-                Baixar PDF
+                {t('pdf.download')}
               </button>
               <button
                 type="button"
@@ -501,7 +498,7 @@
                 class="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2.5 text-xs font-semibold text-ink transition hover:border-indigo-400/50"
               >
                 <Icon name="rotate-ccw" size={14} />
-                Processar outro PDF
+                {t('pdf.processAnother')}
               </button>
             </div>
           </div>
@@ -513,34 +510,32 @@
               <Icon name={isUnlock ? 'unlock' : 'lock'} size={20} />
             </span>
             <p class="mt-3 text-sm font-semibold text-ink">
-              {isUnlock ? 'Remover proteção por senha' : 'Proteger com senha'}
+              {t(isUnlock ? 'pdf.emptyUnlockTitle' : 'pdf.emptyProtectTitle')}
             </p>
             <p class="mt-1 text-xs leading-relaxed text-muted">
-              {isUnlock
-                ? 'Selecione o PDF e informe a senha para gerar uma cópia sem criptografia.'
-                : 'Selecione o PDF, defina a senha de abertura e as permissões desejadas.'}
+              {t(isUnlock ? 'pdf.emptyUnlockDesc' : 'pdf.emptyProtectDesc')}
             </p>
             <ul class="mt-auto space-y-1.5 pt-4 text-[0.7rem] text-muted">
               <li class="flex items-center gap-1.5">
                 <Icon name="check" size={12} className="shrink-0 text-emerald-500" />
-                100% local no navegador
+                {t('pdf.featureLocal')}
               </li>
               <li class="flex items-center gap-1.5">
                 <Icon name="check" size={12} className="shrink-0 text-emerald-500" />
-                Nenhum upload para servidor
+                {t('pdf.featureNoUpload')}
               </li>
               <li class="flex items-center gap-1.5">
                 <Icon name="check" size={12} className="shrink-0 text-emerald-500" />
-                {isUnlock ? 'Saída sem criptografia' : 'Criptografia AES-256'}
+                {t(isUnlock ? 'pdf.featureUnlockOutput' : 'pdf.featureAes')}
               </li>
             </ul>
             <p class="mt-3 border-t border-line pt-3 text-[0.68rem] text-muted">
               {#if engineStatus === 'loading'}
-                Carregando motor de PDF...
+                {t('pdf.engineLoading')}
               {:else if engineStatus === 'ready'}
-                Motor de PDF pronto.
+                {t('pdf.engineReady')}
               {:else}
-                Motor de PDF indisponível. Verifique sua conexão.
+                {t('pdf.engineUnavailable')}
               {/if}
             </p>
           </div>

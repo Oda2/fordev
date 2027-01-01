@@ -71,6 +71,14 @@ function normalizeHeader(value) {
   return value.trim().toLowerCase()
 }
 
+/** Removes leftover citation markers such as "[citation:1]" from source text. */
+function sanitizeDescription(value) {
+  return value
+    .replace(/\s*\[citation:[^\]]+\]/gi, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
 function readRows(filePath) {
   return parseCsv(readFileSync(filePath, 'utf8'))
 }
@@ -164,7 +172,9 @@ for (const file of categoryFiles) {
     const type = typeIndex === undefined ? '' : get('tipo')
     const name = get('nome')
     const url = get('url')
-    const description = get('descricao') || fallbackDescriptions[name] || ''
+    const description = sanitizeDescription(
+      get('descricao') || fallbackDescriptions[name] || '',
+    )
 
     if (!category || !subcategory || !name || !url) {
       warnings.push(

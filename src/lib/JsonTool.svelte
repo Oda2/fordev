@@ -9,6 +9,7 @@
     type JsonRow,
   } from './json'
   import Icon from './Icon.svelte'
+  import { t } from './i18n.svelte'
 
   type JsonView = 'tree' | 'text'
 
@@ -36,7 +37,7 @@
   let expanded = $state<Set<string>>(new Set(['$']))
 
   const hasInput = $derived(input.trim().length > 0)
-  const parsed = $derived(parseJson(input))
+  const parsed = $derived(parseJson(input, t))
 
   const formatted = $derived.by(() => {
     if (!parsed.ok) return ''
@@ -153,18 +154,17 @@
   }
 
   function countLabel(count: number): string {
-    return count === 1 ? '1 item' : `${count} itens`
+    return t(count === 1 ? 'json.itemsOne' : 'json.itemsMany', { count })
   }
 </script>
 
 <div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div>
     <h3 class="text-lg font-bold tracking-tight text-ink">
-      JSON · Formatar e visualizar
+      {t('json.heading')}
     </h3>
     <p class="mt-1 max-w-3xl text-sm text-muted">
-      Valide, formate, minifique e explore o mesmo JSON em árvore, sem separar em
-      telas diferentes. Tudo fica apenas no seu navegador.
+      {t('json.description')}
     </p>
   </div>
 
@@ -175,7 +175,7 @@
           for="json-input"
           class="text-xs font-semibold uppercase tracking-wider text-muted"
         >
-          JSON de entrada
+          {t('json.inputLabel')}
         </label>
         <div class="flex items-center gap-3">
           <button
@@ -183,7 +183,7 @@
             onclick={loadSample}
             class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
           >
-            Exemplo
+            {t('json.sample')}
           </button>
           {#if input}
             <button
@@ -192,7 +192,7 @@
               class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
             >
               <Icon name="x" size={12} />
-              Limpar
+              {t('common.clear')}
             </button>
           {/if}
         </div>
@@ -203,19 +203,19 @@
         bind:value={input}
         rows="15"
         spellcheck="false"
-        placeholder={'Cole ou digite seu JSON aqui... Ex.: {"nome": "ForDev", "ativo": true}'}
+        placeholder={t('json.placeholder')}
         class="min-h-[17rem] w-full resize-y rounded-2xl border border-line bg-canvas/60 p-3.5 font-mono text-base leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/15 sm:min-h-[24rem] lg:min-h-[32rem]"
       ></textarea>
       <div class="mt-1.5 flex items-center justify-between gap-2 text-[0.7rem] text-muted">
-        <span>{input.length} caracteres</span>
+        <span>{t('common.characters', { count: input.length })}</span>
         {#if hasInput}
           {#if parsed.ok}
             <span class="font-medium text-emerald-600 dark:text-emerald-400">
-              JSON válido
+              {t('json.valid')}
             </span>
           {:else}
             <span class="font-medium text-rose-500 dark:text-rose-400">
-              JSON inválido
+              {t('json.invalid')}
             </span>
           {/if}
         {/if}
@@ -227,7 +227,7 @@
         <div
           class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
           role="group"
-          aria-label="Visualização do JSON"
+          aria-label={t('json.viewAria')}
         >
           <button
             type="button"
@@ -239,7 +239,7 @@
                 : 'text-muted hover:text-ink'
             }`}
           >
-            Árvore
+            {t('json.tree')}
           </button>
           <button
             type="button"
@@ -251,7 +251,7 @@
                 : 'text-muted hover:text-ink'
             }`}
           >
-            Texto
+            {t('json.text')}
           </button>
         </div>
 
@@ -259,47 +259,47 @@
           <div
             class="inline-flex rounded-full border border-line bg-surface-2 p-0.5"
             role="group"
-            aria-label="Formatação do JSON"
+            aria-label={t('json.formatAria')}
           >
             <button
               type="button"
               onclick={() => showFormatted(false)}
               disabled={!parsed.ok}
               aria-pressed={view === 'text' && !minified}
-              title="Formata o JSON e atualiza o campo de entrada"
+              title={t('json.formatTitle')}
               class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 view === 'text' && !minified
                   ? 'bg-ink text-canvas shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
-              Formatar
+              {t('json.format')}
             </button>
             <button
               type="button"
               onclick={() => showFormatted(true)}
               disabled={!parsed.ok}
               aria-pressed={view === 'text' && minified}
-              title="Minifica o JSON e atualiza o campo de entrada"
+              title={t('json.minifyTitle')}
               class={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 view === 'text' && minified
                   ? 'bg-ink text-canvas shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
-              Minificar
+              {t('json.minify')}
             </button>
           </div>
 
           {#if view === 'text' && !minified}
             <select
-              aria-label="Indentação"
+              aria-label={t('json.indentAria')}
               value={indent}
               onchange={handleIndentChange}
               class="rounded-lg border border-line bg-surface px-2 py-1 text-[0.7rem] font-medium text-ink outline-none transition focus:border-indigo-400/60"
             >
-              <option value={2}>2 espaços</option>
-              <option value={4}>4 espaços</option>
+              <option value={2}>{t('json.indent2')}</option>
+              <option value={4}>{t('json.indent4')}</option>
               <option value={'\t'}>Tab</option>
             </select>
           {/if}
@@ -311,7 +311,7 @@
               class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
             >
               <Icon name="chevron-down" size={12} />
-              Expandir tudo
+              {t('json.expandAll')}
             </button>
             <button
               type="button"
@@ -319,7 +319,7 @@
               class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
             >
               <Icon name="chevron-right" size={12} />
-              Recolher tudo
+              {t('json.collapseAll')}
             </button>
           {/if}
 
@@ -329,10 +329,10 @@
                 type="button"
                 onclick={useOutputAsInput}
                 class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
-                title="Usar o resultado como nova entrada"
+                title={t('common.useAsInputTitle')}
               >
                 <Icon name="arrow-left-right" size={12} />
-                Usar como entrada
+                {t('common.useAsInput')}
               </button>
             {/if}
             <button
@@ -341,7 +341,7 @@
               class="inline-flex items-center gap-1 text-xs font-medium text-muted transition hover:text-ink"
             >
               <Icon name={copied ? 'check' : 'copy'} size={12} />
-              {copied ? 'Copiado!' : 'Copiar'}
+              {copied ? t('common.copied') : t('common.copy')}
             </button>
           {/if}
         </div>
@@ -361,9 +361,9 @@
             >
               <Icon name="braces" size={22} />
             </span>
-            <p class="mt-3 text-sm font-medium text-ink">Cole um JSON para começar</p>
+            <p class="mt-3 text-sm font-medium text-ink">{t('json.emptyTitle')}</p>
             <p class="mt-1 max-w-xs text-xs leading-relaxed text-muted">
-              Valide, formate, minifique ou visualize a estrutura em árvore.
+              {t('json.emptyDesc')}
             </p>
           </div>
         {:else if !parsed.ok}
@@ -380,7 +380,7 @@
               <p class="mt-2.5 text-sm font-medium text-ink">{parsed.error.message}</p>
               {#if parsed.error.line && parsed.error.column}
                 <p class="mt-1 text-xs text-muted">
-                  Linha {parsed.error.line}, coluna {parsed.error.column}
+                  {t('json.errorLocation', { line: parsed.error.line, column: parsed.error.column })}
                 </p>
               {/if}
             </div>
@@ -404,7 +404,7 @@
                     type="button"
                     onclick={() => toggleNode(row.id)}
                     aria-expanded={row.expanded}
-                    aria-label={row.expanded ? 'Recolher nó' : 'Expandir nó'}
+                    aria-label={t(row.expanded ? 'json.collapseNode' : 'json.expandNode')}
                     class="mt-1 flex size-4 shrink-0 items-center justify-center rounded text-muted transition hover:bg-surface hover:text-ink"
                   >
                     <Icon
@@ -450,8 +450,7 @@
 
           {#if tree.truncated}
             <p class="px-3 py-2 text-[0.7rem] text-muted">
-              Mostrando os primeiros 2.000 nós da árvore. Feche alguns objetos para
-              visualizar o restante.
+              {t('json.truncated')}
             </p>
           {/if}
         {:else}
@@ -468,14 +467,16 @@
 
       <p class="mt-1.5 text-[0.7rem] text-muted">
         {#if view === 'tree' && parsed.ok && hasInput}
-          Clique nas setas para expandir ou recolher objetos e arrays.
+          {t('json.treeHint')}
         {:else if view === 'text' && parsed.ok && hasInput}
-          {formatted.length} caracteres · {lineCount}
-          {lineCount === 1 ? 'linha' : 'linhas'}
+          {t(lineCount === 1 ? 'json.linesOne' : 'json.linesMany', {
+            chars: formatted.length,
+            count: lineCount,
+          })}
         {:else if !hasInput}
-          O resultado aparece aqui conforme você digita.
+          {t('json.emptyFooter')}
         {:else}
-          Corrija o JSON para visualizar o resultado.
+          {t('json.fixFooter')}
         {/if}
       </p>
     </div>

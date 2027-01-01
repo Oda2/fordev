@@ -12,6 +12,28 @@ export type JsonParseResult =
   | { ok: true; value: unknown }
   | { ok: false; error: JsonError }
 
+export type JsonTranslate = (key: string, params?: Record<string, string | number>) => string
+
+const defaultJsonMessages: Record<string, string> = {
+  'json.errorEmpty': 'O JSON está vazio.',
+  'json.errorUnexpectedEnd': 'O JSON terminou antes do esperado.',
+  'json.errorExpectedPropertyName': 'Esperado nome de propriedade ou "}".',
+  'json.errorExpectedCommaOrBrace': 'Esperado "," ou "}".',
+  'json.errorExpectedCommaOrBracket': 'Esperado "," ou "]".',
+  'json.errorExpectedColon': 'Esperado ":" após o nome da propriedade.',
+  'json.errorUnterminatedString': 'String não terminada.',
+  'json.errorInvalidControlChar':
+    'Caractere de controle inválido dentro de uma string.',
+  'json.errorUnexpectedToken': 'Token inesperado no JSON.',
+  'json.errorInvalid': 'JSON inválido.',
+  'json.errorInvalidNumber': 'Número inválido.',
+  'json.errorInvalidUnicodeEscape': 'Sequência de escape Unicode inválida.',
+  'json.errorInvalidEscape': 'Sequência de escape inválida.',
+  'json.errorTrailingContent': 'Conteúdo inesperado após o JSON.',
+}
+
+const defaultJsonTranslate: JsonTranslate = (key) => defaultJsonMessages[key] ?? key
+
 function lineColumnAt(text: string, position: number) {
   const clamped = Math.max(0, Math.min(position, text.length))
   let line = 1
@@ -27,43 +49,46 @@ function lineColumnAt(text: string, position: number) {
   return { line, column: clamped - lastNewline }
 }
 
-function friendlyMessage(raw: string): string {
+function friendlyMessage(raw: string, translate: JsonTranslate): string {
   const cleaned = raw
     .replace(/\s+in JSON at position \d+.*$/i, '')
     .replace(/\s+\(line \d+ column \d+\)$/i, '')
     .trim()
 
   if (/unexpected end of json input/i.test(cleaned)) {
-    return 'O JSON terminou antes do esperado.'
+    return translate('json.errorUnexpectedEnd')
   }
   if (/expected property name or '}'/i.test(cleaned)) {
-    return 'Esperado nome de propriedade ou "}".'
+    return translate('json.errorExpectedPropertyName')
   }
   if (/expected ',' or '}'/i.test(cleaned)) {
-    return 'Esperado "," ou "}".'
+    return translate('json.errorExpectedCommaOrBrace')
   }
   if (/expected ',' or ']'/i.test(cleaned)) {
-    return 'Esperado "," ou "]".'
+    return translate('json.errorExpectedCommaOrBracket')
   }
   if (/expected ':' after property name/i.test(cleaned)) {
-    return 'Esperado ":" após o nome da propriedade.'
+    return translate('json.errorExpectedColon')
   }
   if (/unterminated string/i.test(cleaned)) {
-    return 'String não terminada.'
+    return translate('json.errorUnterminatedString')
   }
   if (/bad control character/i.test(cleaned)) {
-    return 'Caractere de controle inválido dentro de uma string.'
+    return translate('json.errorInvalidControlChar')
   }
   if (/unexpected token/i.test(cleaned)) {
-    return 'Token inesperado no JSON.'
+    return translate('json.errorUnexpectedToken')
   }
 
-  return cleaned || 'JSON inválido.'
+  return cleaned || translate('json.errorInvalid')
 }
 
 const SCAN_STOP = Symbol('json-scan-stop')
 
-function locateJsonError(text: string): { message: string; position: number } | null {
+function locateJsonError(
+  text: string,
+  translate: JsonTranslate,
+): { message: string; position: number } | null {
   let index = 0
   let failure: { message: string; position: number } | null = null
 
@@ -89,46 +114,46 @@ function locateJsonError(text: string): { message: string; position: number } | 
         const escapePosition = index
         index++
         if (index >= text.length) {
-          fail('O JSON terminou antes do esperado.', opening)
+          fail(translate('json.errorUnexpectedEnd'), opening)
         }
         const escape = text[index]
         if (escape === 'u') {
           for (let offset = 1; offset <= 4; offset++) {
             if (!/[0-9a-fA-F]/.test(text[index + offset] ?? '')) {
-              fail('Sequência de escape Unicode inválida.', index + offset)
+              fail(translate('json.errorInvalidUnicodeEscape'), index + offset)
             }
           }
           index += 5
         } else if ('"\\/bfnrt'.includes(escape)) {
           index++
         } else {
-          fail('Sequência de escape inválida.', escapePosition)
+          fail(translate('json.errorInvalidEscape'), escapePosition)
         }
       } else if (char.charCodeAt(0) < 0x20) {
-        fail('Caractere de controle inválido dentro de uma string.', index)
+        fail(translate('json.errorInvalidControlChar'), index)
       } else {
         index++
       }
     }
-    fail('String não terminada.', opening)
+    fail(translate('json.errorUnterminatedString'), opening)
   }
 
   function parseNumber() {
     const match = text
       .slice(index)
       .match(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/)
-    if (!match) fail('Número inválido.')
+    if (!match) fail(translate('json.errorInvalidNumber'))
     index += match[0].length
   }
 
   function parseLiteral(literal: string) {
-    if (!text.startsWith(literal, index)) fail('Token inesperado no JSON.')
+    if (!text.startsWith(literal, index)) fail(translate('json.errorUnexpectedToken'))
     index += literal.length
   }
 
   function parseValue() {
     skipWhitespace()
-    if (index >= text.length) fail('O JSON terminou antes do esperado.')
+    if (index >= text.length) fail(translate('json.errorUnexpectedEnd'))
 
     const char = text[index]
     if (char === '{') {
@@ -146,7 +171,7 @@ function locateJsonError(text: string): { message: string; position: number } | 
     } else if (char === 'n') {
       parseLiteral('null')
     } else {
-      fail('Token inesperado no JSON.')
+      fail(translate('json.errorUnexpectedToken'))
     }
   }
 
@@ -160,11 +185,11 @@ function locateJsonError(text: string): { message: string; position: number } | 
 
     while (true) {
       skipWhitespace()
-      if (index >= text.length) fail('O JSON terminou antes do esperado.')
-      if (text[index] !== '"') fail('Esperado nome de propriedade ou "}".')
+      if (index >= text.length) fail(translate('json.errorUnexpectedEnd'))
+      if (text[index] !== '"') fail(translate('json.errorExpectedPropertyName'))
       parseString()
       skipWhitespace()
-      if (text[index] !== ':') fail('Esperado ":" após o nome da propriedade.')
+      if (text[index] !== ':') fail(translate('json.errorExpectedColon'))
       index++
       parseValue()
       skipWhitespace()
@@ -176,7 +201,11 @@ function locateJsonError(text: string): { message: string; position: number } | 
         index++
         return
       }
-      fail(index >= text.length ? 'O JSON terminou antes do esperado.' : 'Esperado "," ou "}".')
+      fail(
+        translate(
+          index >= text.length ? 'json.errorUnexpectedEnd' : 'json.errorExpectedCommaOrBrace',
+        ),
+      )
     }
   }
 
@@ -199,14 +228,18 @@ function locateJsonError(text: string): { message: string; position: number } | 
         index++
         return
       }
-      fail(index >= text.length ? 'O JSON terminou antes do esperado.' : 'Esperado "," ou "]".')
+      fail(
+        translate(
+          index >= text.length ? 'json.errorUnexpectedEnd' : 'json.errorExpectedCommaOrBracket',
+        ),
+      )
     }
   }
 
   try {
     parseValue()
     skipWhitespace()
-    if (index < text.length) fail('Conteúdo inesperado após o JSON.')
+    if (index < text.length) fail(translate('json.errorTrailingContent'))
   } catch (error) {
     if (error !== SCAN_STOP) throw error
     return failure
@@ -215,24 +248,29 @@ function locateJsonError(text: string): { message: string; position: number } | 
   return null
 }
 
-function describeError(input: string, error: unknown): JsonError {
-  const raw = error instanceof Error ? error.message : 'JSON inválido.'
+function describeError(
+  input: string,
+  error: unknown,
+  translate: JsonTranslate,
+): JsonError {
+  const raw =
+    error instanceof Error ? error.message : translate('json.errorInvalid')
   const positionMatch = raw.match(/position (\d+)/i)
   const lineColumnMatch = raw.match(/line (\d+) column (\d+)/i)
 
   if (positionMatch) {
     const position = Number(positionMatch[1])
     const { line, column } = lineColumnAt(input, position)
-    return { message: friendlyMessage(raw), position, line, column }
+    return { message: friendlyMessage(raw, translate), position, line, column }
   }
 
   if (lineColumnMatch) {
     const line = Number(lineColumnMatch[1])
     const column = Number(lineColumnMatch[2])
-    return { message: friendlyMessage(raw), line, column }
+    return { message: friendlyMessage(raw, translate), line, column }
   }
 
-  const located = locateJsonError(input)
+  const located = locateJsonError(input, translate)
   if (located) {
     const { line, column } = lineColumnAt(input, located.position)
     return {
@@ -246,21 +284,29 @@ function describeError(input: string, error: unknown): JsonError {
   if (/unexpected end of json input/i.test(raw)) {
     const position = input.length
     const { line, column } = lineColumnAt(input, position)
-    return { message: friendlyMessage(raw), position, line, column }
+    return {
+      message: friendlyMessage(raw, translate),
+      position,
+      line,
+      column,
+    }
   }
 
-  return { message: friendlyMessage(raw) }
+  return { message: friendlyMessage(raw, translate) }
 }
 
-export function parseJson(input: string): JsonParseResult {
+export function parseJson(
+  input: string,
+  translate: JsonTranslate = defaultJsonTranslate,
+): JsonParseResult {
   if (!input.trim()) {
-    return { ok: false, error: { message: 'O JSON está vazio.' } }
+    return { ok: false, error: { message: translate('json.errorEmpty') } }
   }
 
   try {
     return { ok: true, value: JSON.parse(input) }
   } catch (error) {
-    return { ok: false, error: describeError(input, error) }
+    return { ok: false, error: describeError(input, error, translate) }
   }
 }
 

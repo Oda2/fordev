@@ -51,9 +51,14 @@ const details: Record<string, { description: string; icon: IconName; color: stri
     icon: 'gamepad',
     color: '#fb923c',
   },
-  Awesome: {
+  Linguagens: {
     description:
-      'Listas curadas com bibliotecas, frameworks e recursos para cada linguagem.',
+      'Listas curadas de bibliotecas, frameworks e recursos para cada linguagem de programação.',
+    icon: 'languages',
+    color: '#60a5fa',
+  },
+  Awesome: {
+    description: 'Índices e coletâneas das melhores listas awesome da web.',
     icon: 'layers',
     color: '#22d3ee',
   },

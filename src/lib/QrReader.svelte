@@ -1,6 +1,7 @@
 <script lang="ts">
   import jsQR from 'jsqr'
   import Icon from './Icon.svelte'
+  import { t } from './i18n.svelte'
 
   type Status = 'idle' | 'reading' | 'success' | 'error'
 
@@ -41,7 +42,7 @@
       status = 'error'
       result = ''
       fileName = file.name
-      errorMessage = 'Envie um arquivo de imagem (PNG, JPG, WEBP, GIF...).'
+      errorMessage = t('qrReader.errorNotImage')
       return
     }
 
@@ -81,12 +82,11 @@
         status = 'success'
       } else {
         status = 'error'
-        errorMessage =
-          'Nenhum QR Code foi encontrado nesta imagem. Tente uma imagem mais nítida ou com o código mais centralizado.'
+        errorMessage = t('qrReader.errorNoQr')
       }
     } catch {
       status = 'error'
-      errorMessage = 'Não foi possível ler a imagem enviada.'
+      errorMessage = t('qrReader.errorLoad')
     } finally {
       URL.revokeObjectURL(objectUrl)
     }
@@ -118,7 +118,7 @@
 
   async function pasteFromClipboard() {
     if (typeof navigator === 'undefined' || !navigator.clipboard?.read) {
-      errorMessage = 'Seu navegador não permite colar imagens diretamente. Use o seletor de arquivo.'
+      errorMessage = t('qrReader.errorClipboardUnsupported')
       status = 'error'
       return
     }
@@ -130,14 +130,16 @@
         if (imageType) {
           const blob = await item.getType(imageType)
           const extension = imageType.split('/')[1] ?? 'png'
-          await handleFile(new File([blob], `area-de-transferencia.${extension}`, { type: imageType }))
+          await handleFile(
+            new File([blob], `${t('qrReader.clipboardFileName')}.${extension}`, { type: imageType }),
+          )
           return
         }
       }
-      errorMessage = 'Nenhuma imagem encontrada na área de transferência.'
+      errorMessage = t('qrReader.errorClipboardEmpty')
       status = 'error'
     } catch {
-      errorMessage = 'Não foi possível acessar a área de transferência.'
+      errorMessage = t('qrReader.errorClipboardAccess')
       status = 'error'
     }
   }
@@ -183,10 +185,9 @@
 <div class="rounded-2xl border border-line bg-surface p-4 sm:rounded-3xl sm:p-6">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h3 class="text-lg font-bold tracking-tight text-ink">Leitor de QR Code</h3>
+      <h3 class="text-lg font-bold tracking-tight text-ink">{t('qrReader.heading')}</h3>
       <p class="mt-1 text-sm text-muted">
-        Arraste uma imagem, cole da área de transferência ou selecione um arquivo. A
-        leitura acontece 100% no seu navegador.
+        {t('qrReader.description')}
       </p>
     </div>
     {#if status !== 'idle'}
@@ -196,7 +197,7 @@
         class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-muted transition hover:text-ink"
       >
         <Icon name="rotate-ccw" size={13} />
-        Nova imagem
+        {t('qrReader.newImage')}
       </button>
     {/if}
   </div>
@@ -217,7 +218,7 @@
             <Icon name="check" size={16} strokeWidth={2.5} />
           </span>
           <div>
-            <p class="text-sm font-semibold text-ink">QR Code lido com sucesso</p>
+            <p class="text-sm font-semibold text-ink">{t('qrReader.success')}</p>
             <p class="text-[0.7rem] text-muted">{fileName}</p>
           </div>
         </div>
@@ -232,7 +233,7 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-canvas transition hover:opacity-90"
           >
             <Icon name={copied ? 'check' : 'copy'} size={13} />
-            {copied ? 'Copiado!' : 'Copiar conteúdo'}
+            {copied ? t('common.copied') : t('common.copyContent')}
           </button>
           {#if isLink}
             <a
@@ -241,7 +242,7 @@
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-indigo-400/50"
             >
-              Abrir link
+              {t('qrReader.openLink')}
               <Icon name="arrow-up-right" size={13} />
             </a>
           {/if}
@@ -251,7 +252,7 @@
             class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-muted transition hover:text-ink"
           >
             <Icon name="upload" size={13} />
-            Ler outra imagem
+            {t('qrReader.readAnother')}
           </button>
         </div>
       </div>
@@ -282,14 +283,14 @@
         </span>
 
         {#if status === 'reading'}
-          <p class="mt-4 text-sm font-semibold text-ink">Lendo imagem...</p>
+          <p class="mt-4 text-sm font-semibold text-ink">{t('qrReader.reading')}</p>
           <p class="mt-1 text-xs text-muted">{fileName}</p>
         {:else}
           <p class="mt-4 text-sm font-semibold text-ink">
-            Arraste uma imagem com QR Code aqui
+            {t('qrReader.dragTitle')}
           </p>
           <p class="mt-1 text-xs text-muted">
-            ou clique para selecionar um arquivo · você também pode colar com
+            {t('qrReader.dragHintBefore')}
             <kbd
               class="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem]"
               >Ctrl/⌘ + V</kbd
@@ -299,7 +300,7 @@
             class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-semibold text-canvas"
           >
             <Icon name="upload" size={13} />
-            Escolher imagem
+            {t('qrReader.chooseImage')}
           </span>
         {/if}
       </div>
@@ -315,14 +316,14 @@
             <Icon name="x" size={15} />
           </span>
           <div class="min-w-0">
-            <p class="text-sm font-semibold text-ink">Não foi possível ler o QR Code</p>
+            <p class="text-sm font-semibold text-ink">{t('qrReader.errorTitle')}</p>
             <p class="mt-0.5 text-xs leading-relaxed text-muted">{errorMessage}</p>
             <button
               type="button"
               onclick={pasteFromClipboard}
               class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted underline-offset-2 transition hover:text-ink hover:underline"
             >
-              Tentar colar da área de transferência
+              {t('qrReader.tryPaste')}
             </button>
           </div>
         </div>

@@ -94,8 +94,8 @@ export const needs: Need[] = [
     title: 'Explorar bibliotecas por linguagem',
     description:
       'Listas awesome com frameworks, bibliotecas e recursos para cada linguagem.',
-    icon: 'layers',
-    category: 'Awesome',
+    icon: 'languages',
+    category: 'Linguagens',
   },
 ]
 

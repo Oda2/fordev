@@ -7,6 +7,13 @@
   import type { IconName } from './icons'
   import Highlight from './Highlight.svelte'
   import Icon from './Icon.svelte'
+  import {
+    categoryLabel,
+    internalSubToolDescription,
+    internalSubToolName,
+    internalToolName,
+    t,
+  } from './i18n.svelte'
 
   interface Item {
     key: string
@@ -32,7 +39,14 @@
     isMac?: boolean
   } = $props()
 
-  const suggestions = ['CPF', 'API', 'Fonte', 'IA', 'JSON', 'Hospedagem']
+  const suggestions = $derived([
+    { label: t('palette.suggestionCpf'), query: 'CPF' },
+    { label: t('palette.suggestionApi'), query: 'API' },
+    { label: t('palette.suggestionFont'), query: 'Fonte' },
+    { label: t('palette.suggestionAi'), query: 'IA' },
+    { label: t('palette.suggestionJson'), query: 'JSON' },
+    { label: t('palette.suggestionHosting'), query: 'Hospedagem' },
+  ])
 
   let activeIndex = $state(0)
   let inputEl: HTMLInputElement | undefined = $state()
@@ -42,12 +56,13 @@
   const internalMatches = $derived.by(() => {
     return internalSubTools
       .map((entry) => {
-        const label = `${entry.parent.name} · ${entry.name}`
+        const label = `${internalToolName(entry.parent.id)} · ${internalSubToolName(entry.id)}`
         if (tokens.length === 0) return { entry, label, score: 0, match: true }
 
         const name = normalize(label)
+        const description = internalSubToolDescription(entry.id)
         const haystack = normalize(
-          `${label} ${entry.description} ${entry.parent.keywords.join(' ')} ${entry.keywords.join(' ')}`,
+          `${label} ${description} ${entry.parent.keywords.join(' ')} ${entry.keywords.join(' ')}`,
         )
         const match = tokens.every((token) => haystack.includes(token))
         let score = 0
@@ -82,10 +97,10 @@
       key: `internal-${entry.id}`,
       kind: 'internal' as const,
       name: label,
-      description: entry.description,
+      description: internalSubToolDescription(entry.id),
       icon: entry.parent.icon,
       color: entry.parent.color,
-      badge: entry.parent.name,
+      badge: internalToolName(entry.parent.id),
       internalId: entry.id,
     })),
     ...toolMatches.map((tool) => {
@@ -97,7 +112,7 @@
         description: tool.description,
         icon: meta?.icon ?? 'layers',
         color: meta?.color ?? '#818cf8',
-        badge: tool.category,
+        badge: categoryLabel(tool.category),
         url: tool.url,
       }
     }),
@@ -191,7 +206,7 @@
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Buscar ferramentas"
+      aria-label={t('palette.dialogAria')}
       tabindex="-1"
       class="palette-panel relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-surface/95 shadow-2xl shadow-black/20 backdrop-blur-2xl dark:shadow-black/60"
     >
@@ -202,9 +217,9 @@
           bind:value={query}
           onkeydown={handleKeydown}
           type="text"
-          placeholder="Buscar ferramentas, categorias ou utilitários..."
+          placeholder={t('palette.placeholder')}
           class="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted/70"
-          aria-label="Buscar ferramentas"
+          aria-label={t('palette.dialogAria')}
           autocomplete="off"
           spellcheck="false"
         />
@@ -212,7 +227,7 @@
           type="button"
           onclick={close}
           class="hidden shrink-0 items-center rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.65rem] font-medium text-muted transition hover:text-ink sm:inline-flex"
-          aria-label="Fechar busca"
+          aria-label={t('palette.closeAria')}
         >
           ESC
         </button>
@@ -220,14 +235,14 @@
 
       {#if tokens.length === 0}
         <div class="flex flex-wrap items-center gap-1.5 border-b border-line px-4 py-2.5 sm:px-5">
-          <span class="mr-1 text-[0.7rem] font-medium text-muted">Sugestões:</span>
-          {#each suggestions as suggestion (suggestion)}
+          <span class="mr-1 text-[0.7rem] font-medium text-muted">{t('palette.suggestions')}</span>
+          {#each suggestions as suggestion (suggestion.query)}
             <button
               type="button"
-              onclick={() => (query = suggestion)}
+              onclick={() => (query = suggestion.query)}
               class="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[0.7rem] font-medium text-muted transition hover:border-indigo-400/40 hover:text-ink"
             >
-              {suggestion}
+              {suggestion.label}
             </button>
           {/each}
         </div>
@@ -239,7 +254,7 @@
             <p
               class="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted"
             >
-              Ferramentas internas
+              {t('palette.internalHeading')}
             </p>
           {/if}
 
@@ -248,7 +263,7 @@
               <p
                 class="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-muted"
               >
-                Catálogo
+                {t('palette.catalogHeading')}
               </p>
             {/if}
             <button
@@ -279,7 +294,7 @@
                     <span
                       class="hidden shrink-0 rounded-full bg-indigo-500/10 px-2 py-0.5 text-[0.62rem] font-semibold text-indigo-600 dark:text-indigo-300 sm:inline"
                     >
-                      Interna
+                      {t('palette.internalBadge')}
                     </span>
                   {/if}
                 </span>
@@ -305,10 +320,10 @@
             >
               <Icon name="search" size={22} />
             </div>
-            <p class="mt-3 text-sm font-semibold text-ink">Nenhum resultado encontrado</p>
+            <p class="mt-3 text-sm font-semibold text-ink">{t('palette.noResultsTitle')}</p>
             <p class="mt-1 max-w-sm text-xs leading-relaxed text-muted">
-              Não encontramos nada para <span class="font-medium text-ink">“{query.trim()}”</span
-              >. Tente outro termo ou limpe a busca.
+              {t('palette.noResultsBefore')} <span class="font-medium text-ink">“{query.trim()}”</span
+              >{t('palette.noResultsAfter')}
             </p>
           </div>
         {/if}
@@ -325,20 +340,20 @@
             <kbd class="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem]"
               >↓</kbd
             >
-            navegar
+            {t('palette.navigate')}
           </span>
           <span class="hidden items-center gap-1 sm:inline-flex">
             <kbd class="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem]"
               >↵</kbd
             >
-            abrir
+            {t('palette.open')}
           </span>
         </div>
         <span class="inline-flex items-center gap-1">
           <kbd class="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem]"
             >{isMac ? '⌘' : 'Ctrl'} K</kbd
           >
-          abrir / fechar
+          {t('palette.openClose')}
         </span>
       </div>
     </div>
